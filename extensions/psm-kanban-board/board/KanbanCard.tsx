@@ -97,8 +97,8 @@ function KanbanCardInner({
     'group relative rounded-md border motion-surface motion-color',
     isCompact ? 'h-16 p-2' : 'h-[100px] p-2.5',
     'bg-card hover:border-border',
-    isSelected || isBulkSelected ? 'border-primary/50 bg-primary/5 ring-1 ring-primary/20' : 'border-border/40',
-    dragging ? 'opacity-40 border-primary/40 shadow-lg ring-1 ring-primary/20' : '',
+    isSelected || isBulkSelected ? 'border-theme-accent/50 bg-theme-accent/5 ring-1 ring-theme-accent/20' : 'border-border/40',
+    dragging ? 'opacity-40 border-theme-accent/40 shadow-lg ring-1 ring-theme-accent/20' : '',
     isOverlay ? 'shadow-xl rotate-2 scale-105 mb-0 cursor-grabbing' : '',
   ].filter(Boolean).join(' ')
 
@@ -124,7 +124,7 @@ function KanbanCardInner({
     >
       <button
         type="button"
-        className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-md text-muted-foreground/55 opacity-0 hover:bg-secondary hover:text-foreground group-hover:opacity-100 focus-ring focus:opacity-100 data-[selected=true]:opacity-100 data-[selected=true]:text-primary"
+        className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-md text-muted-foreground/55 opacity-0 hover:bg-secondary hover:text-foreground group-hover:opacity-100 focus-ring focus:opacity-100 data-[selected=true]:opacity-100 data-[selected=true]:text-theme-accent"
         aria-label={isBulkSelected ? 'Deselect session' : 'Select session'}
         data-selected={isBulkSelected ? 'true' : 'false'}
         onPointerDown={(event) => event.stopPropagation()}

@@ -160,7 +160,7 @@ export default function KanbanContextMenu({
           className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] text-foreground hover:bg-muted motion-color focus-ring"
         >
           <span className="flex-1 text-left text-muted-foreground">{t('plugins.kanbanBoard.noStatus', 'No status')}</span>
-          {currentStatusId === null ? <Check className="h-3.5 w-3.5 text-primary" /> : null}
+          {currentStatusId === null ? <Check className="h-3.5 w-3.5 text-theme-accent" /> : null}
         </button>
         {statuses.map((status) => (
           <button
@@ -177,7 +177,7 @@ export default function KanbanContextMenu({
               <TagBadge tag={status} compact />
               <span className="truncate">{status.name}</span>
             </div>
-            {currentStatusId === status.id ? <Check className="h-3.5 w-3.5 text-primary" /> : null}
+            {currentStatusId === status.id ? <Check className="h-3.5 w-3.5 text-theme-accent" /> : null}
           </button>
         ))}
       </div>
@@ -204,7 +204,7 @@ export default function KanbanContextMenu({
               className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] text-foreground hover:bg-muted motion-color focus-ring"
             >
               <div className="min-w-0 flex-1 text-left"><KanbanLabelBadge label={label} compact /></div>
-              {isAssigned ? <Check className="h-3.5 w-3.5 text-primary" /> : null}
+              {isAssigned ? <Check className="h-3.5 w-3.5 text-theme-accent" /> : null}
             </button>
           )
         })}

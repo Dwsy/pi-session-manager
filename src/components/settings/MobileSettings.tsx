@@ -426,7 +426,7 @@ export default function MobileSettings({
               <button
                 onClick={onSave}
                 disabled={saving}
-                className="focus-ring flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                className="focus-ring flex min-h-[44px] items-center justify-center gap-2 rounded-md settings-accent-bg-strong px-4 text-sm font-medium disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

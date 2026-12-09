@@ -46,9 +46,9 @@ export default function CommandResultItem({
       data-result-selected={isSelected ? "true" : "false"}
       className={[
         "group relative rounded-2xl border motion-context",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-info/30 focus-visible:ring-offset-0",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-accent/30 focus-visible:ring-offset-0",
         isSelected
-          ? "border-info/20 bg-info/[0.03] shadow-sm"
+          ? "border-theme-accent/20 bg-theme-accent/[0.08] shadow-sm"
           : "border-transparent bg-transparent hover:border-border/70 hover:bg-background/78",
       ].join(" ")}
     >
@@ -58,7 +58,7 @@ export default function CommandResultItem({
             className={[
               'mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border',
               isSelected
-                ? 'border-info/20 bg-info/5 text-foreground'
+                ? 'border-theme-accent/20 bg-theme-accent/10 text-foreground'
                 : 'border-border/60 bg-background text-muted-foreground',
             ].join(' ')}
           >

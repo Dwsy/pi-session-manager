@@ -108,9 +108,9 @@ export default function TimeRangeSelector({ value, onChange, compact }: TimeRang
           compact ? 'h-7 px-2 text-[11px]' : 'h-8 px-2.5 text-[12px]'
         } ${
           open
-            ? 'border-primary/50 bg-primary/5 text-foreground'
+            ? 'border-theme-accent/50 bg-theme-accent/5 text-foreground'
             : value !== 'any'
-              ? 'border-primary/30 bg-primary/5 text-foreground'
+              ? 'border-theme-accent/30 bg-theme-accent/5 text-foreground'
               : 'border-border/50 bg-background text-muted-foreground hover:text-foreground hover:border-border'
         }`}
       >
@@ -136,12 +136,12 @@ export default function TimeRangeSelector({ value, onChange, compact }: TimeRang
               onClick={() => handleSelect(range)}
               className={`flex items-center justify-between w-full px-3 py-1.5 text-[11px] motion-color ${
                 range === value
-                  ? 'bg-primary/10 text-foreground'
+                  ? 'bg-theme-accent/10 text-foreground'
                   : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
               }`}
             >
               <span>{labels[range]}</span>
-              {range === value && <Check className="h-3 w-3 text-primary shrink-0" />}
+              {range === value && <Check className="h-3 w-3 text-theme-accent shrink-0" />}
             </button>
           ))}
         </div>,

@@ -86,13 +86,13 @@ export default function ProjectFilterList({
         onClick={() => onSelectProject(null)}
         className={`w-full px-3 py-2.5 flex items-center gap-2.5 motion-color border-b border-border/10 ${
           selectedProject === null
-            ? 'bg-info/10 text-foreground'
+            ? 'bg-theme-accent/10 text-foreground'
             : 'hover:bg-background/50 text-muted-foreground'
         }`}
       >
         <div className={`h-6 w-6 rounded-md flex items-center justify-center flex-shrink-0 ${
           selectedProject === null
-            ? 'bg-info/20 text-info'
+            ? 'bg-theme-accent/20 text-theme-accent'
             : 'bg-surface border border-border/40 text-muted-foreground'
         }`}>
           <Folder className="h-3.5 w-3.5" />
@@ -130,7 +130,7 @@ export default function ProjectFilterList({
                 onClick={() => onSelectProject(project.dir)}
                 className={`w-full px-3 py-2 flex items-center gap-2.5 motion-surface motion-color text-left border-b border-border/5 ${
                   isSelected
-                    ? 'bg-info/10'
+                    ? 'bg-theme-accent/10'
                     : 'hover:bg-background/50'
                 }`}
                 style={{
@@ -143,7 +143,7 @@ export default function ProjectFilterList({
               >
                 <div className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md ${
                   isSelected
-                    ? 'bg-info/20 text-info'
+                    ? 'bg-theme-accent/20 text-theme-accent'
                     : 'border border-border/40 bg-surface'
                 }`}>
                   <ProjectIdentityBadge identity={project.identity} size="sm" />
@@ -161,7 +161,7 @@ export default function ProjectFilterList({
                   </div>
                 </div>
                 {isSelected && (
-                  <Check className="h-3.5 w-3.5 text-info flex-shrink-0" />
+                  <Check className="h-3.5 w-3.5 text-theme-accent flex-shrink-0" />
                 )}
               </button>
             )

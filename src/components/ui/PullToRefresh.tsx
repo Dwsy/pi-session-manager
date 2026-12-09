@@ -94,9 +94,9 @@ export default function PullToRefresh({
           opacity: Math.min(1, pullDownDistance / pullDownThreshold),
         }}
       >
-        <div className="bg-popover shadow-md rounded-full p-2 text-primary">
+        <div className="bg-popover shadow-md rounded-full p-2">
           <Loader2
-            className={`h-5 w-5 ${isRefreshing ? "animate-spin text-blue-500" : "text-muted-foreground"}`}
+            className={`h-5 w-5 ${isRefreshing ? "animate-spin text-theme-accent" : "text-muted-foreground"}`}
             style={{
               transform: !isRefreshing
                 ? `rotate(${pullDownDistance * 3}deg)`

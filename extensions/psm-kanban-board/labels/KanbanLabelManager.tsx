@@ -83,22 +83,22 @@ export default function KanbanLabelManager({ labels, onCreate, onUpdate, onDelet
             <div className="text-[11px] font-medium text-foreground">{editingId ? 'Edit label' : 'New label'}</div>
             <label className="block text-[10px] text-muted-foreground">
               Name
-              <input value={name} onChange={(event) => setName(event.target.value)} className="mt-1 h-8 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-primary/50" placeholder="bug" autoFocus />
+              <input value={name} onChange={(event) => setName(event.target.value)} className="mt-1 h-8 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-theme-accent/50" placeholder="bug" autoFocus />
             </label>
             <label className="block text-[10px] text-muted-foreground">
               Color
               <div className="mt-1 flex items-center gap-2">
                 <input type="color" value={color} onChange={(event) => setColor(event.target.value)} className="h-8 w-10 cursor-pointer rounded border border-border bg-background p-1" aria-label="Label color" />
-                <input value={color} onChange={(event) => setColor(event.target.value)} className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 font-mono text-[10px] text-foreground outline-none focus:border-primary/50" />
+                <input value={color} onChange={(event) => setColor(event.target.value)} className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 font-mono text-[10px] text-foreground outline-none focus:border-theme-accent/50" />
               </div>
             </label>
             <label className="block text-[10px] text-muted-foreground">
               Description
-              <textarea value={description} onChange={(event) => setDescription(event.target.value)} className="mt-1 min-h-20 w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 text-xs text-foreground outline-none focus:border-primary/50" placeholder="Optional label description" />
+              <textarea value={description} onChange={(event) => setDescription(event.target.value)} className="mt-1 min-h-20 w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 text-xs text-foreground outline-none focus:border-theme-accent/50" placeholder="Optional label description" />
             </label>
             <div className="flex justify-end gap-2 pt-1">
               {editingId ? <button type="button" onClick={reset} className="rounded-md px-2 py-1.5 text-[10px] text-muted-foreground hover:bg-muted">Cancel</button> : null}
-              <button type="button" onClick={() => void save()} disabled={!name.trim()} className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1.5 text-[10px] text-primary-foreground disabled:opacity-50">
+              <button type="button" onClick={() => void save()} disabled={!name.trim()} className="inline-flex items-center gap-1 rounded-md theme-accent-bg-strong px-2.5 py-1.5 text-[10px] disabled:opacity-50">
                 {editingId ? <Pencil className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
                 {editingId ? 'Save' : 'Create'}
               </button>

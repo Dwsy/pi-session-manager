@@ -25,7 +25,7 @@ export default function PsmPluginPermissionRequestDialog() {
         </div>
 
         <div className="space-y-3 px-4 py-4">
-          <div className="border-l-2 border-primary/40 pl-3">
+          <div className="border-l-2 border-theme-accent/40 pl-3">
             <div className="text-sm font-medium text-foreground">{label}</div>
             <div className="mt-1 text-xs text-muted-foreground">{description}</div>
             <div className="mt-2 font-mono text-[11px] text-muted-foreground">{request.permission}</div>
@@ -46,7 +46,7 @@ export default function PsmPluginPermissionRequestDialog() {
           </button>
           <button
             type="button"
-            className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+            className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-md theme-accent-bg-strong px-3 text-xs font-semibold"
             onClick={() => psmPluginPermissionRequests.respond(request.id, true)}
           >
             <ShieldCheck className="h-3.5 w-3.5" />

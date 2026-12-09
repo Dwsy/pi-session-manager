@@ -60,10 +60,10 @@ function makeDateFormatter(locale: string | undefined, options: Intl.DateTimeFor
 }
 
 const TOKEN_STYLES: Record<RecapTokenKind, string> = {
-  input: 'bg-primary',
-  output: 'bg-primary/70',
-  cacheRead: 'bg-primary/45',
-  cacheWrite: 'bg-primary/25',
+  input: 'bg-theme-accent',
+  output: 'bg-theme-accent/70',
+  cacheRead: 'bg-theme-accent/45',
+  cacheWrite: 'bg-theme-accent/25',
 }
 
 export default function DashboardRecapModal({
@@ -571,8 +571,8 @@ function BarChart({
                 bar.value <= 0
                   ? 'bg-border/70'
                   : isPeak
-                    ? 'bg-primary'
-                    : 'bg-primary/30 group-hover:bg-primary/60'
+                    ? 'bg-theme-accent'
+                    : 'bg-theme-accent/30 group-hover:bg-theme-accent/60'
               }`}
               style={{ height: bar.value > 0 ? `${Math.max((bar.value / max) * 100, 4)}%` : '2px' }}
             />
@@ -612,7 +612,7 @@ function RankedList({
           </div>
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-primary/70"
+              className="h-full rounded-full bg-theme-accent/70"
               style={{ width: `${Math.max(item.share * 100, 2)}%` }}
             />
           </div>

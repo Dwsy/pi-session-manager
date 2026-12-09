@@ -32,7 +32,7 @@ export default function DataSourcesSettings({
     (dir: string) => dir !== DEFAULT_SESSION_DIR,
   );
   const inputAccentClass =
-    "placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-info/40";
+    "placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-theme-accent/40";
 
   const buildSessionDirs = (includeDefault: boolean, nextDirs: string[]) =>
     includeDefault ? [DEFAULT_SESSION_DIR, ...nextDirs] : nextDirs;

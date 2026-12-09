@@ -60,7 +60,7 @@ const CHART_HEIGHT = 170
 function toolbarButtonClass(open: boolean) {
   return `inline-flex h-7 items-center gap-1.5 border px-2 text-xs transition-colors ${
     open
-      ? 'border-primary/35 bg-primary/10 text-foreground'
+      ? 'border-theme-accent/35 bg-theme-accent/10 text-foreground'
       : 'border-border/70 bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground'
   }`
 }
@@ -72,13 +72,13 @@ function iconButtonClass() {
 function tabButtonClass(active: boolean) {
   return `inline-flex h-8 items-center border-b-2 px-2 text-[11px] font-medium transition-colors ${
     active
-      ? 'border-primary text-foreground'
+      ? 'border-theme-accent text-foreground'
       : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
   }`
 }
 
 function metricTone(value: number) {
-  if (value > 0) return 'border-l-2 border-primary/70'
+  if (value > 0) return 'border-l-2 border-theme-accent/70'
   if (value < 0) return 'border-l-2 border-warning/80'
   return 'border-l-2 border-border'
 }
@@ -159,7 +159,7 @@ function insightTitle(insight: CacheUsageInsight, t: PsmPluginI18nClient['t']) {
 
 function insightTone(severity: CacheUsageInsight['severity']) {
   if (severity === 'warning') return 'border-l-2 border-warning/80'
-  if (severity === 'success') return 'border-l-2 border-primary/70'
+  if (severity === 'success') return 'border-l-2 border-success/70'
   return 'border-l-2 border-info/70'
 }
 
@@ -251,7 +251,7 @@ function PercentBarChart({ values, width, locale }: { values: number[]; width: n
             width={barWidth}
             height={Math.max(2, height)}
             rx="2"
-            className="fill-primary/70"
+            className="fill-theme-accent/70"
           />
         )
       })}
@@ -275,14 +275,14 @@ function PercentLineChart({ values, width, locale }: { values: number[]; width: 
       <polyline
         points={points.join(' ')}
         fill="none"
-        className="stroke-primary/70"
+        className="stroke-theme-accent/70"
         strokeWidth="2"
         strokeLinejoin="round"
         strokeLinecap="round"
       />
       {points.map((point, index) => {
         const [cx, cy] = point.split(',')
-        return <circle key={`dot-${index}`} cx={cx} cy={cy} r="2.5" className="fill-primary/70" />
+        return <circle key={`dot-${index}`} cx={cx} cy={cy} r="2.5" className="fill-theme-accent/70" />
       })}
       <line x1={14} x2={chartWidth - 8} y1={geometry.bottom} y2={geometry.bottom} className="stroke-muted/30" strokeWidth="1" />
     </svg>
@@ -318,7 +318,7 @@ function StackedTotalsChart({ input, cacheWrite, cacheRead, width, locale }: {
           <g key={`stack-${index}`}>
             <rect x={x} y={inputY} width={barWidth} height={Math.max(2, inputHeight)} className="fill-muted" rx="2" />
             <rect x={x} y={writeY} width={barWidth} height={Math.max(2, writeHeight)} className="fill-warning" rx="2" />
-            <rect x={x} y={readY} width={barWidth} height={Math.max(2, readHeight)} className="fill-primary/70" rx="2" />
+            <rect x={x} y={readY} width={barWidth} height={Math.max(2, readHeight)} className="fill-theme-accent/70" rx="2" />
           </g>
         )
       })}
@@ -700,7 +700,7 @@ export function CacheUsagePanel({
             <div className="text-muted-foreground">{t('session.cacheUsage.stats.promptTotal', 'Prompt total')}</div>
             <div className="mt-0.5 font-mono text-foreground">{stats ? formatInt(stats.activeBranchTotals.promptTotal, language) : '—'}</div>
           </div>
-          <div className="border-l-2 border-primary/70 px-2">
+          <div className="border-l-2 border-theme-accent/70 px-2">
             <div className="text-muted-foreground">{t('session.cacheUsage.stats.cacheRead', 'Cache hit')}</div>
             <div className="mt-0.5 font-mono text-foreground">{stats ? formatInt(stats.activeBranchTotals.cacheRead, language) : '—'}</div>
           </div>
@@ -711,7 +711,7 @@ export function CacheUsagePanel({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-muted-foreground">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-theme-accent" aria-hidden="true" />
           <span>{t('session.cacheUsage.formula', 'cacheRead / (input + cacheRead + cacheWrite)')}</span>
           {lastUpdatedAt ? (
             <span className="ml-auto">{t('session.cacheUsage.updated', 'Updated {{time}}', { time: formatTimestamp(lastUpdatedAt.toISOString(), language) })}</span>
@@ -727,7 +727,7 @@ export function CacheUsagePanel({
       </nav>
 
       {refreshing || (error && stats) ? (
-        <div className={`flex min-h-8 shrink-0 items-center justify-between gap-2 border-b px-3 py-1.5 text-xs ${error ? 'border-destructive/30 bg-destructive/5 text-destructive' : 'border-border/70 bg-primary/5 text-muted-foreground'}`} role="status">
+        <div className={`flex min-h-8 shrink-0 items-center justify-between gap-2 border-b px-3 py-1.5 text-xs ${error ? 'border-destructive/30 bg-destructive/5 text-destructive' : 'border-border/70 bg-foreground/5 text-muted-foreground'}`} role="status">
           <span>{error ? t('session.cacheUsage.refreshFailed', 'Refresh failed: {{message}}', { message: error }) : t('session.cacheUsage.refreshing', 'Refreshing cache usage...')}</span>
           {error ? <button type="button" onClick={handleRefresh} className="border border-[color:color-mix(in_srgb,currentColor_30%,transparent)] px-2 py-1 text-[11px] hover:bg-background/40">{t('session.cacheUsage.retry', 'Retry')}</button> : null}
         </div>
@@ -760,7 +760,7 @@ export function CacheUsagePanel({
                   ))}
                 </div>
               ) : (
-                <div className="border-l-2 border-primary/70 px-3 py-2 text-sm text-muted-foreground">
+                <div className="border-l-2 border-success/70 px-3 py-2 text-sm text-muted-foreground">
                   {t('session.cacheUsage.insights.empty', 'No cache anomalies detected in this session.')}
                 </div>
               )}
@@ -796,14 +796,14 @@ export function CacheUsagePanel({
                   <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-muted-foreground">
                     <span><span className="mr-1 inline-block h-2 w-2 bg-muted" />{t('session.cacheUsage.stats.input', 'Input (uncached)')}</span>
                     <span><span className="mr-1 inline-block h-2 w-2 bg-warning" />{t('session.cacheUsage.stats.cacheWrite', 'Cache write')}</span>
-                    <span><span className="mr-1 inline-block h-2 w-2 bg-primary/70" />{t('session.cacheUsage.stats.cacheRead', 'Cache hit')}</span>
+                    <span><span className="mr-1 inline-block h-2 w-2 bg-theme-accent/70" />{t('session.cacheUsage.stats.cacheRead', 'Cache hit')}</span>
                   </div>
                 </>
               ) : null}
             </div>
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-b border-border/70 pb-4 text-xs sm:grid-cols-4">
-              <div className="border-l-2 border-primary/70 px-2"><div className="text-muted-foreground">{t('session.cacheUsage.summary.latest', 'Latest')}</div><div className="mt-1 font-mono text-foreground">{formatPercent(latestPoint, language)}</div></div>
+              <div className="border-l-2 border-theme-accent/70 px-2"><div className="text-muted-foreground">{t('session.cacheUsage.summary.latest', 'Latest')}</div><div className="mt-1 font-mono text-foreground">{formatPercent(latestPoint, language)}</div></div>
               <div className="border-l-2 border-border px-2"><div className="text-muted-foreground">{t('session.cacheUsage.summary.min', 'Min')}</div><div className="mt-1 font-mono text-foreground">{formatPercent(minHit, language)}</div></div>
               <div className="border-l-2 border-border px-2"><div className="text-muted-foreground">{t('session.cacheUsage.summary.max', 'Max')}</div><div className="mt-1 font-mono text-foreground">{formatPercent(maxHit, language)}</div></div>
               <div className="border-l-2 border-border px-2"><div className="text-muted-foreground">{t('session.cacheUsage.summary.turns', 'Turns')}</div><div className="mt-1 font-mono text-foreground">{formatInt(stats.messages.length, language)}</div></div>
@@ -829,7 +829,7 @@ export function CacheUsagePanel({
               <div className="space-y-0">
                 {recentMessages.map((message) => (
                   <div key={message.id} className="relative border-l border-border/70 py-3 pl-3 first:pt-0 last:pb-0">
-                    <span className={`absolute -left-[4px] top-4 h-1.5 w-1.5 rounded-full ${message.modelChanged || message.cacheWriteSpike ? 'bg-warning' : 'bg-primary/70'}`} aria-hidden="true" />
+                    <span className={`absolute -left-[4px] top-4 h-1.5 w-1.5 rounded-full ${message.modelChanged || message.cacheWriteSpike ? 'bg-warning' : 'bg-theme-accent/70'}`} aria-hidden="true" />
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">

@@ -28,7 +28,7 @@ export default function KanbanBulkToolbar({
       </span>
       <select
         aria-label={t('plugins.kanbanBoard.bulk.moveSelected', 'Move selected')}
-        className="h-7 max-w-[160px] rounded-md border border-border/35 bg-background/70 px-2 text-[11px] text-foreground outline-none focus:border-primary/60"
+        className="h-7 max-w-[160px] rounded-md border border-border/35 bg-background/70 px-2 text-[11px] text-foreground outline-none focus:border-theme-accent/60"
         defaultValue=""
         onChange={(event) => {
           const statusId = event.currentTarget.value

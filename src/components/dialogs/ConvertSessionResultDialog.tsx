@@ -61,9 +61,9 @@ export default function ConvertSessionResultDialog({
         <div className="mb-4 flex shrink-0 items-center justify-between">
           <div className="flex items-center gap-2">
             {result.dry_run ? (
-              <Eye className="h-5 w-5 text-primary" />
+              <Eye className="h-5 w-5 text-theme-accent" />
             ) : (
-              <FileOutput className="h-5 w-5 text-primary" />
+              <FileOutput className="h-5 w-5 text-theme-accent" />
             )}
             <h3 id="convert-session-result-title" className="text-lg font-semibold">
               {result.dry_run
@@ -147,7 +147,7 @@ export default function ConvertSessionResultDialog({
             <button
               type="button"
               onClick={() => onRunResumeCommand(result.resume_command)}
-              className="px-3 py-2 text-sm rounded-md border border-primary/40 bg-primary/10 hover:bg-primary/15 inline-flex items-center gap-2"
+              className="px-3 py-2 text-sm rounded-md border border-theme-accent/40 bg-theme-accent/10 hover:bg-theme-accent/15 inline-flex items-center gap-2"
             >
               <FileOutput className="h-4 w-4" />
               {t('session.convert.runResume')}

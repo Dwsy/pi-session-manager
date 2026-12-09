@@ -227,7 +227,7 @@ export default function SessionContextMenu({
                       aria-hidden="true"
                     />
                     <span className="session-context-menu__text">{tag.name}</span>
-                    {assigned ? <Check className="session-context-menu__check text-primary" /> : null}
+                    {assigned ? <Check className="session-context-menu__check text-theme-accent" /> : null}
                   </button>
                 )
               })}

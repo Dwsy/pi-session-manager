@@ -570,20 +570,12 @@ export default memo(function CommandMenu({
         <button
           onClick={mode === 'commands' ? () => void handleRunCommand() : handleSelect}
           disabled={mode === 'commands' ? !selectedAction || selectedAction.disabled : mode === 'search' ? !selectedResult : true}
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[12px] font-medium motion-surface motion-color ${
-            mode === 'commands' ? selectedAction && !selectedAction.disabled : mode === 'search' ? selectedResult : false
-              ? "border-foreground/10 bg-foreground text-background hover:opacity-90"
-              : "border-border/60 text-muted-foreground/45 cursor-not-allowed bg-surface/30"
-          }`}
+          className="inline-flex items-center gap-2 rounded-full border border-transparent px-4 py-2 text-[12px] font-medium motion-surface motion-color enabled:theme-accent-bg-strong disabled:cursor-not-allowed disabled:border-border/60 disabled:bg-surface/30 disabled:text-muted-foreground/45"
         >
           <ArrowUpRight className="w-4 h-4" />
           <span>{mode === 'commands' ? t("command.actions.run", "Run") : mode === 'dev' ? t("command.actions.inspect", "Inspect") : t("command.actions.go")}</span>
           <kbd
-            className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
-              mode === 'commands' ? selectedAction && !selectedAction.disabled : mode === 'search' ? selectedResult : false
-                ? "bg-background/10 text-background/90"
-                : "bg-surface text-muted-foreground/55"
-            }`}
+            className="rounded-full bg-[color-mix(in_srgb,currentColor_12%,transparent)] px-2 py-0.5 font-mono text-[10px]"
           >
             ↵
           </kbd>

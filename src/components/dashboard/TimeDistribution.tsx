@@ -75,7 +75,7 @@ export default function TimeDistribution({ stats, onClick }: TimeDistributionPro
 
   return (
     <DashboardCardShell
-      className={`rounded-lg p-3 ${onClick ? 'focus-within:ring-2 focus-within:ring-warning/30' : ''}`}
+      className={`rounded-lg p-3 ${onClick ? 'focus-within:ring-2 focus-within:ring-theme-accent/30' : ''}`}
     >
       {onClick ? (
         <button type="button" onClick={onClick} className="w-full text-left">

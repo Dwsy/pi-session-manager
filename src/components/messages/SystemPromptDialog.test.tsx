@@ -88,6 +88,30 @@ const snapshots: SystemPromptSnapshot[] = [
   }),
 ]
 
+const skillsXml = `<skills>
+Use the read tool.
+<available_skills>
+  <skill>
+    <name>zeta-skill</name>
+    <description>Example &amp; description
+Second line with a deployment note</description>
+    <location>/example/unique-directory/SKILL.md</location>
+  </skill>
+  <skill>
+    <name>alpha-skill</name>
+    <description>Another description</description>
+    <location>/other/SKILL.md</location>
+  </skill>
+</available_skills>
+Keep paths absolute.
+</skills>`
+
+const skillsSnapshot = snapshot(1, {
+  prompt: `Rules\n\n${skillsXml}`,
+  sections: [{ name: 'rules', text: 'Rules' }, { name: 'skills', text: skillsXml }],
+  changedSections: ['rules', 'skills'],
+})
+
 const entries: SessionEntry[] = [
   {
     type: 'message',
@@ -153,11 +177,15 @@ describe('System message snapshots', () => {
     const prompt = await screen.findByRole('button', { name: /System prompt.*Rules version one/ })
     const firstCard = prompt.closest('.system-message-card') as HTMLElement
     expect(within(firstCard).getByRole('button', { name: /Tools.*\+1.*−0.*\+read/ })).toBeTruthy()
+    prompt.focus()
     fireEvent.click(prompt)
     expect(await screen.findByRole('combobox', { name: 'Version' })).toHaveProperty('value', '1')
     expect(screen.getByRole('dialog').textContent).toContain('Rules version one')
     expect(invokeMock).toHaveBeenCalledTimes(1)
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    const close = screen.getByRole('button', { name: 'Close' })
+    expect(document.activeElement).toBe(close)
+    fireEvent.click(close)
+    expect(document.activeElement).toBe(prompt)
     fireEvent.click(within(firstCard).getByRole('button', { name: /Tools.*\+1.*−0/ }))
     expect(await screen.findByRole('tab', { name: /Tools Used/, selected: true })).toBeTruthy()
     expect(screen.getByRole('combobox', { name: 'Version' })).toHaveProperty('value', '1')
@@ -166,31 +194,91 @@ describe('System message snapshots', () => {
 })
 
 describe('SystemPromptDialog', () => {
-  it('renders skills XML as cards and copies the original section', async () => {
-    const skills = '<skills>\nUse the read tool.\n<available_skills>\n<skill>\n<name>example-skill</name>\n<description>Example &amp; description\nSecond line</description>\n<location>/example/SKILL.md</location>\n</skill>\n</available_skills>\n</skills>'
-    mockSnapshotLoad([snapshot(1, {
-      prompt: `Rules\n\n${skills}`,
-      sections: [{ name: 'rules', text: 'Rules' }, { name: 'skills', text: skills }],
-      changedSections: ['rules', 'skills'],
-    })])
+  it('lists skills in source order and expands a focused row without changing the copied XML', async () => {
+    mockSnapshotLoad([skillsSnapshot])
     renderDialog()
 
-    expect(await screen.findByText('example-skill')).toBeTruthy()
-    expect(screen.getByText('Use the read tool.')).toBeTruthy()
-    expect(screen.getByText(/Example & description/).textContent).toContain('Second line')
-    expect(screen.getByText('/example/SKILL.md')).toBeTruthy()
-    expect(screen.queryByText('Changed')).toBeNull()
+    expect(within(await screen.findByRole('list')).getAllByRole('listitem')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: /^skills/i }))
-    expect(screen.getByText('example-skill')).toBeTruthy()
+    expect(screen.getByRole('searchbox', { name: 'Search skills' })).toBeTruthy()
+    const instructions = screen.getByText('Prompt instructions')
+    const instructionsPanel = instructions.closest('details')
+    expect(instructionsPanel?.open).toBe(false)
+    fireEvent.click(instructions)
+    expect(instructionsPanel?.open).toBe(true)
+    expect(screen.getByText('Use the read tool.')).toBeTruthy()
+    expect(screen.getByText('Keep paths absolute.')).toBeTruthy()
+    expect(screen.queryByText('Changed')).toBeNull()
+
+    const rows = within(screen.getByRole('list')).getAllByRole('listitem')
+    expect(rows.map((row) => row.querySelector('summary')?.textContent)).toEqual([
+      'zeta-skillExample & description\nSecond line with a deployment note',
+      'alpha-skillAnother description',
+    ])
+    const details = rows[0].querySelector('details')
+    const summary = details?.querySelector('summary')
+    if (!details || !summary) throw new Error('Missing skill disclosure')
+    expect(details.open).toBe(false)
+    summary.focus()
+    expect(document.activeElement).toBe(summary)
+    fireEvent.click(summary)
+    expect(details.open).toBe(true)
+    expect(details.querySelector('p')?.textContent).toBe('Example & description\nSecond line with a deployment note')
+    expect(within(details).getByText('/example/unique-directory/SKILL.md')).toBeTruthy()
+    expect(rows[1].querySelector('details')?.open).toBe(false)
+    fireEvent.click(summary)
+    expect(details.open).toBe(false)
+
     fireEvent.click(screen.getByRole('button', { name: /copy skills/i }))
-    expect(copyTextMock).toHaveBeenCalledWith(skills)
+    expect(copyTextMock).toHaveBeenCalledWith(skillsXml)
     fireEvent.click(screen.getByRole('button', { name: /copy full prompt/i }))
-    expect(copyTextMock).toHaveBeenCalledWith(`Rules\n\n${skills}`)
+    expect(copyTextMock).toHaveBeenCalledWith(skillsSnapshot.prompt)
+  })
+
+  it('filters from the section picker by name, full description and path, then clears the search', async () => {
+    mockSnapshotLoad([skillsSnapshot])
+    renderDialog()
+
+    fireEvent.change(await screen.findByRole('combobox', { name: 'Sections' }), { target: { value: 'section:skills' } })
+    const skillsSection = screen.getByRole('region', { name: 'skills' })
+    const search = within(skillsSection).getByRole('searchbox', { name: 'Search skills' })
+    const status = screen.getByRole('status')
+    expect(status.textContent).toBe('2 skills')
+    for (const [query, name] of [
+      [' ALPHA ', 'alpha-skill'],
+      ['DEPLOYMENT NOTE', 'zeta-skill'],
+      ['UNIQUE-DIRECTORY', 'zeta-skill'],
+    ]) {
+      fireEvent.change(search, { target: { value: query } })
+      expect(status.textContent).toBe('1 of 2')
+      expect(within(screen.getByRole('list')).getByRole('listitem').textContent).toContain(name)
+    }
+
+    fireEvent.change(search, { target: { value: 'no matching skill' } })
+    expect(status.textContent).toBe('0 of 2')
+    expect(screen.getByText('No skills match this search')).toBeTruthy()
+    expect(screen.queryByRole('list')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(search).toHaveProperty('value', '')
+    expect(document.activeElement).toBe(search)
+    expect(status.textContent).toBe('2 skills')
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  })
+
+  it('distinguishes an empty skills section from a search with no matches', async () => {
+    const skills = '<skills><available_skills /></skills>'
+    mockSnapshotLoad([snapshot(1, { prompt: skills, sections: [{ name: 'skills', text: skills }] })])
+    renderDialog()
+
+    expect(await screen.findByText('No skills in this section')).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe('0 skills')
   })
 
   it.each([
     '<skills><available_skills><skill><name>broken</name></skills>',
     '<skills><available_skills><skill><name>extra</name><description>desc</description><location>path</location><extra>keep me</extra></skill></available_skills></skills>',
+    `<!-- preserve this note -->${skillsXml}`,
+    '<!DOCTYPE skills [<!ENTITY example "example">]><skills><available_skills /></skills>',
   ])('preserves unparseable or unfamiliar skills XML as raw text', async (skills) => {
     mockSnapshotLoad([snapshot(1, { prompt: skills, sections: [{ name: 'skills', text: skills }] })])
     renderDialog()
@@ -208,16 +296,21 @@ describe('SystemPromptDialog', () => {
     expect(screen.getAllByText('Changed')).toHaveLength(2)
     expect(screen.getByText('docs')).toBeTruthy()
 
+    const promptScrollPane = screen.getByRole('region', { name: 'Full prompt' })
     const versionSelect = screen.getByRole('combobox', { name: 'Version' })
+    promptScrollPane.scrollTop = 200
     fireEvent.change(versionSelect, { target: { value: '1' } })
 
+    expect(promptScrollPane.scrollTop).toBe(0)
     expect(screen.getByText('Rules version one')).toBeTruthy()
     expect(screen.queryByText('Changed')).toBeNull()
     expect(screen.queryByText('Rules version two')).toBeNull()
 
     const rulesButton = screen.getByRole('button', { name: /^rules/i })
+    promptScrollPane.scrollTop = 200
     fireEvent.click(rulesButton)
 
+    expect(promptScrollPane.scrollTop).toBe(0)
     expect(screen.getByText('Rules version one')).toBeTruthy()
     expect(screen.queryByText('Preamble')).toBeNull()
   })
@@ -239,7 +332,12 @@ describe('SystemPromptDialog', () => {
     mockSnapshotLoad(snapshots)
     renderDialog()
 
-    fireEvent.click(screen.getByRole('tab', { name: /Tools Used/ }))
+    const promptTab = screen.getByRole('tab', { name: 'System Prompt' })
+    promptTab.focus()
+    fireEvent.keyDown(promptTab, { key: 'ArrowRight' })
+    const toolsTab = screen.getByRole('tab', { name: /Tools Used/, selected: true })
+    expect(document.activeElement).toBe(toolsTab)
+    expect(promptTab.tabIndex).toBe(-1)
 
     expect(await screen.findByText('Read a file')).toBeTruthy()
     expect(screen.getByText('Run a command')).toBeTruthy()
@@ -283,13 +381,16 @@ describe('SystemPromptDialog', () => {
     })
   })
 
-  it('closes on Escape', async () => {
-    mockSnapshotLoad(snapshots)
+  it('closes on Escape after input composition has ended', async () => {
+    mockSnapshotLoad([skillsSnapshot])
     const { onClose } = renderDialog()
 
-    await screen.findByText('Rules version two')
-    fireEvent.keyDown(window, { key: 'Escape' })
+    const search = await screen.findByRole('searchbox', { name: 'Search skills' })
+    search.focus()
+    fireEvent.keyDown(search, { key: 'Escape', isComposing: true })
+    expect(onClose).not.toHaveBeenCalled()
 
+    fireEvent.keyDown(search, { key: 'Escape' })
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 })

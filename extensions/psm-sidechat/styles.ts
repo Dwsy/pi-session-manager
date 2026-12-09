@@ -2,7 +2,7 @@ export const sideChatStyles = {
   toolbarButton(open: boolean) {
     return `inline-flex h-7 items-center gap-1.5 rounded-lg border px-2 text-xs transition-colors ${
       open
-        ? 'border-primary/35 bg-primary/12 text-foreground hover:bg-primary/16'
+        ? 'border-theme-accent/35 bg-theme-accent/[0.12] text-foreground hover:bg-theme-accent/[0.16]'
         : 'border-border/70 bg-secondary text-muted-foreground hover:bg-secondary-hover hover:text-foreground'
     }`
   },

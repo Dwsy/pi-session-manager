@@ -448,7 +448,7 @@ export default function SessionViewerTabs({
               data-active={active || undefined}
               data-pinned={pinned || undefined}
               className={`group flex items-center shrink-0 min-w-0 rounded-md ${
-                active ? "bg-secondary" : "hover:bg-secondary/60"
+                active ? "bg-theme-accent/[0.12]" : "hover:bg-secondary/60"
               }`}
               onContextMenu={(event) => handleTabContextMenu(event, tab.id)}
               onMouseDown={(event) => {

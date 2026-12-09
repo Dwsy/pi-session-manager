@@ -204,7 +204,7 @@ export default function ModelConfigCenter() {
                     onClick={() => setMainTab(item.id)}
                     className={`inline-flex h-7 items-center gap-1.5 rounded px-2.5 text-[11px] font-medium transition-colors focus-ring ${
                       active
-                        ? "settings-accent-bg-strong text-primary-foreground shadow-xs"
+                        ? "settings-accent-bg-strong shadow-xs"
                         : "text-muted-foreground hover:bg-accent/10 hover:text-foreground"
                     }`}
                   >
@@ -222,7 +222,7 @@ export default function ModelConfigCenter() {
                 <span className="text-foreground">{versions.length}</span>V
               </span>
               {selectedProvider && (
-                <span className="hidden max-w-[220px] truncate rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary xl:inline-block">
+                <span className="hidden max-w-[220px] truncate rounded border border-theme-accent/25 bg-theme-accent/10 px-1.5 py-0.5 text-[10px] font-medium text-primary xl:inline-block">
                   {selectedProvider}
                   {selectedModelEntry && ` / ${activeModelLabel}`}
                 </span>
@@ -258,10 +258,10 @@ export default function ModelConfigCenter() {
                 type="button"
                 onClick={() => void saveConfig()}
                 disabled={saving}
-                className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-semibold text-primary-foreground shadow-xs transition-colors active:scale-95 focus-ring disabled:opacity-60 ${
+                className={`inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[11px] font-semibold shadow-xs transition-colors active:scale-95 focus-ring disabled:opacity-60 ${
                   isDirty
-                    ? "bg-warning hover:bg-warning/90"
-                    : "bg-primary hover:bg-primary/90"
+                    ? "bg-warning text-primary-foreground hover:bg-warning/90"
+                    : "settings-accent-bg-strong"
                 }`}
               >
                 {saving ? (

@@ -15,7 +15,7 @@ export default function SettingsSelect({
 }: SettingsSelectProps) {
   return (
     <select
-      className={`w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-foreground focus:outline-none focus:border-info motion-color motion-surface ${className}`}
+      className={`w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-foreground focus:outline-none focus:border-theme-accent motion-color motion-surface ${className}`}
       {...props}
     >
       {children}

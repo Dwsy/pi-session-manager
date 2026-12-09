@@ -169,8 +169,8 @@ export default function AdvancedSettings(
   const isRemoteBind = serverSettings?.bind_addr === "0.0.0.0";
 
   const inputAccentClass =
-    "placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-info/40";
-  const selectAccentClass = "focus:ring-2 focus:ring-info/40";
+    "placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-theme-accent/40";
+  const selectAccentClass = "focus:ring-2 focus:ring-theme-accent/40";
 
   return (
     <div className="space-y-6">

@@ -308,7 +308,7 @@ export default function SessionSortSelect({
                 className={`session-sort-menu__item ${active ? 'session-sort-menu__item--active' : highlighted ? 'session-sort-menu__item--highlighted' : ''}`}
               >
                 <span>{t(option.labelKey, { defaultValue: option.fallback })}</span>
-                {active && <Check className="h-3.5 w-3.5 text-primary" />}
+                {active && <Check className="h-3.5 w-3.5 text-theme-accent" />}
               </button>
             )
           })}

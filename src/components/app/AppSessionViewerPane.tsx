@@ -467,9 +467,9 @@ function AppSessionViewerPane({
     viewerController,
   ]);
 
-  const featureToggleClass = "p-1.5 text-xs rounded border border-border/70 bg-secondary hover:bg-secondary-hover active:bg-secondary-hover transition-colors";
-  const featureToggleActiveClass = "border-primary/35 bg-primary/12 text-foreground";
-  const featureToggleInactiveClass = "text-muted-foreground";
+  const featureToggleClass = "p-1.5 text-xs rounded border transition-colors";
+  const featureToggleActiveClass = "border-theme-accent/35 bg-theme-accent/[0.12] text-foreground hover:bg-theme-accent/[0.18] active:bg-theme-accent/[0.18]";
+  const featureToggleInactiveClass = "border-border/70 bg-secondary text-muted-foreground hover:bg-secondary-hover active:bg-secondary-hover";
   const rightFeatureToggleLabel = t("session.toolbar.rightPanelButtons", "Right panel buttons");
   const bottomFeatureToggleLabel = t("session.toolbar.sessionFeatures", "Session features");
   const pinToToolbarLabel = t("session.toolbar.pinToToolbar", "Pin to toolbar");
@@ -728,7 +728,7 @@ function AppSessionViewerPane({
                 className={[
                   "inline-flex h-7 items-center rounded-md border px-2.5 text-[11px] font-medium transition-colors",
                   active
-                    ? "border-primary/30 bg-primary/12 text-foreground"
+                    ? "border-theme-accent/30 bg-theme-accent/[0.12] text-foreground"
                     : "border-transparent bg-transparent text-muted-foreground hover:border-border/60 hover:bg-background/25 hover:text-foreground",
                 ].join(" ")}
               >

@@ -395,7 +395,7 @@ export default function DailyView({ ctx, active }: DailyViewProps) {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search messages"
-                className="h-8 w-full rounded border border-border bg-card pl-8 pr-8 text-xs outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
+                className={`h-8 w-full rounded border bg-card pl-8 pr-8 text-xs outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30 ${search.trim() ? 'border-theme-accent/40' : 'border-border'}`}
               />
               {search && (
                 <button
@@ -412,7 +412,7 @@ export default function DailyView({ ctx, active }: DailyViewProps) {
             <select
               value={project}
               onChange={(event) => setProject(event.target.value)}
-              className="h-8 min-w-0 max-w-52 rounded border border-border bg-card px-2.5 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+              className={`h-8 min-w-0 max-w-52 rounded border px-2.5 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30 ${project ? 'border-theme-accent/40 bg-theme-accent/10' : 'border-border bg-card'}`}
               aria-label="Project filter"
             >
               <option value="">All projects</option>
@@ -436,7 +436,7 @@ export default function DailyView({ ctx, active }: DailyViewProps) {
         <div className="mt-2.5 grid gap-2 border-t border-border/50 pt-2.5 lg:grid-cols-[auto_minmax(18rem,1fr)] lg:items-center lg:gap-5">
           <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <MessageSquareText className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <MessageSquareText className="h-3.5 w-3.5 text-theme-accent" aria-hidden="true" />
               <strong className="font-semibold tabular-nums text-foreground">{filteredPrompts.length}</strong>
               messages
             </span>
@@ -461,7 +461,7 @@ export default function DailyView({ ctx, active }: DailyViewProps) {
               {summary.hourlyCounts.map((count, hour) => (
                 <span key={hour} className="flex h-full min-w-0 items-end" title={`${hourLabel(hour)} · ${count} message${count === 1 ? '' : 's'}`}>
                   <span
-                    className={`block w-full rounded-sm ${count ? 'bg-primary/65' : 'bg-muted/45'} ${currentHour === hour ? 'ring-1 ring-primary' : ''}`}
+                    className={`block w-full rounded-sm ${count ? 'bg-theme-accent/65' : 'bg-muted/45'} ${currentHour === hour ? 'ring-1 ring-theme-accent' : ''}`}
                     style={{ height: `${count ? Math.max(18, Math.round(count / maxHourlyCount * 100)) : 8}%` }}
                   />
                 </span>
@@ -518,11 +518,11 @@ export default function DailyView({ ctx, active }: DailyViewProps) {
                       <div className="flex min-w-0 items-baseline gap-2">
                         <h2
                           id={`daily-hour-${group.hour}`}
-                          className={`text-xs font-semibold tabular-nums ${isCurrentHour ? 'text-primary' : 'text-foreground'}`}
+                          className={`text-xs font-semibold tabular-nums ${isCurrentHour ? 'text-theme-accent' : 'text-foreground'}`}
                         >
                           {hourLabel(group.hour)}
                         </h2>
-                        {isCurrentHour && <span className="text-[9px] font-medium uppercase tracking-wide text-primary">Now</span>}
+                        {isCurrentHour && <span className="text-[9px] font-medium uppercase tracking-wide text-theme-accent">Now</span>}
                       </div>
                       <span className="shrink-0 text-[9px] tabular-nums text-muted-foreground">
                         {group.prompts.length} message{group.prompts.length === 1 ? '' : 's'} · {group.sessionCount} session{group.sessionCount === 1 ? '' : 's'}
@@ -634,7 +634,7 @@ export default function DailyView({ ctx, active }: DailyViewProps) {
               </button>
               <button
                 type="button"
-                className="flex h-8 items-center gap-1.5 rounded bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="flex h-8 items-center gap-1.5 rounded theme-accent-bg-strong px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 onClick={openSession}
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

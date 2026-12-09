@@ -103,10 +103,10 @@ export default function CommandActionList({
                         title={action.disabledReason || action.command.id}
                         className={[
                           'group flex w-full items-center gap-3 rounded-md px-3 py-1.5 text-left motion-color',
-                          'focus:outline-none focus-visible:bg-info/[0.06]',
+                          'focus:outline-none focus-visible:bg-theme-accent/10',
                           action.disabled ? 'opacity-45' : '',
                           isSelected
-                            ? 'bg-foreground/[0.05] text-foreground'
+                            ? 'bg-theme-accent/[0.12] text-foreground'
                             : 'text-foreground/95 hover:bg-foreground/[0.035]',
                         ].join(' ')}
                       >

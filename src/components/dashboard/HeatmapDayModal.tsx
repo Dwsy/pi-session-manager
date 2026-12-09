@@ -477,7 +477,7 @@ export default function HeatmapDayModal({
                           x2={selectedTrendPoint.x}
                           y1={TOKEN_TREND_CHART.top}
                           y2={TOKEN_TREND_CHART.bottom + 3}
-                          stroke="rgb(var(--color-foreground) / 0.22)"
+                          stroke="rgb(var(--color-ring) / 0.55)"
                           strokeDasharray="3 3"
                           strokeWidth="1"
                           vectorEffect="non-scaling-stroke"
@@ -551,7 +551,7 @@ export default function HeatmapDayModal({
                             <button
                               key={item.hour}
                               type="button"
-                              className={`h-full rounded-[3px] relative overflow-hidden focus-ring ${isSelected ? 'ring-1 ring-info/70' : 'hover:bg-background/30'}`}
+                              className={`h-full rounded-[3px] relative overflow-hidden focus-ring ${isSelected ? 'ring-1 ring-theme-accent/70' : 'hover:bg-background/30'}`}
                               aria-label={`${item.hour.toString().padStart(2, '0')}:00 · ${item.count} ${t('dashboard.heatmapModal.messageUnit', 'messages')}`}
                               style={{ backgroundColor: item.count === 0 ? 'rgb(var(--color-muted-foreground) / 0.12)' : withAlpha(barColor, 0.18) }}
                               title={`${item.hour.toString().padStart(2, '0')}:00 · ${item.count}`}
@@ -561,7 +561,7 @@ export default function HeatmapDayModal({
                                 className="absolute bottom-0 left-0 right-0"
                                 style={{
                                   height: `${heightPercent}%`,
-                                  backgroundColor: isSelected ? 'rgb(var(--color-info))' : barColor,
+                                  backgroundColor: isSelected ? 'rgb(var(--color-ring))' : barColor,
                                 }}
                               />
                             </button>
@@ -580,7 +580,7 @@ export default function HeatmapDayModal({
 
                 <section
                   ref={projectsRef}
-                  className={`xl:col-span-4 rounded-md border bg-card/55 border-border p-3.5 min-h-0 flex flex-col shadow-sm ${focusPanel === 'projects' ? 'ring-1 ring-primary/45' : ''}`}
+                  className={`xl:col-span-4 rounded-md border bg-card/55 border-border p-3.5 min-h-0 flex flex-col shadow-sm ${focusPanel === 'projects' ? 'ring-1 ring-theme-accent/45' : ''}`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
@@ -641,7 +641,7 @@ export default function HeatmapDayModal({
 
                 <section
                   ref={sessionsRef}
-                  className={`xl:col-span-8 rounded-md border bg-card/55 border-border p-3.5 min-h-0 flex flex-col shadow-sm ${focusPanel === 'sessions' ? 'ring-1 ring-primary/45' : ''}`}
+                  className={`xl:col-span-8 rounded-md border bg-card/55 border-border p-3.5 min-h-0 flex flex-col shadow-sm ${focusPanel === 'sessions' ? 'ring-1 ring-theme-accent/45' : ''}`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-medium text-foreground flex items-center gap-2">

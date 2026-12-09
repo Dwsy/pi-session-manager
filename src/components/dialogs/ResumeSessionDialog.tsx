@@ -148,7 +148,7 @@ export default function ResumeSessionDialog({
       >
         <div className="mb-2 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Play className="h-4 w-4 shrink-0 text-primary" />
+            <Play className="h-4 w-4 shrink-0 text-theme-accent" />
             <h3 id="resume-session-title" className="truncate text-sm font-semibold">
               {mode === "copy"
                 ? t(
@@ -188,14 +188,14 @@ export default function ResumeSessionDialog({
               onFocus={() => setTarget(option.slug)}
               className={`flex min-w-0 w-full items-center gap-2 rounded-md border px-2.5 py-2 text-left text-xs focus-ring ${
                 target === option.slug
-                  ? "border-primary/40 bg-primary/10"
+                  ? "border-theme-accent/40 bg-theme-accent/10"
                   : "border-border/70 bg-background hover:bg-muted"
               }`}
             >
               <AgentIcon source={option.slug} size={15} />
               <span className="min-w-0 flex-1 truncate font-medium">{option.display_name}</span>
               {target === option.slug && (
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-theme-accent" />
               )}
             </button>
           ))}

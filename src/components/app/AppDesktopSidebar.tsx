@@ -215,7 +215,7 @@ function AppDesktopSidebar({
                 role="radio"
                 aria-checked={sidebarMode === "list"}
                 aria-label={t("app.viewMode.list")}
-                className={`p-1 rounded motion-color motion-press focus-ring ${sidebarMode === "list" ? "text-blue-400 bg-secondary" : "text-muted-foreground hover:text-foreground"}`}
+                className={`p-1 rounded motion-color motion-press focus-ring ${sidebarMode === "list" ? "bg-theme-accent/[0.12] text-theme-accent" : "text-muted-foreground hover:text-foreground"}`}
                 title={t("app.viewMode.list")}
               >
                 <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,7 +228,7 @@ function AppDesktopSidebar({
                 role="radio"
                 aria-checked={sidebarMode === "project"}
                 aria-label={t("app.viewMode.project")}
-                className={`p-1 rounded motion-color motion-press focus-ring ${sidebarMode === "project" ? "text-blue-400 bg-secondary" : "text-muted-foreground hover:text-foreground"}`}
+                className={`p-1 rounded motion-color motion-press focus-ring ${sidebarMode === "project" ? "bg-theme-accent/[0.12] text-theme-accent" : "text-muted-foreground hover:text-foreground"}`}
                 title={t("app.viewMode.project")}
               >
                 <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -242,7 +242,7 @@ function AppDesktopSidebar({
                   role="radio"
                   aria-checked={item.active}
                   aria-label={item.label}
-                  className={`p-1 rounded motion-color motion-press focus-ring ${item.active ? "text-blue-400 bg-secondary" : "text-muted-foreground hover:text-foreground"}`}
+                  className={`p-1 rounded motion-color motion-press focus-ring ${item.active ? "bg-theme-accent/[0.12] text-theme-accent" : "text-muted-foreground hover:text-foreground"}`}
                   title={item.label}
                 >
                   <AppViewIcon icon={item.icon} />
@@ -270,7 +270,7 @@ function AppDesktopSidebar({
                 aria-expanded={appMenuOpen}
                 className={`p-1 rounded motion-color motion-press focus-ring ml-0.5 ${
                   appMenuOpen
-                    ? "text-blue-400 bg-secondary"
+                    ? "bg-theme-accent/[0.12] text-theme-accent"
                     : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
                 title={t("app.sidebar.moreApps", "More apps")}

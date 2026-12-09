@@ -412,7 +412,7 @@ export default function ResourcesTab({ cwd = null }: ResourcesTabProps) {
                   <span
                     className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
                       active
-                        ? "bg-black/10 text-primary-foreground/90 dark:bg-white/15"
+                        ? "bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
                         : "bg-background/70 text-muted-foreground"
                     }`}
                   >

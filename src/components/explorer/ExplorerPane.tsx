@@ -168,7 +168,7 @@ export default function ExplorerPane({
                 current?.sessionId === session.id ? null : { sessionId: session.id, anchor },
               );
             }}
-            className="rounded p-1 text-muted-foreground/60 hover:text-blue-400 motion-color focus-ring"
+            className="rounded p-1 text-muted-foreground/60 hover:text-theme-accent motion-color focus-ring"
             title={t("tags.assign")}
           >
             <Tags className="h-3 w-3" />
@@ -198,7 +198,7 @@ export default function ExplorerPane({
               event.stopPropagation();
               onConvertSession(session);
             }}
-            className="rounded p-1 text-muted-foreground/60 hover:text-primary motion-color focus-ring"
+            className="rounded p-1 text-muted-foreground/60 hover:text-theme-accent motion-color focus-ring"
             title={t("session.convert.title")}
           >
             <ArrowRightLeft className="h-3 w-3" />

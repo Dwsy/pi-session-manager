@@ -170,7 +170,7 @@ function AuthGate({ children }: AuthGateProps) {
               type="submit"
               disabled={loading || !tokenInput.trim()}
               className="
-                w-full rounded-md bg-primary py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-ring
+                w-full rounded-md theme-accent-bg-strong py-2.5 text-sm font-medium focus-ring
                 disabled:opacity-40 disabled:cursor-not-allowed
                 flex items-center justify-center gap-2
               "

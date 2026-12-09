@@ -51,7 +51,7 @@ export default function CommandFilterBar({
   const segmentBase =
     'inline-flex items-center gap-1.5 rounded-[5px] px-2.5 py-[3px] text-[11px] transition-colors select-none'
   const segmentActive =
-    'bg-background text-foreground shadow-[0_0_0_0.5px_rgb(var(--color-border)/0.9),0_1px_1.5px_rgb(0_0_0/0.06)]'
+    'bg-theme-accent/[0.12] text-foreground shadow-[0_0_0_0.5px_rgb(var(--color-ring)/0.35),0_1px_1.5px_rgb(0_0_0/0.06)]'
   const segmentInactive = 'text-muted-foreground hover:text-foreground'
   const segmentedGroup =
     'inline-flex items-center gap-[2px] rounded-md border border-border/70 bg-surface/35 p-[2px]'
@@ -97,7 +97,7 @@ export default function CommandFilterBar({
                   <span
                     className={`inline-flex min-w-[16px] items-center justify-center rounded-[3px] px-1 text-[10px] font-semibold tabular-nums ${
                       isActive
-                        ? 'bg-foreground/10 text-foreground'
+                        ? 'bg-theme-accent/10 text-foreground'
                         : 'bg-surface/60 text-muted-foreground'
                     }`}
                   >

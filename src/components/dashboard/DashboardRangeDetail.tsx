@@ -91,7 +91,7 @@ export default function DashboardRangeDetail({ granularity, stats, rangeStart, r
           return (
             <div key={weekStart} className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-3 rounded border border-border/55 bg-background/40 px-2.5 py-2">
               <span className="text-[10px] font-medium text-foreground">{t('dashboard.rangeDetail.weekNumber', 'Week {{number}}', { number: index + 1 })}</span>
-              <span className="h-1.5 overflow-hidden rounded-full bg-muted/60"><span className="block h-full rounded-full bg-primary" style={{ width: `${share * 100}%` }} /></span>
+              <span className="h-1.5 overflow-hidden rounded-full bg-muted/60"><span className="block h-full rounded-full bg-theme-accent" style={{ width: `${share * 100}%` }} /></span>
               <span className="text-right text-[9px] tabular-nums text-muted-foreground">{compact(messages)} M · {sessions} S · {compact(tokens)} T</span>
             </div>
           )

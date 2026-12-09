@@ -87,7 +87,7 @@ export default function WorkspaceEditor({
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm focus:ring-1 focus:ring-ring focus:border-primary outline-none"
+              className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm focus:ring-1 focus:ring-ring focus:border-theme-accent outline-none"
               placeholder={t('plugins.kanbanBoard.workspace.namePlaceholder')}
               autoFocus
             />
@@ -124,7 +124,7 @@ export default function WorkspaceEditor({
                   onClick={() => handleToggleStatus(status.id)}
                   className={`px-2 py-1 rounded-md text-xs flex items-center gap-1 ${
                     filterStatusIds.includes(status.id)
-                      ? 'bg-primary/10 text-primary ring-1 ring-primary/50'
+                      ? 'bg-theme-accent/10 text-theme-accent ring-1 ring-theme-accent/50'
                       : 'bg-muted hover:bg-muted/80 text-muted-foreground'
                   }`}
                 >
@@ -148,7 +148,7 @@ export default function WorkspaceEditor({
                     onClick={() => handleToggleSource(source.slug)}
                     className={`px-2 py-1 rounded-md text-xs flex items-center gap-1 ${
                       sourceFilterSlugs.includes(source.slug)
-                        ? 'bg-primary/10 text-primary ring-1 ring-primary/50'
+                        ? 'bg-theme-accent/10 text-theme-accent ring-1 ring-theme-accent/50'
                         : 'bg-muted hover:bg-muted/80 text-muted-foreground'
                     }`}
                   >
@@ -170,7 +170,7 @@ export default function WorkspaceEditor({
           <button
             onClick={handleSave}
             disabled={!name.trim()}
-            className="px-3 py-1.5 rounded-md text-sm bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 motion-color"
+            className="px-3 py-1.5 rounded-md text-sm theme-accent-bg-strong disabled:opacity-50 motion-color"
           >
             {t('common.save')}
           </button>

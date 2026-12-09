@@ -139,9 +139,9 @@ export default function MeshTopologyView({
 
           {/* Center Node: Mesh Hub Router */}
           <g transform={`translate(${layout.cx}, ${layout.cy})`}>
-            <circle r="36" fill="rgb(var(--color-card, 36 37 54))" stroke="rgb(var(--accent-rgb, 138 190 183))" strokeWidth="2" filter="url(#glow-hub)" />
+            <circle r="36" fill="rgb(var(--color-card, 36 37 54))" stroke="var(--accent)" strokeWidth="2" filter="url(#glow-hub)" />
             <circle r="42" fill="none" stroke="rgb(16, 185, 129)" strokeWidth="1" opacity="0.4" className="animate-ping" />
-            <Network className="h-6 w-6 text-primary -translate-x-3 -translate-y-3 pointer-events-none" />
+            <Network className="h-6 w-6 text-theme-accent -translate-x-3 -translate-y-3 pointer-events-none" />
             <text y="48" textAnchor="middle" className="text-[10px] font-mono fill-muted-foreground font-semibold">
               Mesh Hub :9221
             </text>
@@ -171,7 +171,7 @@ export default function MeshTopologyView({
                 <circle
                   r={isSelected ? 22 : 18}
                   fill="rgb(var(--color-card, 36 37 54))"
-                  stroke={isRunning ? 'rgb(16, 185, 129)' : isSelected ? 'rgb(var(--color-primary))' : 'rgb(var(--borderMuted, 80 80 80))'}
+                  stroke={isSelected ? 'var(--accent)' : isRunning ? 'rgb(16, 185, 129)' : 'var(--borderMuted, rgb(80 80 80))'}
                   strokeWidth={isSelected ? 3 : 2}
                   className="transition-all duration-200 group-hover:scale-110"
                 />
@@ -187,7 +187,7 @@ export default function MeshTopologyView({
                   y="30"
                   textAnchor="middle"
                   className={`text-[11px] font-medium transition-colors ${
-                    isSelected ? 'fill-primary font-bold' : 'fill-foreground group-hover:fill-primary'
+                    isSelected ? 'fill-theme-accent font-bold' : 'fill-foreground group-hover:fill-theme-accent'
                   }`}
                 >
                   {peer.repoName}
@@ -228,7 +228,7 @@ export default function MeshTopologyView({
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-[10px] font-medium bg-secondary text-foreground">
-                  <span className={`h-2 w-2 rounded-full ${selectedPeer.status === 'running' ? 'bg-success animate-pulse' : 'bg-primary/70'}`} />
+                  <span className={`h-2 w-2 rounded-full ${selectedPeer.status === 'running' ? 'bg-success animate-pulse' : 'bg-sky-400'}`} />
                   <span className="uppercase">{selectedPeer.status}</span>
                 </span>
                 {selectedPeer.branch && (
@@ -294,7 +294,7 @@ export default function MeshTopologyView({
               <button
                 type="button"
                 onClick={() => onSelectPeer(selectedPeer)}
-                className="w-full flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground py-2 text-xs font-semibold hover:bg-primary/90 transition-colors shadow-xs"
+                className="w-full flex items-center justify-center gap-2 rounded-md theme-accent-bg-strong py-2 text-xs font-semibold transition-colors shadow-xs"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>打开完整会话</span>

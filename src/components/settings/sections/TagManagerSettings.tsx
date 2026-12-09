@@ -134,7 +134,7 @@ function TagNodeContent({
         )}
         {editingId === tag.id ? (
           <>
-            <input value={editName} onChange={e => onSetEditName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') onSaveEdit(); if (e.key === 'Escape') onCancelEdit() }} className="flex-1 px-2 py-1 bg-surface border border-border rounded text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-info" autoFocus />
+            <input value={editName} onChange={e => onSetEditName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') onSaveEdit(); if (e.key === 'Escape') onCancelEdit() }} className="flex-1 px-2 py-1 bg-surface border border-border rounded text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-theme-accent" autoFocus />
             <ColorPicker value={editColor} onChange={onSetEditColor} />
             <button onClick={onSaveEdit} className="text-xs text-info hover:underline">{t('common.save', 'Save')}</button>
             <button onClick={onCancelEdit} className="text-xs text-muted-foreground hover:underline">{t('common.cancel', 'Cancel')}</button>
@@ -164,8 +164,8 @@ function TagNodeContent({
           {rules.map((rule, i) => (
             <div key={i} className="flex items-center gap-2">
               <input type="checkbox" checked={rule.enabled} onChange={e => { const next = [...rules]; next[i] = { ...rule, enabled: e.target.checked }; saveRules(tag.id, next) }} className="h-3.5 w-3.5 settings-accent-color rounded" />
-              <input value={rule.pattern} onChange={e => { const next = [...rules]; next[i] = { ...rule, pattern: e.target.value }; saveRules(tag.id, next) }} placeholder={t('tags.autoRules.pattern')} className={`flex-1 px-2 py-1 bg-surface border rounded text-xs font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-info ${rule.pattern && !isValidRegex(rule.pattern) ? 'border-red-500' : 'border-border'}`} />
-              <input value={rule.description || ''} onChange={e => { const next = [...rules]; next[i] = { ...rule, description: e.target.value }; saveRules(tag.id, next) }} placeholder={t('tags.autoRules.description')} className="w-28 px-2 py-1 bg-surface border border-border rounded text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-info" />
+              <input value={rule.pattern} onChange={e => { const next = [...rules]; next[i] = { ...rule, pattern: e.target.value }; saveRules(tag.id, next) }} placeholder={t('tags.autoRules.pattern')} className={`flex-1 px-2 py-1 bg-surface border rounded text-xs font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-theme-accent ${rule.pattern && !isValidRegex(rule.pattern) ? 'border-red-500' : 'border-border'}`} />
+              <input value={rule.description || ''} onChange={e => { const next = [...rules]; next[i] = { ...rule, description: e.target.value }; saveRules(tag.id, next) }} placeholder={t('tags.autoRules.description')} className="w-28 px-2 py-1 bg-surface border border-border rounded text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-theme-accent" />
               <button onClick={() => saveRules(tag.id, rules.filter((_, j) => j !== i))} className="p-0.5 text-muted-foreground/40 hover:text-red-500"><Trash2 className="h-3 w-3" /></button>
             </div>
           ))}
@@ -300,9 +300,9 @@ export default function TagManagerSettings() {
           </div>
         )}
         <div className="flex items-center gap-2 mt-2">
-          <input value={newName} onChange={e => setNewName(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleCreate()} placeholder={t('tags.namePlaceholder')} className="flex-1 px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-info" />
+          <input value={newName} onChange={e => setNewName(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleCreate()} placeholder={t('tags.namePlaceholder')} className="flex-1 px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-theme-accent" />
           <ColorPicker value={newColor} onChange={setNewColor} />
-          <button onClick={handleCreate} disabled={!newName.trim()} className="flex items-center gap-1.5 px-3 py-2 bg-info hover:bg-info/80 text-white text-sm rounded-lg motion-color focus-ring disabled:opacity-40">
+          <button onClick={handleCreate} disabled={!newName.trim()} className="flex items-center gap-1.5 px-3 py-2 settings-accent-bg-strong text-sm rounded-lg motion-color focus-ring disabled:opacity-40">
             <Plus className="h-3.5 w-3.5" />{t('tags.add')}
           </button>
         </div>

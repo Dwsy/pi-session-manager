@@ -240,7 +240,7 @@ export default function APITestSettings() {
             <button
               onClick={runAllTests}
               disabled={isTesting}
-              className="px-4 py-2 bg-info text-info-foreground rounded-md text-sm font-medium hover:bg-info/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-4 py-2 settings-accent-bg-strong rounded-md text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               {isTesting ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
               {t('settings.apiTest.testAll', 'Test All')}

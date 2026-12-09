@@ -100,7 +100,7 @@ export default function SearchFilterBar({
           compact ? 'px-1.5 py-1' : 'px-2 py-1.5'
         } ${
           focused
-            ? 'bg-secondary ring-1 ring-border/60'
+            ? 'bg-secondary ring-1 ring-theme-accent/40'
             : 'bg-secondary/50 hover:bg-secondary/80'
         }`}
       >

@@ -225,14 +225,14 @@ export default function HeatmapTooltip({
             {point.top_project && (
               <button
                 type="button"
-                className="mt-3 pt-2.5 border-t border-border/15 w-full text-left hover:text-primary focus-ring"
+                className="group mt-3 pt-2.5 border-t border-border/15 w-full text-left focus-ring"
                 onClick={handleFilterProject}
               >
                 <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
                   {t('dashboard.stats.topProject', 'Top Project')}
                 </div>
                 <div className="font-medium text-foreground truncate flex items-center gap-1.5">
-                  <Filter className="w-3 h-3 text-muted-foreground" />
+                  <Filter className="w-3 h-3 text-muted-foreground group-hover:text-theme-accent" />
                   <span className="truncate">{point.top_project}</span>
                 </div>
               </button>
@@ -241,7 +241,7 @@ export default function HeatmapTooltip({
             <div className="mt-3 pt-2.5 border-t border-border/15 flex items-center justify-end gap-2">
               <button
                 type="button"
-                className="text-xs px-2.5 py-1.5 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 focus-ring inline-flex items-center gap-1"
+                className="text-xs px-2.5 py-1.5 rounded-md theme-accent-bg-strong focus-ring inline-flex items-center gap-1"
                 onClick={handleViewDetails}
               >
                 <ExternalLink className="w-3 h-3" />

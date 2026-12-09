@@ -141,8 +141,8 @@ export default function ExplorerProjectTable({
                 data-index={virtualRow.index}
                 data-testid="explorer-project-row"
                 tabIndex={0}
-                className={`group border-b border-border/20 last:border-b-0 motion-color hover:bg-surface/60 ${
-                  isSelected ? "bg-primary/8" : ""
+                className={`group border-b border-border/20 last:border-b-0 motion-color ${
+                  isSelected ? "bg-theme-accent/[0.08] hover:bg-theme-accent/[0.12]" : "hover:bg-surface/60"
                 }`}
                 onClick={() => onSelectProject(project.path)}
                 onKeyDown={(event) => {

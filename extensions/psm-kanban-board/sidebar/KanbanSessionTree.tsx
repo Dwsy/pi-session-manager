@@ -289,7 +289,7 @@ export default function KanbanSessionTree({
                       }}
                       aria-current={selected ? "true" : undefined}
                       className={`group mx-1 flex w-[calc(100%-0.5rem)] min-w-0 items-center gap-2 rounded-lg px-3 py-1.5 text-left focus-ring ${
-                        selected ? "bg-secondary/60" : "hover:bg-secondary/50"
+                        selected ? "bg-theme-accent/10" : "hover:bg-secondary/50"
                       }`}
                       title={session.last_message || session.first_message || session.path}
                     >

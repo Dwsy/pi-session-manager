@@ -62,9 +62,9 @@ export default function OpenInTerminalButton({
   }
 
   const variantClasses = {
-    default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+    default: 'theme-accent-bg-strong',
     outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
-    ghost: 'text-muted-foreground hover:text-primary hover:bg-primary/10',
+    ghost: 'text-muted-foreground hover:text-foreground hover:bg-theme-accent/10',
     secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
   }
 

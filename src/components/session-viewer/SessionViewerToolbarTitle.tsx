@@ -110,7 +110,7 @@ export default function SessionViewerToolbarTitle({
         onMouseDown={(event) => event.stopPropagation()}
         onClick={(event) => event.stopPropagation()}
         data-no-window-drag
-        className={`min-w-0 max-w-[min(100%,28rem)] text-base font-semibold tracking-tight truncate rounded border border-border/80 bg-background px-1.5 py-0.5 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 ${className}`}
+        className={`min-w-0 max-w-[min(100%,28rem)] text-base font-semibold tracking-tight truncate rounded border border-border/80 bg-background px-1.5 py-0.5 text-foreground focus:outline-none focus:ring-2 focus:ring-theme-accent/40 ${className}`}
         aria-label={title}
       />
     );
@@ -125,7 +125,7 @@ export default function SessionViewerToolbarTitle({
       }}
       onMouseDown={(event) => event.stopPropagation()}
       data-no-window-drag
-      className={`min-w-0 max-w-full text-left text-base font-semibold tracking-tight truncate rounded px-0.5 py-0.5 text-foreground transition-colors hover:bg-secondary/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${className}`}
+      className={`min-w-0 max-w-full text-left text-base font-semibold tracking-tight truncate rounded px-0.5 py-0.5 text-foreground transition-colors hover:bg-secondary/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-accent/40 ${className}`}
       title={displayTitle}
     >
       {displayTitle}

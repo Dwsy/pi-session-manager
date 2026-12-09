@@ -196,7 +196,7 @@ export default function AppBehaviorSettings(_: UpdateSettingsProps) {
                         <span
                           className={`ml-1.5 inline-flex items-center rounded px-1 py-px align-middle text-[10px] leading-none ${
                             defaultOn
-                              ? "bg-primary/10 text-primary"
+                              ? "bg-theme-accent/10 text-foreground"
                               : "bg-muted/60 text-muted-foreground"
                           }`}
                         >
@@ -238,10 +238,10 @@ export default function AppBehaviorSettings(_: UpdateSettingsProps) {
                   key={kind}
                   type="button"
                   onClick={() => requestDashboardRecap(kind)}
-                  className="focus-ring group flex h-9 items-center justify-between gap-2 rounded-md border border-border/60 bg-background px-3 text-xs font-medium text-foreground transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary active:scale-[0.98]"
+                  className="focus-ring group flex h-9 items-center justify-between gap-2 rounded-md border border-border/60 bg-background px-3 text-xs font-medium text-foreground transition-all hover:border-theme-accent/40 hover:bg-theme-accent/5 active:scale-[0.98]"
                 >
                   <span className="truncate">{t(key, fallback)}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-primary" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-theme-accent" />
                 </button>
               ))}
             </div>

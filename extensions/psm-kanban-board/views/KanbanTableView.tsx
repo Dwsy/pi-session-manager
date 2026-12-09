@@ -190,7 +190,7 @@ export default function KanbanTableView({
                   key={session.id}
                   ref={virtualRow ? virtualizer.measureElement : undefined}
                   data-index={virtualRow?.index}
-                  className={`group border-b border-border/20 last:border-b-0 hover:bg-secondary/35 ${active || bulkSelected ? 'bg-primary/5' : ''}`}
+                  className={`group border-b border-border/20 last:border-b-0 hover:bg-secondary/35 ${active || bulkSelected ? 'bg-theme-accent/5' : ''}`}
                   data-testid="kanban-table-row"
                   data-session-id={session.id}
                   tabIndex={0}
@@ -208,7 +208,7 @@ export default function KanbanTableView({
                   <td className="px-2 py-2 align-middle">
                     <button
                       type="button"
-                      className={`flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-ring ${bulkSelected ? 'text-primary' : ''}`}
+                      className={`flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-ring ${bulkSelected ? 'text-theme-accent' : ''}`}
                       aria-label={bulkSelected ? 'Deselect session' : 'Select session'}
                       onClick={(event) => {
                         event.stopPropagation()

@@ -84,15 +84,15 @@ export default function SessionViewerToolbar({
     ? t("session.toolbar.hideUserMarkers", "Hide message markers")
     : t("session.toolbar.showUserMarkers", "Show message markers");
   const toggleButtonBase =
-    "rounded border border-border/90 transition-colors text-foreground";
+    "rounded border transition-colors text-foreground";
   const toggleButtonActive =
-    " bg-primary/14 hover:bg-primary/18 active:bg-primary/18";
+    "border-theme-accent/35 bg-theme-accent/[0.14] hover:bg-theme-accent/[0.18] active:bg-theme-accent/[0.18]";
   const toggleButtonInactive =
     "border-border/70 bg-secondary hover:bg-secondary-hover active:bg-secondary-hover";
   const mobileQuickActionBase =
     "h-9 w-full px-1.5 inline-flex items-center justify-center gap-1 rounded-xl border text-[11px] font-medium transition-colors touch-manipulation min-w-0";
   const mobileQuickActionActive =
-    "border-primary/45 bg-primary/14 text-foreground hover:bg-primary/18 active:bg-primary/18";
+    "border-theme-accent/45 bg-theme-accent/[0.14] text-foreground hover:bg-theme-accent/[0.18] active:bg-theme-accent/[0.18]";
   const mobileQuickActionInactive =
     "border-border/70 bg-background text-foreground hover:bg-secondary active:bg-secondary";
   const mobileSheetItemClass =

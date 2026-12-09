@@ -294,10 +294,10 @@ export function ConfigBundleManager() {
                 onClick={() => {
                   void Promise.resolve(confirmDialog.onConfirm());
                 }}
-                className={`px-4 py-2 text-sm text-white rounded-md focus-ring ${
-                  confirmDialog.tone === 'danger' ? 'bg-destructive hover:bg-destructive/90' :
-                  confirmDialog.tone === 'warning' ? 'bg-amber-500 hover:bg-amber-600' :
-                  'bg-primary text-primary-foreground hover:bg-primary/90'
+                className={`px-4 py-2 text-sm rounded-md focus-ring ${
+                  confirmDialog.tone === 'danger' ? 'bg-destructive text-white hover:bg-destructive/90' :
+                  confirmDialog.tone === 'warning' ? 'bg-amber-500 text-white hover:bg-amber-600' :
+                  'settings-accent-bg-strong'
                 }`}
               >
                 {confirmDialog.confirmLabel}
@@ -321,7 +321,7 @@ export function ConfigBundleManager() {
           <button
             onClick={handleExport}
             disabled={isBusy}
-            className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-medium rounded-md focus-ring shadow-sm disabled:opacity-50"
+            className="px-4 py-2 settings-accent-bg-strong text-sm font-medium rounded-md focus-ring shadow-sm disabled:opacity-50"
           >
             {t('settings.importExport.exportSection.button', 'Export Configuration')}
           </button>
@@ -341,7 +341,7 @@ export function ConfigBundleManager() {
           <button
             onClick={handleSelectFile}
             disabled={isBusy}
-            className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-medium rounded-md focus-ring shadow-sm disabled:opacity-50"
+            className="px-4 py-2 settings-accent-bg-strong text-sm font-medium rounded-md focus-ring shadow-sm disabled:opacity-50"
           >
             {t('settings.importExport.importSection.button', 'Select File')}
           </button>
@@ -482,7 +482,7 @@ export function ConfigBundleManager() {
                   </button>
                   <button
                     onClick={handleConfirmImport}
-                    className="px-4 py-2 text-sm text-primary-foreground bg-primary hover:bg-primary/90 rounded-md focus-ring shadow-sm"
+                    className="px-4 py-2 text-sm settings-accent-bg-strong rounded-md focus-ring shadow-sm"
                   >
                     {t('settings.importExport.preview.import', 'Import & Backup')}
                   </button>

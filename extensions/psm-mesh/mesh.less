@@ -43,8 +43,8 @@
 .mesh-search .mesh-icon-button { position: absolute; right: 1px; }
 .mesh-view-switch { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 8px; border: 1px solid rgb(var(--color-border) / .4); background: rgb(var(--color-background) / .7); }
 .mesh-view-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 28px; padding: 0 9px; border-radius: 5px; color: rgb(var(--color-muted-foreground)); font-size: 11px; white-space: nowrap; }
-.mesh-view-switch button[aria-pressed=true] { color: rgb(var(--color-foreground)); background: rgb(var(--color-secondary)); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
-.mesh-view-switch button:hover { color: rgb(var(--color-foreground)); }
+.mesh-view-switch button[aria-pressed=true] { color: var(--accent); background: rgb(var(--color-ring) / .12); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.mesh-view-switch button[aria-pressed=false]:hover { color: rgb(var(--color-foreground)); }
 .mesh-toolbar__actions { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
 .mesh-filterbar { display: flex; align-items: center; flex-shrink: 0; gap: 8px; min-height: 44px; padding: 6px 16px; border-bottom: 1px solid rgb(var(--color-border) / .25); font-size: 11px; }
 .mesh-scope-select { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
@@ -132,7 +132,7 @@
 .mesh-sidebar .mesh-search input { height: 32px; font-size: 11px; }
 .mesh-repo { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 5px 8px; border-radius: 6px; border: 1px solid transparent; text-align: left; color: rgb(var(--color-muted-foreground)); font-size: 11px; }
 .mesh-repo:hover { color: rgb(var(--color-foreground)); background: rgb(var(--color-secondary) / .45); }
-.mesh-repo[aria-pressed=true] { color: rgb(var(--color-foreground)); border-color: rgb(var(--color-border) / .25); background: rgb(var(--color-secondary) / .8); }
+.mesh-repo[aria-pressed=true] { color: var(--accent); border-color: rgb(var(--color-ring) / .25); background: rgb(var(--color-ring) / .09); }
 .mesh-repo__name { flex: 1; min-width: 0; overflow: hidden; }
 .mesh-repo__name > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .mesh-repo__name small { display: block; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 9px; color: rgb(var(--color-muted-foreground)); }

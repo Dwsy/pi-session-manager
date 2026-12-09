@@ -71,7 +71,7 @@ export default function KanbanSessionMetadataMenu({
             {t("plugins.kanbanBoard.noStatus", "No status")}
           </span>
           {currentStatusId === null ? (
-            <Check className="session-context-menu__check text-primary" />
+            <Check className="session-context-menu__check text-theme-accent" />
           ) : null}
         </button>
         {surface.tags.map((status) => (
@@ -91,7 +91,7 @@ export default function KanbanSessionMetadataMenu({
               <span className="truncate">{status.name}</span>
             </span>
             {currentStatusId === status.id ? (
-              <Check className="session-context-menu__check text-primary" />
+              <Check className="session-context-menu__check text-theme-accent" />
             ) : null}
           </button>
         ))}
@@ -127,7 +127,7 @@ export default function KanbanSessionMetadataMenu({
                     <KanbanLabelBadge label={label} compact />
                   </span>
                   {assigned ? (
-                    <Check className="session-context-menu__check text-primary" />
+                    <Check className="session-context-menu__check text-theme-accent" />
                   ) : null}
                 </button>
               );

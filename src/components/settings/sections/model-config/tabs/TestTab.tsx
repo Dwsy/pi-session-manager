@@ -136,7 +136,7 @@ export function TestTab({
                 !selectedModelEntry?.id?.trim() ||
                 busy === "http-test"
               }
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-ring disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-md settings-accent-bg-strong px-5 py-2.5 text-sm font-semibold focus-ring disabled:opacity-60"
             >
               {busy === "http-test" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

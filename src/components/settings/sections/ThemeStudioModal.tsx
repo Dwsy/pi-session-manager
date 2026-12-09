@@ -240,7 +240,7 @@ export default function ThemeStudioModal({
               <select
                 value={baseSelection}
                 onChange={(e) => handleBaseSelectionChange(e.target.value)}
-                className="h-8 rounded-md border border-border bg-background px-2.5 text-xs text-foreground focus:border-accent focus:outline-none"
+                className="h-8 rounded-md border border-border bg-background px-2.5 text-xs text-foreground focus:border-theme-accent focus:outline-none"
               >
                 <option value="app-default">{t('settings.themeStudio.appDefault', 'App Default')}</option>
                 <optgroup label={t('settings.themeStudio.builtInPresets', 'Built-in Base46 Presets')}>
@@ -340,7 +340,7 @@ export default function ThemeStudioModal({
                                   type="text"
                                   value={val}
                                   onChange={(e) => handleColorChange(key, e.target.value)}
-                                  className="h-7 w-20 rounded border border-border bg-background px-2 text-center text-xs font-mono text-foreground focus:border-accent focus:outline-none"
+                                  className="h-7 w-20 rounded border border-border bg-background px-2 text-center text-xs font-mono text-foreground focus:border-theme-accent focus:outline-none"
                                 />
                               </div>
                             </div>
@@ -365,7 +365,7 @@ export default function ThemeStudioModal({
                       </div>
                       <button
                         onClick={handleCopyPrompt}
-                        className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                        className="flex shrink-0 items-center gap-1.5 rounded-md settings-accent-bg-strong px-3 py-1.5 text-xs font-medium transition-[filter]"
                       >
                         {copiedPrompt ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                         {copiedPrompt
@@ -393,7 +393,7 @@ export default function ThemeStudioModal({
                       value={jsonText}
                       onChange={(e) => handleJsonTextChange(e.target.value)}
                       placeholder={t('settings.themeStudio.jsonPlaceholder', 'Paste JSON theme object here...')}
-                      className="flex-1 font-mono text-xs rounded-md border border-border bg-background p-3 text-foreground focus:border-accent focus:outline-none"
+                      className="flex-1 font-mono text-xs rounded-md border border-border bg-background p-3 text-foreground focus:border-theme-accent focus:outline-none"
                     />
                     {!jsonValidation.valid && (
                       <p className="text-xs font-mono text-destructive">{jsonValidation.error}</p>
@@ -456,7 +456,7 @@ export default function ThemeStudioModal({
 
               {/* Badges & Actions */}
               <div className="mt-4 flex flex-wrap gap-2 pt-4">
-                <button className="rounded bg-accent px-3 py-1 text-xs font-medium text-primary-foreground">
+                <button className="rounded settings-accent-bg-strong px-3 py-1 text-xs font-medium">
                   Primary Action
                 </button>
                 <button className="rounded border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground">
@@ -482,7 +482,7 @@ export default function ThemeStudioModal({
               value={themeNameInput}
               onChange={(e) => setThemeNameInput(e.target.value)}
               placeholder={t('settings.themeStudio.namePlaceholder', 'e.g. my-cool-theme')}
-              className="h-9 w-56 rounded-md border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
+              className="h-9 w-56 rounded-md border border-border bg-background px-3 text-xs text-foreground focus:border-theme-accent focus:outline-none"
             />
             {saveError && <span className="text-xs text-destructive">{saveError}</span>}
           </div>
@@ -497,7 +497,7 @@ export default function ThemeStudioModal({
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="flex items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-xs font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-md settings-accent-bg-strong px-4 py-2 text-xs font-medium disabled:opacity-50"
             >
               <Save className="h-4 w-4" />
               {isSaving

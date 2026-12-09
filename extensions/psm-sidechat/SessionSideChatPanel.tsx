@@ -210,7 +210,7 @@ function optionField({ label, value, options, onChange, status }: OptionFieldPro
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-md border border-border/70 bg-background/80 px-2 py-1.5 text-xs text-foreground outline-none focus:border-primary/50"
+        className="w-full rounded-md border border-border/70 bg-background/80 px-2 py-1.5 text-xs text-foreground outline-none focus:border-theme-accent/50"
       >
         {options.map((option) => (
           <option key={`${label}-${option.value || "auto"}`} value={option.value}>
@@ -674,7 +674,7 @@ export default function SessionSideChatPanel({
             onChange={(event) => setInput(event.target.value)}
             placeholder={t("session.sideChat.placeholder", "Ask about decisions, blockers, files, or next steps...")}
             rows={2}
-            className="max-h-32 min-h-[48px] flex-1 resize-none rounded-lg border border-border/70 bg-background/85 px-3 py-2 text-sm leading-5 text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+            className="max-h-32 min-h-[48px] flex-1 resize-none rounded-lg border border-border/70 bg-background/85 px-3 py-2 text-sm leading-5 text-foreground outline-none placeholder:text-muted-foreground focus:border-theme-accent/50 focus:ring-2 focus:ring-theme-accent/15"
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
@@ -685,7 +685,7 @@ export default function SessionSideChatPanel({
           <button
             type="submit"
             disabled={!trimmedInput || isBusy}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/14 text-foreground hover:bg-primary/18 disabled:cursor-not-allowed disabled:opacity-55"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg theme-accent-bg-strong disabled:cursor-not-allowed disabled:opacity-55"
             aria-label={t("session.sideChat.ask", "Ask")}
           >
             {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -717,7 +717,7 @@ function ChatMessageView({
         className={
           isAssistant
             ? "rounded-lg border border-border/60 bg-background/60 p-3"
-            : "rounded-lg border border-primary/20 bg-primary/10 p-3"
+            : "rounded-lg border border-theme-accent/20 bg-theme-accent/10 p-3"
         }
       >
         <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -726,19 +726,19 @@ function ChatMessageView({
           </span>
           <span className="text-[11px] text-muted-foreground">
             {message.status === "submitted" && (
-              <span className="inline-flex items-center gap-1">
+              <span className="inline-flex items-center gap-1 text-theme-accent">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 {t("session.sideChat.searching", "Searching context")}
               </span>
             )}
-            {message.status === "streaming" && t("session.sideChat.streaming", "Streaming")}
+            {message.status === "streaming" && <span className="text-theme-accent">{t("session.sideChat.streaming", "Streaming")}</span>}
             {message.status === "error" && t("session.sideChat.failed", "Failed")}
             {message.status !== "submitted" && message.status !== "streaming" && message.status !== "error" && formatMessageTime(message.createdAt, language)}
           </span>
         </div>
         <p className="whitespace-pre-wrap text-sm leading-6 text-foreground">
           {messageText(message) || (message.status === "submitted" ? t("session.sideChat.loading", "Searching session context...") : "")}
-          {message.status === "streaming" && <span className="ml-0.5 inline-block h-4 w-1 animate-pulse rounded-full bg-primary/60 align-[-2px]" />}
+          {message.status === "streaming" && <span className="ml-0.5 inline-block h-4 w-1 animate-pulse rounded-full bg-theme-accent/60 align-[-2px]" />}
         </p>
         {message.provider && message.model && (
           <div className="mt-2 text-[11px] text-muted-foreground">

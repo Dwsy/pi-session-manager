@@ -119,7 +119,7 @@ function AppDesktopSearchBar({
             aria-pressed={explorerActive}
             className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border motion-color focus-ring ${
               explorerActive
-                ? "border-primary/40 bg-primary/10 text-primary"
+                ? "border-theme-accent/40 bg-theme-accent/10 text-foreground"
                 : "border-border/60 bg-secondary/40 text-muted-foreground hover:text-foreground"
             }`}
             aria-label={t("explorer.toggle", { defaultValue: "Open full list in main view" })}

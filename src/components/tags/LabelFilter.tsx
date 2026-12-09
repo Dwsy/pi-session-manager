@@ -428,7 +428,7 @@ export default function LabelFilter({
         aria-expanded={open}
         className={`inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-[12px] select-none motion-color focus-ring ${
           activeCount > 0
-            ? "bg-foreground/[0.08] text-foreground"
+            ? "bg-theme-accent/[0.12] text-foreground"
             : "text-muted-foreground hover:text-foreground hover:bg-muted"
         }`}
       >
@@ -649,7 +649,7 @@ export default function LabelFilter({
                                   setEnablingSourceSlug(null);
                                 }
                               }}
-                              className="rounded-md bg-primary px-2.5 py-1 text-[12px] font-medium text-primary-foreground hover:bg-primary/90 motion-color focus-ring disabled:opacity-60"
+                              className="rounded-md theme-accent-bg-strong px-2.5 py-1 text-[12px] font-medium motion-color focus-ring disabled:opacity-60"
                             >
                               {enablingSourceSlug === pendingEnableSource.slug
                                 ? t("tags.filter.enablingScan", "Enabling & scanning...")

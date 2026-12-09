@@ -164,7 +164,7 @@ export default function AgentUsageSidebar({
                 onClick={() => setSelectedId(provider.id)}
                 className={`grid w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-1.5 text-left motion-color focus-ring ${
                   activeItem
-                    ? 'bg-primary/10 text-foreground'
+                    ? 'bg-theme-accent/10 text-foreground'
                     : 'text-muted-foreground hover:bg-surface/70 hover:text-foreground'
                 }`}
               >
@@ -223,7 +223,7 @@ export default function AgentUsageSidebar({
                   {typeof metric.usedPercent === 'number' && (
                     <div className="mt-1 h-1 overflow-hidden rounded-full bg-secondary">
                       <div
-                        className="h-full rounded-full bg-primary/70"
+                        className="h-full rounded-full bg-theme-accent/70"
                         style={{ width: `${Math.max(2, Math.min(100, metric.usedPercent))}%` }}
                       />
                     </div>

@@ -45,11 +45,11 @@ export default function SettingRow({
           <button
             onClick={() => onSave(def.key, !checked)}
             disabled={saving}
-            className={`relative w-9 h-5 rounded-full motion-color focus-ring ${checked ? "bg-info" : "bg-border"}`}
+            className={`relative w-9 h-5 rounded-full motion-color focus-ring ${checked ? "settings-accent-bg-strong" : "bg-border"}`}
           >
             <span
-              className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-sm motion-transform ${
-                checked ? "translate-x-4" : ""
+              className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full shadow-sm motion-transform ${
+                checked ? "translate-x-4 bg-current" : "bg-white"
               }`}
             />
           </button>
@@ -75,7 +75,7 @@ export default function SettingRow({
             }
             onChange={(e) => onSave(def.key, e.target.value)}
             disabled={saving}
-            className="w-auto text-xs rounded-md px-2 py-1 focus:ring-1 focus:ring-info"
+            className="w-auto text-xs rounded-md px-2 py-1 focus:ring-1 focus:ring-theme-accent"
           >
             {def.options.map((o) => (
               <option key={o} value={o}>
@@ -113,7 +113,7 @@ export default function SettingRow({
             value={current}
             onChange={(e) => onSave(def.key, e.target.value || null)}
             disabled={saving}
-            className="w-auto text-xs rounded-md px-2 py-1 focus:ring-1 focus:ring-info max-w-[180px]"
+            className="w-auto text-xs rounded-md px-2 py-1 focus:ring-1 focus:ring-theme-accent max-w-[180px]"
           >
             <option value="">—</option>
             {allProviders.map((p) => (
@@ -159,7 +159,7 @@ export default function SettingRow({
             value={current}
             onChange={(e) => onSave(def.key, e.target.value || null)}
             disabled={saving}
-            className="w-auto text-xs rounded-md px-2 py-1 focus:ring-1 focus:ring-info max-w-[220px]"
+            className="w-auto text-xs rounded-md px-2 py-1 focus:ring-1 focus:ring-theme-accent max-w-[220px]"
           >
             <option value="">—</option>
             {currentProvider && modelsByProvider.has(currentProvider)
@@ -208,7 +208,7 @@ export default function SettingRow({
               onSave(def.key, v != null && !isNaN(v) ? v : null);
             }}
             disabled={saving}
-            className="w-24 text-xs rounded-md px-2 py-1 placeholder:text-muted-foreground/40 focus:ring-1 focus:ring-info"
+            className="w-24 text-xs rounded-md px-2 py-1 placeholder:text-muted-foreground/40 focus:ring-1 focus:ring-theme-accent"
           />
         </div>
       </div>
@@ -230,7 +230,7 @@ export default function SettingRow({
           placeholder="—"
           onChange={(e) => onSave(def.key, e.target.value || null)}
           disabled={saving}
-          className="w-32 text-xs rounded-md px-2 py-1 placeholder:text-muted-foreground/40 focus:ring-1 focus:ring-info"
+          className="w-32 text-xs rounded-md px-2 py-1 placeholder:text-muted-foreground/40 focus:ring-1 focus:ring-theme-accent"
         />
       </div>
     </div>

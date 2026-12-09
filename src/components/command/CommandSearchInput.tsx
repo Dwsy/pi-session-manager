@@ -85,7 +85,7 @@ export default function CommandSearchInput({
             !currentProjectName
               ? 'border-border/50 text-muted-foreground/40 cursor-not-allowed'
               : searchCurrentProjectOnly
-                ? 'border-blue-500/30 bg-blue-500/8 text-blue-600'
+                ? 'border-theme-accent/30 bg-theme-accent/[0.08] text-foreground'
                 : 'border-border/70 text-muted-foreground hover:text-foreground hover:bg-surface'
           }`}
           title={

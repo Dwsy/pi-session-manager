@@ -170,7 +170,7 @@ export default function ProjectList({
               key={project.dir}
               data-index={virtualRow.index}
               ref={projectsVirtualizer.measureElement}
-              className={`px-3 py-2 motion-surface motion-color border-b border-border/10 group select-none ${isSelected ? "bg-info/10" : "hover:bg-background"}`}
+              className={`px-3 py-2 motion-surface motion-color border-b border-border/10 group select-none ${isSelected ? "bg-theme-accent/10" : "hover:bg-background"}`}
               style={{
                 position: "absolute",
                 top: 0,

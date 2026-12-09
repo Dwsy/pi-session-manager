@@ -115,7 +115,7 @@ export default function UpdateSettings({ settings, onUpdate }: UpdateSettingsPro
 
   const renderPrimaryAction = (): ReactNode => {
     const className =
-      'inline-flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground focus-ring motion-color hover:bg-primary/90'
+      'inline-flex items-center gap-2 rounded-md settings-accent-bg-strong px-3 py-1.5 text-xs font-medium focus-ring motion-color'
 
     if (status.kind === 'pending-restart') {
       return (

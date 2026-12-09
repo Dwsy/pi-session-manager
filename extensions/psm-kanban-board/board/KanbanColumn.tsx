@@ -282,7 +282,7 @@ export default function KanbanColumn({
             onChange={(event) => onColumnSearchChange?.(event.currentTarget.value)}
             placeholder={t('plugins.kanbanBoard.columnSearch', 'Search')}
             aria-label={t('plugins.kanbanBoard.columnSearch', 'Search')}
-            className="h-6 w-full rounded-md border border-border/30 bg-background/40 pl-5 pr-1.5 text-[10px] text-foreground outline-none placeholder:text-muted-foreground/45 focus:border-primary/50"
+            className="h-6 w-full rounded-md border border-border/30 bg-background/40 pl-5 pr-1.5 text-[10px] text-foreground outline-none placeholder:text-muted-foreground/45 focus:border-theme-accent/50"
           />
         </div>
         <span className="text-[10px] text-muted-foreground tabular-nums px-1.5 py-0.5 rounded bg-muted/50">
@@ -307,7 +307,7 @@ export default function KanbanColumn({
           columnContentSizingClass,
           'overflow-hidden rounded-lg border p-1.5 motion-color',
           'bg-muted/20 border-border/30',
-          isOver || isDropTarget ? 'border-primary/60 bg-primary/5 ring-1 ring-primary/25' : '',
+          isOver || isDropTarget ? 'border-theme-accent/60 bg-theme-accent/5 ring-1 ring-theme-accent/25' : '',
         ].filter(Boolean).join(' ')}
         style={isEmptyColumn ? { minHeight: emptyDropHeight } : undefined}
       >

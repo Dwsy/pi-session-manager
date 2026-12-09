@@ -270,7 +270,7 @@ function ProjectOption({
       <span
         className={`mt-0.5 inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
           active
-            ? "settings-accent-bg-strong border-transparent text-primary-foreground"
+            ? "settings-accent-bg-strong border-transparent"
             : "border-border/70 bg-background text-transparent"
         }`}
       >

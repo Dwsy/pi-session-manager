@@ -188,7 +188,7 @@ export default function SessionViewerSearchBar({
                   onClick={() => onSearchScopeChange(option.value)}
                   className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-colors ${
                     isActive
-                      ? "border-primary bg-primary/10 text-foreground"
+                      ? "border-theme-accent bg-theme-accent/10 text-foreground"
                       : "border-border/70 text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >

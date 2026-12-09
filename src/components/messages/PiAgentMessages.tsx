@@ -72,10 +72,10 @@ export const PiAgentMessages: React.FC<PiAgentMessagesProps> = ({
             <div key={msg.id || index} className={`flex gap-3 ${isUser ? 'flex-row-reverse' : ''}`}>
               {/* Avatar */}
               <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                isUser ? 'bg-primary/10' : 'bg-amber-500/10'
+                isUser ? 'bg-theme-accent/10' : 'bg-amber-500/10'
               }`}>
                 {isUser
-                  ? <User className="w-4 h-4 text-primary" />
+                  ? <User className="w-4 h-4 text-theme-accent" />
                   : <Bot className="w-4 h-4 text-amber-500" />
                 }
               </div>
@@ -83,7 +83,7 @@ export const PiAgentMessages: React.FC<PiAgentMessagesProps> = ({
               {/* Content */}
               <div className={`flex-1 max-w-[85%] ${isUser ? 'items-end' : 'items-start'}`}>
                 <div className={`rounded-lg px-4 py-2.5 ${
-                  isUser ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                  isUser ? 'bg-theme-accent/15 text-foreground' : 'bg-muted'
                 }`}>
                   <div className="text-sm whitespace-pre-wrap">
                     {msg.content}

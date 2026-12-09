@@ -295,7 +295,7 @@ export function ConfigureTab({
           <button
             type="button"
             onClick={openAddProviderModal}
-            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md settings-accent-bg-soft px-2 text-[11px] font-semibold settings-accent-fg transition-all duration-150 hover:settings-accent-bg-strong hover:text-primary-foreground active:scale-95 focus-ring"
+            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md settings-accent-bg-soft px-2 text-[11px] font-semibold settings-accent-fg transition-all duration-150 hover:bg-theme-accent/25 active:scale-95 focus-ring"
             title={t("settings.modelConfigCenter.actions.addProvider", "新增")}
           >
             <Plus className="h-3 w-3" />
@@ -348,7 +348,7 @@ export function ConfigureTab({
                 <span
                   className={`flex-none rounded-md px-1.5 py-px font-mono text-[10px] ${
                     isSelected
-                      ? "settings-accent-bg-strong text-primary-foreground"
+                      ? "settings-accent-bg-strong"
                       : "bg-surface text-muted-foreground group-hover:bg-background"
                   }`}
                 >
@@ -419,7 +419,7 @@ export function ConfigureTab({
               type="button"
               onClick={addModel}
               disabled={!selectedProvider}
-              className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md settings-accent-bg-soft px-2 text-[11px] font-semibold settings-accent-fg transition-all duration-150 hover:settings-accent-bg-strong hover:text-primary-foreground active:scale-95 focus-ring disabled:opacity-50"
+              className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md settings-accent-bg-soft px-2 text-[11px] font-semibold settings-accent-fg transition-all duration-150 hover:bg-theme-accent/25 active:scale-95 focus-ring disabled:opacity-50"
               title={t("settings.modelConfigCenter.actions.addModel", "新增")}
             >
               <Plus className="h-3 w-3" />
@@ -665,7 +665,7 @@ export function ConfigureTab({
                           !providerNameDraft.trim() ||
                           providerNameDraft.trim() === selectedProvider
                         }
-                        className="inline-flex items-center justify-center rounded-lg settings-accent-bg-strong px-2 text-xs font-semibold text-primary-foreground transition-all active:scale-95 disabled:opacity-50 flex-none"
+                        className="inline-flex items-center justify-center rounded-lg settings-accent-bg-strong px-2 text-xs font-semibold transition-all active:scale-95 disabled:opacity-50 flex-none"
                       >
                         {t(
                           "settings.modelConfigCenter.actions.rename",
@@ -690,7 +690,7 @@ export function ConfigureTab({
                           api: e.target.value,
                         }))
                       }
-                      className="h-8 w-full rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-primary focus:ring-1 focus:ring-primary/30 focus:outline-none transition-all"
+                      className="h-8 w-full rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-theme-accent focus:ring-1 focus:ring-theme-accent/30 focus:outline-none transition-all"
                     >
                       <option value="openai">
                         openai (Standard / Compatible)
@@ -970,7 +970,7 @@ export function ConfigureTab({
                             <span
                               className={`flex h-3.5 w-3.5 items-center justify-center rounded border text-[9px] leading-none ${
                                 enabled
-                                  ? "settings-accent-bg-strong border-transparent text-primary-foreground"
+                                  ? "settings-accent-bg-strong border-transparent"
                                   : "border-border/70 bg-background/70"
                               }`}
                             >
@@ -1083,7 +1083,7 @@ export function ConfigureTab({
                       <button
                         type="button"
                         onClick={() => addThinkingLevel()}
-                        className="inline-flex h-6 items-center gap-1 rounded-md settings-accent-bg-soft px-2 text-[10px] font-semibold settings-accent-fg transition-colors hover:settings-accent-bg-strong hover:text-primary-foreground focus-ring"
+                        className="inline-flex h-6 items-center gap-1 rounded-md settings-accent-bg-soft px-2 text-[10px] font-semibold settings-accent-fg transition-colors hover:bg-theme-accent/25 focus-ring"
                       >
                         <Plus className="h-3 w-3" />
                         {t(
@@ -1174,7 +1174,7 @@ export function ConfigureTab({
                                   );
                                 }
                               }}
-                              className="h-7 rounded-md border border-border bg-background/70 px-2 text-[11px] text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
+                              className="h-7 rounded-md border border-border bg-background/70 px-2 text-[11px] text-foreground focus:border-theme-accent focus:outline-none focus:ring-1 focus:ring-theme-accent/30"
                             >
                               <option value="custom">
                                 {t(

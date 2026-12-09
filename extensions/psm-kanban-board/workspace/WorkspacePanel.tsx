@@ -165,7 +165,7 @@ export default function WorkspacePanel({
           {activeWorkspace.id === '__default__' ? (
             <LayoutGrid className="h-3.5 w-3.5 text-muted-foreground" />
           ) : (
-            <FolderKanban className="h-3.5 w-3.5 text-primary" />
+            <FolderKanban className="h-3.5 w-3.5 text-theme-accent" />
           )}
           <span className="flex-1 text-left truncate">{activeWorkspace.name}</span>
           <ChevronDown className={`h-3 w-3 transition-transform ${isWorkspaceOpen ? 'rotate-180' : ''}`} />
@@ -174,7 +174,7 @@ export default function WorkspacePanel({
         {isWorkspaceOpen && (
           <div className="absolute left-2 right-2 top-full z-50 mt-1 rounded-md border border-border/70 bg-popover py-1 shadow-sm" role="menu">
             {workspaces.map((workspace) => (
-              <div key={workspace.id} className={`flex items-center group px-1 ${workspace.id === activeWorkspaceId ? 'bg-primary/5' : ''}`}>
+              <div key={workspace.id} className={`flex items-center group px-1 ${workspace.id === activeWorkspaceId ? 'bg-theme-accent/5' : ''}`}>
                 <button
                   onClick={() => {
                     workspaceStore.selectWorkspace(workspace.id)
@@ -233,19 +233,19 @@ export default function WorkspacePanel({
       {hasFilters && (
         <div className="px-2 py-1.5 border-b border-border/10 flex flex-wrap gap-1">
           {activeWorkspace.config.projectFilter && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px]">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-theme-accent/10 text-theme-accent text-[10px]">
               <FolderOpen className="h-3 w-3" />
               {activeWorkspace.config.projectFilter.split('/').pop()}
             </span>
           )}
           {activeWorkspace.config.filterStatusIds.length > 0 && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px]">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-theme-accent/10 text-theme-accent text-[10px]">
               <Tag className="h-3 w-3" />
               {activeWorkspace.config.filterStatusIds.length} statuses
             </span>
           )}
           {activeWorkspace.config.sourceFilterSlugs.length > 0 && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px]">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-theme-accent/10 text-theme-accent text-[10px]">
               <Filter className="h-3 w-3" />
               {activeWorkspace.config.sourceFilterSlugs.length} sources
             </span>
@@ -270,7 +270,7 @@ export default function WorkspacePanel({
         <button
           onClick={() => selectProject(null)}
           className={`w-full px-3 py-2 flex items-center gap-2 text-xs border-b border-border/5 ${
-            effectiveProjectFilter === null ? 'bg-primary/10 text-primary font-medium' : 'hover:bg-muted text-muted-foreground'
+            effectiveProjectFilter === null ? 'bg-theme-accent/10 text-theme-accent font-medium' : 'hover:bg-muted text-muted-foreground'
           }`}
         >
           <Folder className="h-3.5 w-3.5" />
@@ -286,7 +286,7 @@ export default function WorkspacePanel({
             <div
               key={project.dir}
               className={`group flex items-stretch border-b border-border/5 ${
-                isActiveProject ? 'bg-primary/10 text-primary font-medium' : 'text-muted-foreground hover:bg-muted'
+                isActiveProject ? 'bg-theme-accent/10 text-theme-accent font-medium' : 'text-muted-foreground hover:bg-muted'
               }`}
             >
               <button
@@ -319,7 +319,7 @@ export default function WorkspacePanel({
                     title={isPinnedProject ? 'Unpin project' : 'Pin project'}
                     onClick={() => togglePinnedProject(project.dir)}
                     className={`flex h-5 w-5 items-center justify-center rounded focus-ring hover:text-primary ${
-                      isPinnedProject ? 'text-primary' : 'text-muted-foreground'
+                      isPinnedProject ? 'text-theme-accent' : 'text-muted-foreground'
                     }`}
                   >
                     <Pin className={`h-3.5 w-3.5 ${isPinnedProject ? 'fill-current' : ''}`} />

@@ -147,14 +147,14 @@ export default function KanbanRoadmapView({
               key={session.id}
               ref={virtualRow ? virtualizer.measureElement : undefined}
               data-index={virtualRow?.index}
-              className={`grid min-h-12 grid-cols-[300px_minmax(680px,1fr)] border-b border-border/20 last:border-b-0 ${active || bulkSelected ? 'bg-primary/5' : 'hover:bg-secondary/20'}`}
+              className={`grid min-h-12 grid-cols-[300px_minmax(680px,1fr)] border-b border-border/20 last:border-b-0 ${active || bulkSelected ? 'bg-theme-accent/5' : 'hover:bg-secondary/20'}`}
               data-testid="kanban-roadmap-row"
               data-session-id={session.id}
             >
               <div className="flex min-w-0 items-center gap-2 px-2.5 py-2">
                 <button
                   type="button"
-                  className={`flex h-6 w-6 flex-none items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-ring ${bulkSelected ? 'text-primary' : ''}`}
+                  className={`flex h-6 w-6 flex-none items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-ring ${bulkSelected ? 'text-theme-accent' : ''}`}
                   aria-label={bulkSelected ? 'Deselect session' : 'Select session'}
                   onClick={() => onToggleBulkSelect(session.id)}
                 >
@@ -191,7 +191,7 @@ export default function KanbanRoadmapView({
                 ))}
                 <button
                   type="button"
-                  className={`absolute top-2 flex h-7 min-w-[18px] items-center overflow-hidden rounded-md border px-2 text-left text-[9px] shadow-sm focus-ring ${active || bulkSelected ? 'border-primary/45 bg-primary/20 text-foreground' : 'border-accent/30 bg-accent/15 text-foreground hover:bg-accent/25'}`}
+                  className={`absolute top-2 flex h-7 min-w-[18px] items-center overflow-hidden rounded-md border px-2 text-left text-[9px] shadow-sm focus-ring ${active || bulkSelected ? 'border-theme-accent/45 bg-theme-accent/20 text-foreground' : 'border-accent/30 bg-accent/15 text-foreground hover:bg-accent/25'}`}
                   style={{ left: `${position.leftPercent}%`, width: `${position.widthPercent}%` }}
                   title={`${timestampLabel(position.startMs)} → ${timestampLabel(position.endMs)}`}
                   aria-label={`${sessionTitle(session)}: ${timestampLabel(position.startMs)} to ${timestampLabel(position.endMs)}`}

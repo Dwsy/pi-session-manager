@@ -227,7 +227,7 @@ export default function SessionViewerModelControls({
                       disabled={isChangingThinking}
                       className={`flex w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-xs transition-colors ${
                         thinkingLevel === level
-                          ? "bg-primary/12 text-foreground"
+                          ? "bg-theme-accent/[0.12] text-foreground"
                           : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                       }`}
                     >
@@ -235,7 +235,7 @@ export default function SessionViewerModelControls({
                         {thinkingLabelMap[level]}
                       </span>
                       {thinkingLevel === level && (
-                        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                        <span className="rounded bg-theme-accent/10 px-1.5 py-0.5 text-[10px] font-medium text-foreground">
                           {t("session.modelControls.current", "Current")}
                         </span>
                       )}

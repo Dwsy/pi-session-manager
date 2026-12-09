@@ -65,7 +65,7 @@ export default function UpdateNoticeToast({
                     </button>
                     <button
                       onClick={onOpenUpdateSettings}
-                      className="focus-ring inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+                      className="focus-ring inline-flex items-center gap-1.5 rounded-md theme-accent-bg-strong px-3 py-1.5 text-xs font-medium"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       {t('settings.update.toast.openUpdates', 'Go to Updates')}
@@ -96,7 +96,7 @@ export default function UpdateNoticeToast({
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button
                       onClick={onRestart}
-                      className="focus-ring inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+                      className="focus-ring inline-flex items-center gap-1.5 rounded-md theme-accent-bg-strong px-3 py-1.5 text-xs font-medium"
                     >
                       <RotateCw className="h-3.5 w-3.5" />
                       {t('settings.update.toast.restartNow', 'Restart now')}
@@ -163,7 +163,7 @@ export default function UpdateNoticeToast({
               </button>
               <button
                 onClick={onOpenUpdateSettings}
-                className="focus-ring inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+                      className="focus-ring inline-flex items-center gap-1.5 rounded-md theme-accent-bg-strong px-3 py-1.5 text-xs font-medium"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 {t('settings.update.toast.openUpdates', 'Go to Updates')}

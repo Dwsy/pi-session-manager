@@ -106,7 +106,7 @@ export default function ConvertSessionDialog({
       >
         <div className="mb-4 flex shrink-0 items-center justify-between">
           <div className="flex items-center gap-2">
-            <ArrowRightLeft className="h-5 w-5 text-primary" />
+            <ArrowRightLeft className="h-5 w-5 text-theme-accent" />
             <h3 id="convert-session-title" className="text-lg font-semibold">
               {t('session.convert.title')}
             </h3>
@@ -138,7 +138,7 @@ export default function ConvertSessionDialog({
                 onClick={() => setTarget(option.slug)}
                 className={`focus-ring w-full rounded-md border px-3 py-2.5 text-left ${
                   target === option.slug
-                    ? 'border-primary/40 bg-primary/10'
+                    ? 'border-theme-accent/40 bg-theme-accent/10'
                     : 'border-border bg-muted/30 hover:bg-muted/50'
                 }`}
               >
@@ -199,7 +199,7 @@ export default function ConvertSessionDialog({
             type="button"
             onClick={handleSubmit}
             disabled={submitting}
-            className="px-3 py-2 text-sm rounded-md border border-primary/40 bg-primary/10 hover:bg-primary/15 text-foreground inline-flex items-center gap-2 disabled:opacity-60"
+            className="px-3 py-2 text-sm rounded-md border border-theme-accent/40 bg-theme-accent/10 hover:bg-theme-accent/15 text-foreground inline-flex items-center gap-2 disabled:opacity-60"
           >
             <FileOutput className="h-4 w-4" />
             {submitting

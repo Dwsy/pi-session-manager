@@ -395,7 +395,7 @@ export default function SessionIntelligenceToolbarPanel({
               {error}
             </SessionPluginPanelState>
             {hasDraft && (
-              <section className="border-l-2 border-primary/45 py-2 pl-3">
+              <section className="border-l-2 border-theme-accent/45 py-2 pl-3">
                 <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   {t("session.intelligence.streamingPreview", "Streaming preview")}
@@ -409,7 +409,7 @@ export default function SessionIntelligenceToolbarPanel({
         ) : payload || refreshing || hasDraft ? (
           <div className="space-y-4">
             {(refreshing || hasDraft) && (
-              <section className="border-l-2 border-primary/45 py-2 pl-3">
+              <section className="border-l-2 border-theme-accent/45 py-2 pl-3">
                 <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   {t("session.intelligence.streamingPreview", "Streaming preview")}

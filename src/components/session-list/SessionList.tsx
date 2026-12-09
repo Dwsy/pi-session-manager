@@ -725,7 +725,7 @@ export default function SessionList({
     <div className="relative">
       {onDeleteSessions && isSelectionMode && (
         <div className="sticky top-0 z-20 border-b border-border/40 bg-background px-2 py-1.5">
-          <div className="flex items-center justify-between gap-2 rounded-md border border-primary/25 bg-primary/5 px-2 py-1.5">
+          <div className="flex items-center justify-between gap-2 rounded-md border border-theme-accent/25 bg-theme-accent/5 px-2 py-1.5">
             <div className="min-w-0">
               <div className="truncate text-[11px] font-medium text-foreground/90">
                 {t("session.list.selectedCount", {
@@ -887,8 +887,8 @@ export default function SessionList({
                         className={`relative px-3 py-2.5 motion-surface motion-color group rounded-lg overflow-clip border select-none ${
                           isSelected
                             ? isSelectionMode
-                              ? "border-primary/60 bg-primary/10 shadow-lg ring-1 ring-primary/30"
-                              : "border-primary/25 bg-primary/5"
+                              ? "border-theme-accent/60 bg-theme-accent/10 shadow-lg ring-1 ring-theme-accent/30"
+                              : "border-theme-accent/25 bg-theme-accent/5"
                             : isSelectionMode
                               ? "border-border/70 hover:bg-surface/70"
                               : "border-transparent hover:bg-surface/60"
@@ -909,7 +909,7 @@ export default function SessionList({
                                 }}
                                 className={`mt-0.5 rounded-md p-1 motion-color focus-ring ${
                                   isSelected
-                                    ? "bg-destructive/15 text-destructive"
+                                    ? "bg-theme-accent/15 text-theme-accent"
                                     : "text-muted-foreground/70 hover:bg-foreground/5 hover:text-foreground"
                                 }`}
                                 aria-label={t("session.list.toggleSelection", {
@@ -950,7 +950,7 @@ export default function SessionList({
                                   </h3>
                                 </div>
                                 {isSelectionMode && isSelectionMarked && (
-                                  <span className="rounded-full bg-primary/12 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-primary">
+                                  <span className="rounded-full bg-theme-accent/[0.12] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground">
                                     {t("session.list.selectedBadge", {
                                       defaultValue: "Selected",
                                     })}
@@ -1069,7 +1069,7 @@ export default function SessionList({
                                   );
                                   setTagPickerAnchor(rect);
                                 }}
-                                className="p-1 text-muted-foreground/60 hover:text-blue-400 rounded motion-color focus-ring"
+                                className="p-1 text-muted-foreground/60 hover:text-theme-accent rounded motion-color focus-ring"
                                 title={t("tags.assign")}
                               >
                                 <Tags className="h-3 w-3" />
@@ -1112,7 +1112,7 @@ export default function SessionList({
                                   e.stopPropagation();
                                   onConvertSession(session);
                                 }}
-                                className="p-1 text-muted-foreground/60 hover:text-primary rounded motion-color focus-ring"
+                                className="p-1 text-muted-foreground/60 hover:text-theme-accent rounded motion-color focus-ring"
                                 title={t("session.convert.title")}
                               >
                                 <ArrowRightLeft className="h-3 w-3" />

@@ -887,7 +887,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
               value={String(value)}
               disabled={disabled}
               onChange={(event) => void updatePluginSetting(plugin, definition.key, event.target.value)}
-              className="h-9 w-full rounded-md border border-border bg-background/70 px-2.5 text-sm text-foreground outline-none focus:border-info disabled:opacity-60"
+              className="h-9 w-full rounded-md border border-border bg-background/70 px-2.5 text-sm text-foreground outline-none focus:border-theme-accent disabled:opacity-60"
             >
               {(definition.options ?? []).map((option) => (
                 <option key={`${definition.key}-${String(option.value)}`} value={String(option.value)}>
@@ -915,7 +915,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
               value={String(value)}
               disabled={disabled}
               onChange={(event) => void updatePluginSetting(plugin, definition.key, coerceNumber(event.target.value, definition))}
-              className="h-9 w-full rounded-md border border-border bg-background/70 px-2.5 text-sm text-foreground outline-none focus:border-info disabled:opacity-60"
+              className="h-9 w-full rounded-md border border-border bg-background/70 px-2.5 text-sm text-foreground outline-none focus:border-theme-accent disabled:opacity-60"
             />
           ) : (
             <input
@@ -931,7 +931,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
               onKeyDown={(event) => {
                 if (event.key === "Enter") event.currentTarget.blur();
               }}
-              className="h-9 w-full rounded-md border border-border bg-background/70 px-2.5 text-sm text-foreground outline-none focus:border-info disabled:opacity-60"
+              className="h-9 w-full rounded-md border border-border bg-background/70 px-2.5 text-sm text-foreground outline-none focus:border-theme-accent disabled:opacity-60"
             />
           )}
         </div>
@@ -1165,7 +1165,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
           }}
           placeholder={t("settings.psmPlugins.packagePlaceholder", "npm package name")}
           disabled={npmBusy}
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-info disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-theme-accent disabled:opacity-60"
         />
         <button
           type="button"
@@ -1208,7 +1208,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
           }}
           placeholder={t("settings.psmPlugins.pathPlaceholder", "local plugin entry path")}
           disabled={pathBusy}
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-info disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-theme-accent disabled:opacity-60"
         />
         <button
           type="button"
@@ -1242,7 +1242,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
           }}
           placeholder={t("settings.psmPlugins.devPlaceholder", "local plugin project directory")}
           disabled={devBusy}
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-info disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-theme-accent disabled:opacity-60"
         />
         <button
           type="button"
@@ -1278,7 +1278,7 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
           }}
           placeholder={t("settings.psmPlugins.marketQueryPlaceholder", "search npm plugins")}
           disabled={marketLoading}
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-info disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-theme-accent disabled:opacity-60"
         />
         <button
           type="button"
@@ -1522,11 +1522,11 @@ export default function PsmPluginsSettings({ pluginId, mode = "manage" }: PsmPlu
         <div className="space-y-3 rounded-lg border border-border/60 bg-background/45 p-3">
           <label className="relative block">
             <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input value={pluginQuery} onChange={(event) => { setPluginQuery(event.target.value); setVisibleCount(8); }} aria-label={t("settings.psmPlugins.searchInstalled", "Search installed plugins")} className="h-10 w-full rounded-md border border-border bg-surface pl-9 pr-3 text-sm text-foreground outline-none focus:border-info" />
+            <input value={pluginQuery} onChange={(event) => { setPluginQuery(event.target.value); setVisibleCount(8); }} aria-label={t("settings.psmPlugins.searchInstalled", "Search installed plugins")} className="h-10 w-full rounded-md border border-border bg-surface pl-9 pr-3 text-sm text-foreground outline-none focus:border-theme-accent" />
           </label>
           <div className="flex flex-wrap gap-2" aria-label={t("settings.psmPlugins.filterTags", "Filter by tag")}>
             {(["all", ...availableTags] as const).map((tag) => (
-              <button key={tag} type="button" aria-pressed={selectedTag === tag} onClick={() => { setSelectedTag(tag); setVisibleCount(8); }} className={`rounded-full border px-3 py-1 text-xs font-medium ${selectedTag === tag ? "border-info bg-info/10 text-foreground" : "border-border text-muted-foreground hover:bg-surface-hover"}`}>
+              <button key={tag} type="button" aria-pressed={selectedTag === tag} onClick={() => { setSelectedTag(tag); setVisibleCount(8); }} className={`rounded-full border px-3 py-1 text-xs font-medium ${selectedTag === tag ? "border-theme-accent/40 bg-theme-accent/10 text-foreground" : "border-border text-muted-foreground hover:bg-surface-hover"}`}>
                 {tag === "all" ? t("settings.psmPlugins.allTags", "All") : tagLabel(tag)} <span className="opacity-70">{tag === "all" ? visiblePlugins.length : visiblePlugins.filter((plugin) => pluginTags(plugin).includes(tag)).length}</span>
               </button>
             ))}

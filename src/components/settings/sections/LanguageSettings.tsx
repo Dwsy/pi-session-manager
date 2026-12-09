@@ -39,7 +39,7 @@ export default function LanguageSettings({ settings, onUpdate }: LanguageSetting
           name="language"
           getLabel={(langCode) => languageOptionsMap.get(langCode)?.name ?? langCode}
           getSuffix={(_langCode, active) =>
-            active ? <Check className="h-4 w-4 text-info ml-auto" /> : null
+            active ? <Check className="h-4 w-4 text-theme-accent ml-auto" /> : null
           }
         />
       </SettingsField>

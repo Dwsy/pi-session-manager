@@ -574,7 +574,7 @@ export default function KanbanBoard({
           {t('plugins.kanbanBoard.title', 'Kanban Board')}
         </h2>
         {projectFilter ? (
-          <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 text-[11px] shrink-0">
+          <span className="px-2 py-0.5 rounded-md bg-theme-accent/10 text-theme-accent text-[11px] shrink-0">
             {getPathBasename(projectFilter)}
           </span>
         ) : (
@@ -603,7 +603,7 @@ export default function KanbanBoard({
               onClick={() => onViewModeChange?.(mode)}
               className={`rounded px-2 py-1 text-[10px] font-medium motion-color motion-press focus-ring ${
                 viewMode === mode
-                  ? 'bg-secondary text-foreground'
+                  ? 'bg-theme-accent/10 text-theme-accent'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -633,7 +633,7 @@ export default function KanbanBoard({
         {viewMode === 'board' && <div className="flex items-center rounded-md border border-border/35 bg-background/40 p-0.5">
           <button
             type="button"
-            className={`flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground focus-ring ${cardDensity === 'comfortable' ? 'bg-secondary text-foreground' : ''}`}
+            className={`flex h-6 w-6 items-center justify-center rounded focus-ring ${cardDensity === 'comfortable' ? 'bg-theme-accent/10 text-theme-accent' : 'text-muted-foreground hover:text-foreground'}`}
             title={t('plugins.kanbanBoard.density.comfortable', 'Comfortable')}
             aria-label={t('plugins.kanbanBoard.density.comfortable', 'Comfortable')}
             onClick={() => onCardDensityChange?.('comfortable')}
@@ -642,7 +642,7 @@ export default function KanbanBoard({
           </button>
           <button
             type="button"
-            className={`flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:text-foreground focus-ring ${cardDensity === 'compact' ? 'bg-secondary text-foreground' : ''}`}
+            className={`flex h-6 w-6 items-center justify-center rounded focus-ring ${cardDensity === 'compact' ? 'bg-theme-accent/10 text-theme-accent' : 'text-muted-foreground hover:text-foreground'}`}
             title={t('plugins.kanbanBoard.density.compact', 'Compact')}
             aria-label={t('plugins.kanbanBoard.density.compact', 'Compact')}
             onClick={() => onCardDensityChange?.('compact')}

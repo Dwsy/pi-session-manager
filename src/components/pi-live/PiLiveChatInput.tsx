@@ -50,7 +50,7 @@ function renderHighlightedCommandName(name: string, query: string | null) {
   return (
     <>
       {before}
-      <span className="text-primary">{matched}</span>
+      <span className="rounded-sm bg-theme-accent/20 text-foreground">{matched}</span>
       {after}
     </>
   );
@@ -526,7 +526,7 @@ export default function PiLiveChatInput({
             {(["followUp", "steer"] as const).map((mode) => (
               <button key={mode} type="button"
                 onClick={() => { setMeshDeliveryMode(mode); meshModes.set(sessionId, mode); }}
-                className={`rounded border px-2 py-1 ${meshDeliveryMode === mode ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>
+                className={`rounded border px-2 py-1 ${meshDeliveryMode === mode ? "border-theme-accent/45 bg-theme-accent/10 text-foreground" : "border-border text-muted-foreground"}`}>
                 {mode === "followUp" ? "Follow-up" : "Steer"}
               </button>
             ))}
@@ -646,7 +646,7 @@ export default function PiLiveChatInput({
                     disabled={command.supported === false}
                     className={`flex w-full items-start justify-between gap-3 rounded-md px-2 py-1.5 text-left text-[11px] transition-colors ${
                       index === commandIndex
-                        ? "bg-primary/10 text-foreground"
+                        ? "bg-theme-accent/10 text-foreground"
                         : command.supported === false
                           ? "cursor-not-allowed text-muted-foreground/50"
                           : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
@@ -713,17 +713,17 @@ export default function PiLiveChatInput({
                 ? t("session.liveInput.placeholderSteer", "Type a steer message…")
                 : t("session.liveInput.placeholderPrompt", "Type a prompt…")
             }
-            className="w-full resize-none overflow-y-auto rounded-lg border border-border/60 bg-muted/40 px-3 py-2.5 pr-24 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary/50 focus:outline-none focus:ring-1 focus:ring-primary/20"
+            className="w-full resize-none overflow-y-auto rounded-lg border border-border/60 bg-muted/40 px-3 py-2.5 pr-24 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-theme-accent/50 focus:outline-none focus:ring-1 focus:ring-theme-accent/20"
           />
           <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
             {sending && (
-              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+              <Loader2 className="h-4 w-4 animate-spin text-theme-accent" />
             )}
             <button
               type="button"
               onClick={() => void sendMessage()}
               disabled={!input.trim() || sending || (meshMode && !binding?.available)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-theme-accent transition-colors hover:bg-theme-accent/10 disabled:cursor-not-allowed disabled:opacity-30"
             >
               <ArrowUp className="h-4 w-4" />
             </button>

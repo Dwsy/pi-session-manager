@@ -460,7 +460,7 @@ export function TerminalPanel({ isOpen, scopeKey, onClose, onMaximizedChange, cw
       {/* Resize handle */}
       {isOpen && !maximized && (
         <div
-          className="h-[3px] cursor-ns-resize hover:bg-blue-500/50 motion-color flex-shrink-0"
+          className="h-[3px] cursor-ns-resize hover:bg-theme-accent/50 motion-color flex-shrink-0"
           onMouseDown={handleResizeStart}
         />
       )}
@@ -479,8 +479,8 @@ export function TerminalPanel({ isOpen, scopeKey, onClose, onMaximizedChange, cw
               onDragEnd={() => { setDragTabId(null); setDragOverTabId(null) }}
               onDrop={(e) => handleTabDrop(e, tab.id)}
               className={`group flex items-center gap-1 px-2 py-1 text-[11px] shrink-0 motion-color ${
-                tab.id === activeTabId ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground'
-              } ${dragTabId === tab.id ? 'opacity-40' : ''} ${dragOverTabId === tab.id && dragTabId !== tab.id ? 'border-l-2 border-blue-400' : ''}`}
+                tab.id === activeTabId ? 'bg-theme-accent/[0.12] text-foreground' : 'text-muted-foreground hover:text-foreground'
+              } ${dragTabId === tab.id ? 'opacity-40' : ''} ${dragOverTabId === tab.id && dragTabId !== tab.id ? 'border-l-2 border-theme-accent' : ''}`}
               onClick={() => setActiveTabId(tab.id)}
               onDoubleClick={() => startRename(tab.id)}
             >
@@ -491,7 +491,7 @@ export function TerminalPanel({ isOpen, scopeKey, onClose, onMaximizedChange, cw
                   onChange={e => setEditValue(e.target.value)}
                   onBlur={commitRename}
                   onKeyDown={e => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') setEditingTabId(null) }}
-                  className="bg-surface-dark text-foreground text-[11px] px-1 w-16 outline-none border border-blue-500 rounded-sm"
+                  className="bg-surface-dark text-foreground text-[11px] px-1 w-16 outline-none border border-theme-accent rounded-sm"
                   onClick={e => e.stopPropagation()}
                 />
               ) : (
