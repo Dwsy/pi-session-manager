@@ -374,6 +374,7 @@ export function init(pi: ExtensionAPI) {
 
 export function shutdown() {
   doDisconnect();
+  latestCtx = null;
 }
 
 export function doConnect() {
@@ -383,36 +384,41 @@ export function doConnect() {
 
   conn = new BridgeConnection({
     onState(state, attempt) {
-      if (!latestCtx) return;
-      applyStatus(latestCtx, state, attempt);
+      const ctx = latestCtx;
+      if (!ctx) return;
+      try {
+        applyStatus(ctx, state, attempt);
 
-      if (state === "connected") {
-        if (shouldNotify("connected")) {
-          latestCtx.ui.notify(
-            attempt > 0 ? "Reconnected to psm" : "Connected to psm",
-            "info",
-          );
+        if (state === "connected") {
+          if (shouldNotify("connected")) {
+            ctx.ui.notify(
+              attempt > 0 ? "Reconnected to psm" : "Connected to psm",
+              "info",
+            );
+          }
+          conn?.startHeartbeat();
+          if (sessionId) {
+            conn?.register(
+              sessionId,
+              sessionPath,
+              ctx.sessionManager.getEntries(),
+            );
+            sendSessionState();
+          }
+        } else if (state === "reconnecting") {
+          if (shouldNotify("reconnecting")) {
+            ctx.ui.notify(
+              `PSM disconnected, reconnecting (${attempt})...`,
+              "warning",
+            );
+          }
+        } else if (state === "disconnected") {
+          if (shouldNotify("disconnected")) {
+            ctx.ui.notify("PSM heartbeat timeout", "error");
+          }
         }
-        conn?.startHeartbeat();
-        if (sessionId) {
-          conn?.register(
-            sessionId,
-            sessionPath,
-            latestCtx.sessionManager.getEntries(),
-          );
-          sendSessionState();
-        }
-      } else if (state === "reconnecting") {
-        if (shouldNotify("reconnecting")) {
-          latestCtx.ui.notify(
-            `PSM disconnected, reconnecting (${attempt})...`,
-            "warning",
-          );
-        }
-      } else if (state === "disconnected") {
-        if (shouldNotify("disconnected")) {
-          latestCtx.ui.notify("PSM heartbeat timeout", "error");
-        }
+      } catch {
+        // Ignore stale ctx after session replacement or reload.
       }
     },
     onMessage: handleMessage,
@@ -422,7 +428,13 @@ export function doConnect() {
 export function doDisconnect() {
   conn?.disconnect();
   conn = null;
-  if (latestCtx) latestCtx.ui.setStatus("psm", undefined);
+  if (latestCtx) {
+    try {
+      latestCtx.ui.setStatus("psm", undefined);
+    } catch {
+      // Ignore stale ctx after session replacement or reload.
+    }
+  }
 }
 
 export function notifyPsmStatusChange(sid: string) {
