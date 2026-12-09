@@ -1,6 +1,7 @@
 /** @vitest-environment jsdom */
 
 import { afterEach, describe, expect, it } from 'vitest'
+import { computeThemeVars } from './themeTokens'
 import {
   applyPiChatTheme,
   getBuiltInBase46Themes,
@@ -17,6 +18,17 @@ afterEach(() => {
   document.documentElement.removeAttribute('data-chat-theme')
   document.documentElement.removeAttribute('data-chat-theme-scheme')
   document.documentElement.classList.remove('theme-dark', 'theme-light')
+})
+
+describe('theme accent foreground', () => {
+  it.each([
+    ['#0d9488', '#1a1b2e', '#f8f9fa', '26 27 46'],
+    ['#1e40af', '#0f172a', '#f8f9fa', '248 249 250'],
+    ['#777777', '#999999', '#555555', '0 0 0'],
+  ])('selects readable text for accent %s', (accent, text, background, expected) => {
+    const theme = computeThemeVars({ vars: { accent, text, background } })
+    expect(theme?.vars['--color-theme-accent-foreground']).toBe(expected)
+  })
 })
 
 describe('base46 theme support', () => {
@@ -68,6 +80,7 @@ describe('base46 theme support', () => {
 
     expect(root.style.getPropertyValue('--color-background')).toBe('26 27 38')
     expect(root.style.getPropertyValue('--accent')).toBe('#7aa2f7')
+    expect(root.style.getPropertyValue('--color-theme-accent-foreground')).toBe('26 27 38')
     expect(root.getAttribute('data-chat-theme')).toBe('Tokyo Night')
     expect(root.getAttribute('data-chat-theme-scheme')).toBe('dark')
     expect(root.classList.contains('theme-dark')).toBe(true)
@@ -76,6 +89,7 @@ describe('base46 theme support', () => {
 
     expect(root.style.getPropertyValue('--color-background')).toBe('')
     expect(root.style.getPropertyValue('--accent')).toBe('')
+    expect(root.style.getPropertyValue('--color-theme-accent-foreground')).toBe('')
     expect(root.getAttribute('data-chat-theme')).toBeNull()
     expect(root.getAttribute('data-chat-theme-scheme')).toBeNull()
   })
