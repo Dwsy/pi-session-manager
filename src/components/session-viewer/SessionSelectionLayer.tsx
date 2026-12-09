@@ -1,29 +1,37 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
   type RefObject,
 } from 'react'
+import { useTranslation } from 'react-i18next'
 import type {
   PsmSessionHighlight,
   PsmSessionReference,
   PsmSessionSelection,
 } from '@dwsy/plugin-sdk'
 
+import { useClipboard } from '@/hooks/useClipboard'
 import {
   PluginContributionBoundary,
   requestOpenSessionPanel,
   usePsmPluginSessionUi,
-  type PsmSelectionActionRuntimeRegistration,
   type PsmSessionHighlightProviderRuntimeRegistration,
 } from '@/plugins/runtime-host'
 import { buildSessionSelection, resolveTranscriptSelection, sessionSelectionStore } from '@/utils/sessionSelection'
 import { entryIdFromElement } from '@/utils/sessionSelection'
 import { findQuoteRange, wrapRange } from '@/utils/textQuote'
 import HighlightPopover, { type HighlightPopoverState } from './HighlightPopover'
-import SelectionActionsMenu, { rectForRange, rectsForRange, selectionMenuStateFor, type SelectionMenuState } from './SelectionActionsMenu'
+import SelectionActionsMenu, {
+  rectForRange,
+  rectsForRange,
+  selectionMenuStateFor,
+  type SelectionMenuAction,
+  type SelectionMenuState,
+} from './SelectionActionsMenu'
 
 const MARK_CLASS = 'psm-text-highlight'
 const REAPPLY_DELAYS_MS = [300, 800, 1600, 3000]
@@ -68,10 +76,37 @@ export default function SessionSelectionLayer({
   revisionKey,
 }: SessionSelectionLayerProps) {
   const { selectionActions, highlightProviders } = usePsmPluginSessionUi()
+  const { t } = useTranslation()
+  const { copyText } = useClipboard()
   const [menu, setMenu] = useState<ActiveMenu | null>(null)
   const [popover, setPopover] = useState<HighlightPopoverState | null>(null)
   const highlightsRef = useRef<HighlightRef[]>([])
   const retryTimersRef = useRef<number[]>([])
+
+  // Copy is a host-owned action, not a plugin one: any selection must stay
+  // copyable even when no plugin is installed. Plugin actions follow, behind
+  // a hairline divider so the two groups stay readable.
+  const menuActions = useMemo<SelectionMenuAction[]>(() => {
+    const copy: SelectionMenuAction = {
+      id: 'builtin.host.copy',
+      title: t('session.selectionMenu.copy', 'Copy'),
+      icon: 'copy',
+      run: async ({ selection }) => {
+        await copyText(selection.selectedText)
+      },
+    }
+    if (selectionActions.length === 0) return [copy]
+    return [
+      copy,
+      ...selectionActions.map((action, index) => ({
+        id: action.id,
+        title: action.title,
+        icon: action.icon,
+        dividerBefore: index === 0,
+        run: action.run,
+      })),
+    ]
+  }, [selectionActions, t, copyText])
 
   const applyHighlights = useCallback(() => {
     const container = containerRef?.current
@@ -307,7 +342,7 @@ export default function SessionSelectionLayer({
   }, [containerRef, session, refreshProvider])
 
   const runAction = useCallback(
-    (action: PsmSelectionActionRuntimeRegistration) => {
+    (action: SelectionMenuAction) => {
       const selection = menu?.selection
       if (!selection) return
       setMenu(null)
@@ -322,10 +357,10 @@ export default function SessionSelectionLayer({
 
   return (
     <>
-      {menu && selectionActions.length > 0 && (
+      {menu && menuActions.length > 0 && (
         <SelectionActionsMenu
           state={menu}
-          actions={selectionActions}
+          actions={menuActions}
           onRun={runAction}
           onClose={() => setMenu(null)}
         />

@@ -56,22 +56,27 @@
 }
 
 mark.psm-text-highlight {
-  background: hsla(var(--psm-highlight-hue, @psm-highlight-hue), 92%, 62%, 0.26);
-  border-bottom: 1.5px solid hsla(var(--psm-highlight-hue, @psm-highlight-hue), 72%, 48%, 0.55);
+  background: hsla(var(--psm-highlight-hue, @psm-highlight-hue), 92%, 60%, 0.15);
   border-radius: 3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  padding: 0 1px;
   color: inherit;
   cursor: pointer;
+  // The underline is a text-decoration, not a border: decorations propagate
+  // into descendant inline boxes, so one mark spanning plain text, bold runs
+  // and inline code paints ONE continuous line. A border-bottom would restart
+  // at every element boundary and read as a dashed line.
+  text-decoration: underline;
+  text-decoration-color: hsla(var(--psm-highlight-hue, @psm-highlight-hue), 78%, 44%, 0.65);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
   transition:
     background 150ms ease-out,
-    border-color 150ms ease-out,
     box-shadow 150ms ease-out;
 
   &:hover {
-    background: hsla(var(--psm-highlight-hue, @psm-highlight-hue), 92%, 62%, 0.42);
-    box-shadow: 0 0 0 2px hsla(var(--psm-highlight-hue, @psm-highlight-hue), 72%, 58%, 0.22);
+    background: hsla(var(--psm-highlight-hue, @psm-highlight-hue), 92%, 62%, 0.3);
+    box-shadow: 0 0 0 2px hsla(var(--psm-highlight-hue, @psm-highlight-hue), 72%, 58%, 0.18);
   }
 }
 
@@ -128,6 +133,14 @@ mark.psm-text-highlight {
   width: 13px;
   height: 13px;
   color: rgb(var(--accent));
+}
+
+// Separator between host-owned actions (copy) and plugin actions (bookmark).
+.psm-selection-menu__sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 3px;
+  background: rgba(var(--accent-rgb), 0.18);
 }
 
 .psm-selection-menu__label {

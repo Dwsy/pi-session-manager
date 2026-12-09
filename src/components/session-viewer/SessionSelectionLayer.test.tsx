@@ -31,6 +31,7 @@ vi.mock('@/plugins/runtime-host', () => ({
   requestOpenSessionPanel: vi.fn(),
 }))
 
+import i18n from '@/i18n'
 import SessionSelectionLayer from './SessionSelectionLayer'
 
 const session = { path: '/tmp/session.jsonl', id: 'session-1', name: 'demo' }
@@ -202,8 +203,12 @@ describe('SessionSelectionLayer selection menu', () => {
     const menu = document.querySelector('.psm-selection-menu')
     expect(menu?.textContent).toContain('Bookmark')
 
+    const pluginButton = Array.from(menu!.querySelectorAll('button')).find(
+      (button) => button.textContent?.includes('Bookmark'),
+    )
+    expect(pluginButton).toBeDefined()
     await act(async () => {
-      ;(menu as HTMLElement).querySelector('button')!.click()
+      pluginButton!.click()
     })
     expect(run).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -215,6 +220,56 @@ describe('SessionSelectionLayer selection menu', () => {
         }),
       }),
     )
+  })
+
+  it('always offers a host-owned copy action ahead of the plugin actions', async () => {
+    const writeText = vi.fn(async () => {})
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+    snapshot.selectionActions = [
+      { id: 'act', title: 'Bookmark', order: 10, run: vi.fn() as never },
+    ]
+    await renderLayer()
+
+    selectText('beta')
+    await act(async () => {
+      container.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    })
+    await flushFrames()
+
+    const menu = document.querySelector('.psm-selection-menu')!
+    const buttons = Array.from(menu.querySelectorAll('button'))
+    // Copy is the first item; the plugin action sits behind a divider.
+    expect(buttons[0]?.textContent).toContain(i18n.t('session.selectionMenu.copy'))
+    expect(buttons[1]?.textContent).toContain('Bookmark')
+    expect(menu.querySelector('.psm-selection-menu__sep')).not.toBeNull()
+
+    await act(async () => {
+      buttons[0]!.click()
+    })
+    expect(writeText).toHaveBeenCalledWith('beta')
+  })
+
+  it('keeps the copy action when no plugin contributes one', async () => {
+    const writeText = vi.fn(async () => {})
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+    snapshot.selectionActions = []
+    await renderLayer()
+
+    selectText('beta')
+    await act(async () => {
+      container.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    })
+    await flushFrames()
+
+    const menu = document.querySelector('.psm-selection-menu')!
+    expect(menu.querySelectorAll('button').length).toBe(1)
+    expect(menu.textContent).toContain(i18n.t('session.selectionMenu.copy'))
   })
 
   it('paints a persistent underline and does not steal focus from the selection', async () => {

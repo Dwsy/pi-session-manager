@@ -16,11 +16,11 @@ owns anchoring data, UI, search, and AI organization.
   bookmarks panel with the note editor focused.
 - **高亮回显 / Highlight restore**: re-anchors saved quotes into the rendered
   transcript on every session open; hover shows the note, click opens a
-  read-mode popover (edit/add-note on demand, never auto-focused). Anchors that
-  no longer match degrade silently.
+  read-mode popover (edit/add-note/copy on demand, never auto-focused).
+  Anchors that no longer match degrade silently.
 - **会话面板 / Session panel**: per-session bookmark list with jump-to-entry
-  (`viewer.revealEntry`), inline note editing, and explicit confirm/cancel
-  deletion (dismissible with Escape).
+  (`viewer.revealEntry`), copy of the quoted text, inline note editing, and
+  explicit confirm/cancel deletion (dismissible with Escape).
 - **书签聚合 / Bookmark Explorer** (`#/bookmarks`): cross-session recent list
   with **By session / By project / All** grouping, newest/oldest sort,
   debounced full-text search, inline note editing and deletion, per-session

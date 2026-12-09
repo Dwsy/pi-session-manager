@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Bookmark,
+  Copy,
   NotebookPen,
   Pencil,
   Target,
@@ -17,6 +18,7 @@ import {
   sessionPluginPanelActionButtonClass,
   sessionPluginPanelIconButtonClass,
 } from '../../src/components/session-viewer/SessionPluginPanel'
+import { useClipboard } from '../../src/hooks/useClipboard'
 import type {
   Bookmark as BookmarkModel,
   BookmarkChange,
@@ -128,6 +130,7 @@ export function NoteEditor({ initial, i18n, autoFocus = true, onSave, onCancel }
 interface BookmarkActionsProps {
   i18n: I18nLike
   onJump?: () => void
+  onCopy?: () => void
   onEditNote?: () => void
   onDelete?: () => void
   confirmingDelete: boolean
@@ -143,6 +146,7 @@ interface BookmarkActionsProps {
 function BookmarkActions({
   i18n,
   onJump,
+  onCopy,
   onEditNote,
   onDelete,
   confirmingDelete,
@@ -198,6 +202,17 @@ function BookmarkActions({
           onClick={onJump}
         >
           <Target className="h-3.5 w-3.5" />
+        </button>
+      )}
+      {onCopy && (
+        <button
+          type="button"
+          className={sessionPluginPanelIconButtonClass}
+          title={t(i18n, 'copyQuote', 'Copy quote')}
+          aria-label={t(i18n, 'copyQuote', 'Copy quote')}
+          onClick={onCopy}
+        >
+          <Copy className="h-3.5 w-3.5" />
         </button>
       )}
       {onEditNote && (
@@ -284,6 +299,7 @@ function BookmarkCard({
   onCancelDelete,
   onJump,
 }: BookmarkCardProps) {
+  const { copyText } = useClipboard()
   return (
     <div className="group rounded-xl border border-border/50 bg-secondary/25 px-3 py-2.5 transition-colors duration-150 hover:border-info/35 hover:bg-secondary/45">
       <div className="flex items-start justify-between gap-2">
@@ -293,6 +309,7 @@ function BookmarkCard({
         <BookmarkActions
           i18n={i18n}
           onJump={onJump}
+          onCopy={() => void copyText(bookmark.quote)}
           onEditNote={onEditNote}
           onDelete={onDelete}
           confirmingDelete={confirmingDelete}
@@ -501,6 +518,7 @@ export function BookmarkHighlightPopover({
   const [editing, setEditing] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const { copyText } = useClipboard()
 
   // Data-aware: reloads on every store change so edits made here (or in the
   // session panel) never leave a stale popover behind. Opening a highlight is
@@ -580,6 +598,7 @@ export function BookmarkHighlightPopover({
             </span>
             <BookmarkActions
               i18n={i18n}
+              onCopy={() => void copyText(bookmark.quote)}
               onEditNote={bookmark.note ? () => setEditing(true) : undefined}
               onDelete={() => setConfirmingDelete(true)}
               confirmingDelete={confirmingDelete}

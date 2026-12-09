@@ -6,6 +6,9 @@ export const session = {
     success: 'Fortsetzungsbefehl kopiert',
     failed: 'Fortsetzungsbefehl konnte nicht kopiert werden',
   },
+  selectionMenu: {
+    copy: 'Kopieren',
+  },
   scrollToTop: 'Nach oben scrollen',
   scrollToBottom: 'Nach unten scrollen',
   systemPromptAndTools: 'System-Prompt & Tools',

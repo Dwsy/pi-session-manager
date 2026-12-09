@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import {
   Bookmark,
   Copy,
@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-import type { PsmSelectionActionRuntimeRegistration } from '@/plugins/runtime-host'
+import type { PsmSelectionActionRenderProps } from '@dwsy/plugin-sdk'
 
 const ICONS: Record<string, LucideIcon> = {
   bookmark: Bookmark,
@@ -23,6 +23,19 @@ const ICONS: Record<string, LucideIcon> = {
 }
 
 const MENU_MAX_HEIGHT = 320
+
+/**
+ * One button in the floating selection menu. The host owns the copy action,
+ * plugins contribute their own — the menu only renders whatever it is given.
+ */
+export interface SelectionMenuAction {
+  id: string
+  title: string
+  icon?: string
+  /** Draw a hairline separator before this item. */
+  dividerBefore?: boolean
+  run: (props: PsmSelectionActionRenderProps) => void | Promise<void>
+}
 
 /** Viewport rect for a range, tolerant of environments without Range layout. */
 export function rectForRange(range: Range): DOMRect {
@@ -72,8 +85,8 @@ export function selectionMenuStateFor(rect: DOMRect, rects: DOMRect[] = [rect]):
 
 interface SelectionActionsMenuProps {
   state: SelectionMenuState
-  actions: PsmSelectionActionRuntimeRegistration[]
-  onRun: (action: PsmSelectionActionRuntimeRegistration) => void
+  actions: SelectionMenuAction[]
+  onRun: (action: SelectionMenuAction) => void
   onClose: () => void
 }
 
@@ -140,17 +153,21 @@ export default function SelectionActionsMenu({ state, actions, onRun, onClose }:
         {actions.map((action) => {
           const Icon = ICONS[action.icon ?? 'bookmark'] ?? Bookmark
           return (
-            <button
-              key={action.id}
-              type="button"
-              role="menuitem"
-              tabIndex={0}
-              className="psm-selection-menu__item"
-              onClick={() => onRun(action)}
-            >
-              <Icon className="psm-selection-menu__icon" aria-hidden="true" />
-              <span className="psm-selection-menu__label">{action.title}</span>
-            </button>
+            <Fragment key={action.id}>
+              {action.dividerBefore && (
+                <span className="psm-selection-menu__sep" aria-hidden="true" />
+              )}
+              <button
+                type="button"
+                role="menuitem"
+                tabIndex={0}
+                className="psm-selection-menu__item"
+                onClick={() => onRun(action)}
+              >
+                <Icon className="psm-selection-menu__icon" aria-hidden="true" />
+                <span className="psm-selection-menu__label">{action.title}</span>
+              </button>
+            </Fragment>
           )
         })}
         <span

@@ -6,6 +6,9 @@ export const session = {
     success: '再開コマンドをコピーしました',
     failed: '再開コマンドのコピーに失敗しました',
   },
+  selectionMenu: {
+    copy: 'コピー',
+  },
   scrollToTop: '先頭へスクロール',
   scrollToBottom: '末尾へスクロール',
   systemPromptAndTools: 'システムプロンプトとツール',

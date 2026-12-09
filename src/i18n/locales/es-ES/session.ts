@@ -6,6 +6,9 @@ export const session = {
     success: 'Comando de reanudación copiado',
     failed: 'Error al copiar el comando de reanudación',
   },
+  selectionMenu: {
+    copy: 'Copiar',
+  },
   scrollToTop: 'Ir al inicio',
   scrollToBottom: 'Ir al final',
   systemPromptAndTools: 'Prompt del sistema y herramientas',

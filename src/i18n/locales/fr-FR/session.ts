@@ -6,6 +6,9 @@ export const session = {
     success: 'Commande de reprise copiée',
     failed: 'Échec de la copie de la commande de reprise',
   },
+  selectionMenu: {
+    copy: 'Copier',
+  },
   scrollToTop: 'Aller en haut',
   scrollToBottom: 'Aller en bas',
   systemPromptAndTools: 'Prompt système et outils',

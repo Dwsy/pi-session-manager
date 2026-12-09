@@ -6,6 +6,9 @@ export const session = {
     success: 'Resume command copied',
     failed: 'Failed to copy resume command',
   },
+  selectionMenu: {
+    copy: 'Copy',
+  },
   copyPath: 'Copy JSONL path',
   online: 'Live',
   streaming: 'Streaming',
