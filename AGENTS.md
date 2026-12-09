@@ -53,6 +53,7 @@
 3. **Locate Before Modify**: Go to the corresponding directory
 4. **Rust Tests First**: `cd src-tauri && cargo test`
 5. **Version Sync**: `node scripts/release-version.mjs check`
+6. **Commit Messages in English**: Conventional commits (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`) — subject and body in English, never Chinese
 
 ---
 
