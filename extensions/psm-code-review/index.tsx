@@ -238,7 +238,7 @@ export default function activate(ctx: PsmPluginHostContext) {
   // the modal button and the side panel stay available at the same time.
   ctx.ui.registerSessionToolbarItem({
     id: 'builtin.code-review.panel-toolbar',
-    title: ctx.i18n.t('session.codeReview.panelTitle', 'Code Review'),
+    title: () => ctx.i18n.t('session.codeReview.panelTitle', 'Code Review'),
     panelId: PANEL_ID,
     render: (props) => (
       <CodeReviewPanelToggleButton
@@ -251,7 +251,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerSessionPanel({
     id: PANEL_ID,
-    title: ctx.i18n.t('session.codeReview.panelTitle', 'Code Review'),
+    title: () => ctx.i18n.t('session.codeReview.panelTitle', 'Code Review'),
     side: 'right',
     render: (props) => (
       <CodeReviewPanel

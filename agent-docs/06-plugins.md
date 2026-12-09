@@ -142,6 +142,26 @@ and side-effect free; cache anything async yourself.
 Use `ctx.settings` for plugin-owned settings and `ctx.i18n` for translated copy. Do not
 create private i18n providers or depend on app React hooks from outside the plugin boundary.
 
+### Localized titles
+
+Contributed titles are resolved by the host, not by the plugin. Pass a **function**
+when the text depends on the app language:
+
+```ts
+ctx.ui.registerSelectionAction({
+  id: 'builtin.example.save',
+  title: () => ctx.i18n.t('plugins.example.saveAction', 'Save'),
+  run: ({ selection }) => { /* ... */ },
+})
+```
+
+The host re-resolves every contribution whenever the app language changes, so a
+plugin never keeps the translation that was current when it activated. A plain
+string still works, but it is resolved once and goes stale after a language
+switch. This applies to `title` on selection actions, panels, toolbar items, app
+views, sidebar views, tree/main views, list columns, list actions and context
+menu actions, plus command `title` and `description`.
+
 ## Type Contracts
 
 Built-in plugins get TypeScript coverage from the repo source graph. When a

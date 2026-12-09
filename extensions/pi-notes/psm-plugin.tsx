@@ -379,7 +379,7 @@ function NotesAppView(props: PsmAppViewRenderProps & NotesPanelProps) {
 export default function activate(ctx: PsmPluginHostContext) {
   ctx.ui.registerAppView({
     id: VIEW_ID,
-    title: ctx.i18n.t('plugins.piNotes.title', 'Pi Notes'),
+    title: () => ctx.i18n.t('plugins.piNotes.title', 'Pi Notes'),
     route: '/pi-notes',
     icon: 'notebook-tabs',
     mainContent: 'keep',
@@ -392,7 +392,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppSidebarView({
     id: SIDEBAR_ID,
-    title: ctx.i18n.t('plugins.piNotes.sidebarTitle', 'Pi Notes'),
+    title: () => ctx.i18n.t('plugins.piNotes.sidebarTitle', 'Pi Notes'),
     appViewId: VIEW_ID,
     route: '/pi-notes',
     render: (props: PsmAppSidebarViewRenderProps) => createElement(NotesPanel, {
@@ -405,7 +405,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.registerCommand({
     id: 'pi-notes.open',
-    title: ctx.i18n.t('plugins.piNotes.title', 'Pi Notes'),
+    title: () => ctx.i18n.t('plugins.piNotes.title', 'Pi Notes'),
     description: 'Open Pi structured notes',
     category: 'Notes',
     icon: 'notebook-tabs',

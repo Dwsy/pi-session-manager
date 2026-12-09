@@ -112,7 +112,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerSessionToolbarItem({
     id: 'builtin.bookmarks.toolbar',
-    title: ctx.i18n.t('plugins.bookmarks.toolbarTitle', 'Bookmarks'),
+    title: () => ctx.i18n.t('plugins.bookmarks.toolbarTitle', 'Bookmarks'),
     panelId: PANEL_ID,
     render: (props: PsmSessionUiRenderProps) =>
       createElement(BookmarksToolbarButton, {
@@ -124,7 +124,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerSessionPanel({
     id: PANEL_ID,
-    title: ctx.i18n.t('plugins.bookmarks.panelTitle', 'Session Bookmarks'),
+    title: () => ctx.i18n.t('plugins.bookmarks.panelTitle', 'Session Bookmarks'),
     side: 'right',
     render: (props: PsmSessionUiRenderProps) => {
       return createElement(BookmarksPanel, {
@@ -139,7 +139,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerSelectionAction({
     id: 'builtin.bookmarks.save',
-    title: ctx.i18n.t('plugins.bookmarks.saveAction', 'Bookmark'),
+    title: () => ctx.i18n.t('plugins.bookmarks.saveAction', 'Bookmark'),
     icon: 'bookmark',
     order: 10,
     run: async ({ selection }) => {
@@ -153,7 +153,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerSelectionAction({
     id: 'builtin.bookmarks.save-note',
-    title: ctx.i18n.t('plugins.bookmarks.saveNoteAction', 'Bookmark with note'),
+    title: () => ctx.i18n.t('plugins.bookmarks.saveNoteAction', 'Bookmark with note'),
     icon: 'note',
     order: 20,
     run: async ({ selection, openPanel }) => {
@@ -197,7 +197,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppView({
     id: APP_VIEW_ID,
-    title: ctx.i18n.t('plugins.bookmarks.appTitle', 'Bookmark Explorer'),
+    title: () => ctx.i18n.t('plugins.bookmarks.appTitle', 'Bookmark Explorer'),
     route: '/bookmarks',
     icon: 'bookmark',
     render: (props: PsmAppViewRenderProps) => {
@@ -226,7 +226,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppSidebarView({
     id: APP_SIDEBAR_ID,
-    title: ctx.i18n.t('plugins.bookmarks.sidebarTitle', 'Bookmarks'),
+    title: () => ctx.i18n.t('plugins.bookmarks.sidebarTitle', 'Bookmarks'),
     appViewId: APP_VIEW_ID,
     route: '/bookmarks',
     render: (_props: PsmAppSidebarViewRenderProps) =>
@@ -235,8 +235,8 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.registerCommand({
     id: 'builtin.bookmarks.open',
-    title: ctx.i18n.t('plugins.bookmarks.appTitle', 'Bookmark Explorer'),
-    description: ctx.i18n.t('plugins.bookmarks.commandOpenDesc', 'Search and organize transcript text bookmarks'),
+    title: () => ctx.i18n.t('plugins.bookmarks.appTitle', 'Bookmark Explorer'),
+    description: () => ctx.i18n.t('plugins.bookmarks.commandOpenDesc', 'Search and organize transcript text bookmarks'),
     category: 'Bookmarks',
     icon: 'bookmark',
     keywords: ['bookmark', '书签', 'highlight', 'annotation', 'signet'],
@@ -249,8 +249,8 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.registerCommand({
     id: 'builtin.bookmarks.save',
-    title: ctx.i18n.t('plugins.bookmarks.saveAction', 'Bookmark'),
-    description: ctx.i18n.t('plugins.bookmarks.commandSaveDesc', 'Bookmark the active transcript text selection'),
+    title: () => ctx.i18n.t('plugins.bookmarks.saveAction', 'Bookmark'),
+    description: () => ctx.i18n.t('plugins.bookmarks.commandSaveDesc', 'Bookmark the active transcript text selection'),
     category: 'Bookmarks',
     icon: 'bookmark',
     keywords: ['bookmark', 'save', '收藏', 'save selection'],

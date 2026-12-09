@@ -278,3 +278,38 @@ describe('PsmPluginUiContributionCatalog', () => {
     })
   })
 })
+
+describe('PsmPluginUiContributionCatalog localization', () => {
+  it('resolves lazy titles on every read so plugin labels follow the app language', () => {
+    const catalog = new PsmPluginUiContributionCatalog()
+    let language = 'en'
+    const label = (en: string, zh: string) => () => (language === 'en' ? en : zh)
+
+    catalog.registerSelectionAction('plugin.a', {
+      id: 'act.a',
+      title: label('Bookmark', '收藏书签'),
+      run: () => {},
+    })
+    catalog.registerAppView('plugin.a', {
+      id: 'view.a',
+      title: label('Bookmarks', '书签'),
+      render,
+    })
+    catalog.registerProjectSessionView('plugin.a', {
+      id: 'psv.a',
+      title: label('Grouping', '分组'),
+      modes: [{ id: 'day', title: label('Day', '日') }],
+      render,
+    })
+
+    expect(catalog.listSelectionActions()[0]?.title).toBe('Bookmark')
+    expect(catalog.listAppViews()[0]?.title).toBe('Bookmarks')
+    expect(catalog.listProjectSessionViews()[0]?.modes[0]?.title).toBe('Day')
+
+    language = 'zh'
+
+    expect(catalog.listSelectionActions()[0]?.title).toBe('收藏书签')
+    expect(catalog.listAppViews()[0]?.title).toBe('书签')
+    expect(catalog.listProjectSessionViews()[0]?.modes[0]?.title).toBe('日')
+  })
+})

@@ -7,6 +7,7 @@ import {
   type PsmPluginEventEnvelope,
   type PsmPluginEventsClient,
   type PsmPluginHostContext,
+  type PsmLocalizableText,
   type PsmPluginI18nClient,
   type PsmPluginManifest,
   type PsmPluginModule,
@@ -31,7 +32,7 @@ import {
 } from './agentBridge'
 import { psmRuntimeEventBus } from './eventBus'
 import { sessionEntryTransformers } from './sessionEntryTransformers'
-import { PsmPluginUiContributionCatalog } from './uiContributionCatalog'
+import { PsmPluginUiContributionCatalog, resolveLocalizableText } from './uiContributionCatalog'
 
 import { builtinPsmPluginEntries } from './builtins'
 import {
@@ -400,7 +401,13 @@ function devEntryToLoadEntry(entry: PsmDevPluginEntry, readModuleSource: (entryP
 export class PsmPluginHost {
   private readonly builtinEntries: PsmPluginLoadEntry[]
   private readonly services: PsmPluginHostServices
-  private commands = new Map<string, PsmPluginCommandRuntimeRegistration>()
+  private commands = new Map<
+    string,
+    Omit<PsmPluginCommandRuntimeRegistration, 'title' | 'description'> & {
+      title: PsmLocalizableText
+      description?: PsmLocalizableText
+    }
+  >()
   private tools = new Map<string, PsmPluginToolRuntimeRegistration>()
   private toolRenderers = new Map<string, PsmToolRendererRuntimeRegistration>()
   private readonly uiContributions = new PsmPluginUiContributionCatalog()
@@ -414,6 +421,15 @@ export class PsmPluginHost {
   constructor(options: PsmPluginHostOptions = {}) {
     this.builtinEntries = options.builtinEntries ?? builtinPsmPluginEntries
     this.services = { ...defaultServices, ...options.services }
+    // Plugin labels are resolved lazily, so a language switch only needs a
+    // re-resolve: rebuild the snapshots and let the UI pick up the new text.
+    i18n.on('languageChanged', this.handleLanguageChanged)
+  }
+
+  private handleLanguageChanged = () => {
+    this.refreshCommandSnapshot()
+    this.refreshSessionUiSnapshot()
+    this.notify()
   }
 
   async reload(): Promise<PsmPluginStatus[]> {
@@ -521,7 +537,16 @@ export class PsmPluginHost {
   }
 
   private refreshCommandSnapshot() {
-    this.commandSnapshot = Array.from(this.commands.values()).sort((a, b) => a.title.localeCompare(b.title))
+    this.commandSnapshot = Array.from(this.commands.values())
+      .map((command) => ({
+        ...command,
+        title: resolveLocalizableText(command.title),
+        description:
+          command.description === undefined
+            ? undefined
+            : resolveLocalizableText(command.description),
+      }))
+      .sort((a, b) => a.title.localeCompare(b.title))
   }
 
   private unregisterToolRenderers(ids: string[] = Array.from(this.toolRenderers.keys())) {

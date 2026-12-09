@@ -2,7 +2,9 @@ import type {
   PsmAppSidebarViewRegistration,
   PsmAppViewRegistration,
   PsmProjectIdentityProviderRegistration,
+  PsmLocalizableText,
   PsmProjectListActionRegistration,
+  PsmProjectSessionViewMode,
   PsmProjectSessionViewRegistration,
   PsmSessionContextMenuActionRegistration,
   PsmSessionListActionRegistration,
@@ -47,6 +49,31 @@ export interface PsmPluginUiContributionIds {
   appSidebarViews: string[]
 }
 
+/**
+ * A contribution as the plugin registered it: the title may still be a lazy
+ * resolver. The host resolves it every time it rebuilds a snapshot, so plugin
+ * labels follow the app language instead of freezing at activation time.
+ */
+type Raw<T extends { title: PsmLocalizableText }> = Omit<T, 'title'> & {
+  title: PsmLocalizableText
+}
+
+type RawProjectSessionView = Omit<
+  PsmProjectSessionViewRuntimeRegistration,
+  'title' | 'modes'
+> & {
+  title: PsmLocalizableText
+  modes: PsmProjectSessionViewMode[]
+}
+
+export function resolveLocalizableText(value: PsmLocalizableText): string {
+  return typeof value === 'function' ? value() : value
+}
+
+function resolveTitle<T extends { title: PsmLocalizableText }>(entry: T): T & { title: string } {
+  return { ...entry, title: resolveLocalizableText(entry.title) }
+}
+
 function sortedValues<T extends { id: string }>(entries: Map<string, T>): T[] {
   return Array.from(entries.values()).sort((a, b) => a.id.localeCompare(b.id))
 }
@@ -64,22 +91,22 @@ function ownedIds<T extends { id: string; pluginId: string }>(entries: Map<strin
 }
 
 export class PsmPluginUiContributionCatalog {
-  private readonly appViews = new Map<string, PsmAppViewRuntimeRegistration>()
-  private readonly appSidebarViews = new Map<string, PsmAppSidebarViewRuntimeRegistration>()
-  private readonly projectSessionViews = new Map<string, PsmProjectSessionViewRuntimeRegistration>()
-  private readonly sessionListActions = new Map<string, PsmSessionListActionRuntimeRegistration>()
-  private readonly sessionListColumns = new Map<string, PsmSessionListColumnRuntimeRegistration>()
-  private readonly projectListActions = new Map<string, PsmProjectListActionRuntimeRegistration>()
+  private readonly appViews = new Map<string, Raw<PsmAppViewRuntimeRegistration>>()
+  private readonly appSidebarViews = new Map<string, Raw<PsmAppSidebarViewRuntimeRegistration>>()
+  private readonly projectSessionViews = new Map<string, RawProjectSessionView>()
+  private readonly sessionListActions = new Map<string, Raw<PsmSessionListActionRuntimeRegistration>>()
+  private readonly sessionListColumns = new Map<string, Raw<PsmSessionListColumnRuntimeRegistration>>()
+  private readonly projectListActions = new Map<string, Raw<PsmProjectListActionRuntimeRegistration>>()
   private readonly projectIdentityProviders = new Map<
     string,
     PsmProjectIdentityProviderRuntimeRegistration
   >()
-  private readonly sessionContextMenuActions = new Map<string, PsmSessionContextMenuActionRuntimeRegistration>()
-  private readonly sessionToolbarItems = new Map<string, PsmSessionToolbarItemRuntimeRegistration>()
-  private readonly sessionPanels = new Map<string, PsmSessionPanelRuntimeRegistration>()
-  private readonly sessionTreeViews = new Map<string, PsmSessionTreeViewRuntimeRegistration>()
-  private readonly sessionMainViews = new Map<string, PsmSessionMainViewRuntimeRegistration>()
-  private readonly selectionActions = new Map<string, PsmSelectionActionRuntimeRegistration>()
+  private readonly sessionContextMenuActions = new Map<string, Raw<PsmSessionContextMenuActionRuntimeRegistration>>()
+  private readonly sessionToolbarItems = new Map<string, Raw<PsmSessionToolbarItemRuntimeRegistration>>()
+  private readonly sessionPanels = new Map<string, Raw<PsmSessionPanelRuntimeRegistration>>()
+  private readonly sessionTreeViews = new Map<string, Raw<PsmSessionTreeViewRuntimeRegistration>>()
+  private readonly sessionMainViews = new Map<string, Raw<PsmSessionMainViewRuntimeRegistration>>()
+  private readonly selectionActions = new Map<string, Raw<PsmSelectionActionRuntimeRegistration>>()
   private readonly highlightProviders = new Map<string, PsmSessionHighlightProviderRuntimeRegistration>()
 
   registerAppView(pluginId: string, view: PsmAppViewRegistration): PsmUiContributionRegistrationResult {
@@ -248,29 +275,32 @@ export class PsmPluginUiContributionCatalog {
   }
 
   listAppViews(): PsmAppViewRuntimeRegistration[] {
-    return sortedValues(this.appViews)
+    return sortedValues(this.appViews).map(resolveTitle)
   }
 
   listAppSidebarViews(): PsmAppSidebarViewRuntimeRegistration[] {
-    return sortedValues(this.appSidebarViews)
+    return sortedValues(this.appSidebarViews).map(resolveTitle)
   }
 
   listProjectSessionViews(): PsmProjectSessionViewRuntimeRegistration[] {
-    return sortedValues(this.projectSessionViews)
+    return sortedValues(this.projectSessionViews).map((view) => ({
+      ...resolveTitle(view),
+      modes: view.modes.map((mode) => ({ ...mode, title: resolveLocalizableText(mode.title) })),
+    }))
   }
 
   listSessionListActions(): PsmSessionListActionRuntimeRegistration[] {
-    return sortedValues(this.sessionListActions)
+    return sortedValues(this.sessionListActions).map(resolveTitle)
   }
 
   listSessionListColumns(): PsmSessionListColumnRuntimeRegistration[] {
-    return sortedValues(this.sessionListColumns).sort(
+    return sortedValues(this.sessionListColumns).map(resolveTitle).sort(
       (a, b) => (a.order ?? DEFAULT_COLUMN_ORDER) - (b.order ?? DEFAULT_COLUMN_ORDER),
     )
   }
 
   listProjectListActions(): PsmProjectListActionRuntimeRegistration[] {
-    return sortedValues(this.projectListActions)
+    return sortedValues(this.projectListActions).map(resolveTitle)
   }
 
   listProjectIdentityProviders(): PsmProjectIdentityProviderRuntimeRegistration[] {
@@ -280,27 +310,27 @@ export class PsmPluginUiContributionCatalog {
   }
 
   listSessionContextMenuActions(): PsmSessionContextMenuActionRuntimeRegistration[] {
-    return sortedValues(this.sessionContextMenuActions)
+    return sortedValues(this.sessionContextMenuActions).map(resolveTitle)
   }
 
   listSessionToolbarItems(): PsmSessionToolbarItemRuntimeRegistration[] {
-    return sortedValues(this.sessionToolbarItems)
+    return sortedValues(this.sessionToolbarItems).map(resolveTitle)
   }
 
   listSessionPanels(): PsmSessionPanelRuntimeRegistration[] {
-    return sortedValues(this.sessionPanels)
+    return sortedValues(this.sessionPanels).map(resolveTitle)
   }
 
   listSessionTreeViews(): PsmSessionTreeViewRuntimeRegistration[] {
-    return sortedValues(this.sessionTreeViews)
+    return sortedValues(this.sessionTreeViews).map(resolveTitle)
   }
 
   listSessionMainViews(): PsmSessionMainViewRuntimeRegistration[] {
-    return sortedValues(this.sessionMainViews)
+    return sortedValues(this.sessionMainViews).map(resolveTitle)
   }
 
   listSelectionActions(): PsmSelectionActionRuntimeRegistration[] {
-    return sortedValues(this.selectionActions).sort(
+    return sortedValues(this.selectionActions).map(resolveTitle).sort(
       (a, b) => a.order - b.order || a.id.localeCompare(b.id),
     )
   }

@@ -19,7 +19,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppView({
     id: VIEW_ID,
-    title: ctx.i18n.t('plugins.agentUsage.title', 'Agent Usage'),
+    title: () => ctx.i18n.t('plugins.agentUsage.title', 'Agent Usage'),
     route: '/agent-usage',
     icon: 'chart-column',
     mainContent: 'keep',
@@ -31,7 +31,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppSidebarView({
     id: SIDEBAR_ID,
-    title: ctx.i18n.t('plugins.agentUsage.sidebarTitle', 'Agent Usage List'),
+    title: () => ctx.i18n.t('plugins.agentUsage.sidebarTitle', 'Agent Usage List'),
     appViewId: VIEW_ID,
     route: '/agent-usage',
     render: (props: PsmAppSidebarViewRenderProps) => createElement(AgentUsageSidebar, {
@@ -45,7 +45,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.registerCommand({
     id: 'agent-usage.open',
-    title: ctx.i18n.t('plugins.agentUsage.title', 'Agent Usage'),
+    title: () => ctx.i18n.t('plugins.agentUsage.title', 'Agent Usage'),
     description: 'Open agent subscription usage status',
     category: 'Analytics',
     icon: 'chart-column',

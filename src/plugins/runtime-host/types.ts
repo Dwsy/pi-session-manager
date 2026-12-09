@@ -6,6 +6,7 @@ import type {
   PsmAppViewRegistration,
   PsmProjectIdentityProviderRegistration,
   PsmProjectListActionRegistration,
+  PsmProjectSessionViewMode,
   PsmProjectSessionViewRegistration,
   PsmSessionContextMenuActionRegistration,
   PsmSessionListActionRegistration,
@@ -170,34 +171,57 @@ export interface PsmPluginToolRuntimeRegistration extends PsmPluginToolRegistrat
 
 export interface PsmPluginCommandRuntimeRegistration extends PsmPluginCommandRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
+  description?: string
 }
 
 export interface PsmAppViewRuntimeRegistration extends PsmAppViewRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmAppSidebarViewRuntimeRegistration extends PsmAppSidebarViewRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
+}
+
+export interface PsmProjectSessionViewModeRuntime extends Omit<PsmProjectSessionViewMode, 'title'> {
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmProjectSessionViewRuntimeRegistration extends PsmProjectSessionViewRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
+  modes: PsmProjectSessionViewModeRuntime[]
 }
 
 export interface PsmSessionToolbarItemRuntimeRegistration extends PsmSessionToolbarItemRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmSessionPanelRuntimeRegistration extends PsmSessionPanelRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmSessionTreeViewRuntimeRegistration extends PsmSessionTreeViewRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmSessionMainViewRuntimeRegistration extends PsmSessionMainViewRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmToolRendererRuntimeRegistration extends PsmToolRendererRegistration {
@@ -206,18 +230,26 @@ export interface PsmToolRendererRuntimeRegistration extends PsmToolRendererRegis
 
 export interface PsmSessionListActionRuntimeRegistration extends PsmSessionListActionRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmSessionListColumnRuntimeRegistration extends PsmSessionListColumnRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmProjectListActionRuntimeRegistration extends PsmProjectListActionRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmSessionContextMenuActionRuntimeRegistration extends PsmSessionContextMenuActionRegistration {
   pluginId: string
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmProjectIdentityProviderRuntimeRegistration
@@ -229,6 +261,8 @@ export interface PsmProjectIdentityProviderRuntimeRegistration
 export interface PsmSelectionActionRuntimeRegistration extends PsmSelectionActionRegistration {
   pluginId: string
   order: number
+  /** Resolved by the host at render time so it follows the app language. */
+  title: string
 }
 
 export interface PsmSessionHighlightProviderRuntimeRegistration

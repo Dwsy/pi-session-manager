@@ -200,7 +200,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppView({
     id: KANBAN_VIEW_ID,
-    title: ctx.i18n.t('plugins.kanbanBoard.title', 'Kanban Board'),
+    title: () => ctx.i18n.t('plugins.kanbanBoard.title', 'Kanban Board'),
     route: '/kanban',
     icon: 'columns3',
     shortcut: 'Cmd+3',
@@ -213,7 +213,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppSidebarView({
     id: KANBAN_SIDEBAR_VIEW_ID,
-    title: ctx.i18n.t('plugins.kanbanBoard.sidebarTitle', 'Kanban Sidebar'),
+    title: () => ctx.i18n.t('plugins.kanbanBoard.sidebarTitle', 'Kanban Sidebar'),
     appViewId: KANBAN_VIEW_ID,
     route: '/kanban',
     render: (props) => createElement(KanbanSidebarView, {
@@ -224,11 +224,11 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerProjectSessionView({
     id: 'builtin.kanban-board.project-sessions',
-    title: ctx.i18n.t('plugins.kanbanBoard.projectSessions', 'Project session grouping'),
+    title: () => ctx.i18n.t('plugins.kanbanBoard.projectSessions', 'Project session grouping'),
     modes: [
-      { id: 'day', title: ctx.i18n.t('plugins.kanbanBoard.tree.day', 'Day') },
-      { id: 'status', title: ctx.i18n.t('plugins.kanbanBoard.tree.status', 'Status') },
-      { id: 'label', title: ctx.i18n.t('plugins.kanbanBoard.tree.label', 'Labels') },
+      { id: 'day', title: () => ctx.i18n.t('plugins.kanbanBoard.tree.day', 'Day') },
+      { id: 'status', title: () => ctx.i18n.t('plugins.kanbanBoard.tree.status', 'Status') },
+      { id: 'label', title: () => ctx.i18n.t('plugins.kanbanBoard.tree.label', 'Labels') },
     ],
     render: (props) => createElement(KanbanProjectSessionView, {
       ...(props as PsmProjectSessionViewRenderProps<KanbanProjectSessionData>),
@@ -238,13 +238,13 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerSessionContextMenuAction({
     id: 'builtin.kanban-board.session-metadata',
-    title: ctx.i18n.t('plugins.kanbanBoard.sessionMetadata', 'Status and labels'),
+    title: () => ctx.i18n.t('plugins.kanbanBoard.sessionMetadata', 'Status and labels'),
     render: (props) => createElement(KanbanSessionMetadataMenu, { ...props, labelsStore }),
   })
 
   ctx.ui.registerSessionListColumn({
     id: KANBAN_SESSION_COLUMN_ID,
-    title: ctx.i18n.t('plugins.kanbanBoard.sessionColumn.title', 'Kanban'),
+    title: () => ctx.i18n.t('plugins.kanbanBoard.sessionColumn.title', 'Kanban'),
     width: 180,
     order: 10,
     render: (props) => createElement(KanbanSessionColumnCell, props),

@@ -99,6 +99,16 @@ export interface PsmPluginConfiguration {
   properties: PsmPluginSettingDefinition[];
 }
 
+/**
+ * A user-facing label contributed by a plugin.
+ *
+ * Pass a function to have the host resolve the text at render time. The host
+ * re-resolves every contribution whenever the app language changes, so a
+ * plugin never keeps the translation that happened to be current when it
+ * activated. Plain strings stay supported and are resolved once.
+ */
+export type PsmLocalizableText = string | (() => string);
+
 export type PsmPluginI18nResources = Record<string, Record<string, unknown>>;
 
 export interface PsmPluginI18nClient {
@@ -195,8 +205,8 @@ export type PsmPluginCommandHandler = (
 
 export interface PsmPluginCommandRegistration {
   id: string;
-  title: string;
-  description?: string;
+  title: PsmLocalizableText;
+  description?: PsmLocalizableText;
   category?: string;
   icon?: string;
   keywords?: string[];
@@ -371,7 +381,7 @@ export interface PsmSessionTreeViewRenderProps extends PsmSessionUiRenderProps {
 
 export interface PsmSessionTreeViewRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   icon?: string;
   render(props: PsmSessionTreeViewRenderProps): unknown;
 }
@@ -380,7 +390,7 @@ export type PsmSessionToolbarHostSlot = "system-prompt-tools";
 
 export interface PsmSessionToolbarItemRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   panelId?: string;
   mainViewId?: string;
   /**
@@ -394,14 +404,14 @@ export interface PsmSessionToolbarItemRegistration {
 
 export interface PsmSessionPanelRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   side?: "right" | "bottom";
   render(props: PsmSessionUiRenderProps): unknown;
 }
 
 export interface PsmSessionMainViewRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   render(props: PsmSessionUiRenderProps): unknown;
 }
 
@@ -415,7 +425,7 @@ export type PsmAppViewMainContentMode = "replace" | "keep";
 
 export interface PsmAppViewRegistration<TData = unknown> {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   route?: string;
   icon?: string;
   shortcut?: string;
@@ -433,7 +443,7 @@ export type PsmAppSidebarViewRenderProps<TData = unknown> =
 
 export interface PsmAppSidebarViewRegistration<TData = unknown> {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   appViewId?: string;
   route?: string;
   render(props: PsmAppSidebarViewRenderProps<TData>): unknown;
@@ -441,7 +451,7 @@ export interface PsmAppSidebarViewRegistration<TData = unknown> {
 
 export interface PsmProjectSessionViewMode {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
 }
 
 export interface PsmProjectSessionViewRenderProps<TData = unknown> {
@@ -457,7 +467,7 @@ export interface PsmProjectSessionViewRenderProps<TData = unknown> {
 
 export interface PsmProjectSessionViewRegistration<TData = unknown> {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   modes: PsmProjectSessionViewMode[];
   defaultMode?: string;
   render(props: PsmProjectSessionViewRenderProps<TData>): unknown;
@@ -478,7 +488,7 @@ export interface PsmSessionListActionRenderProps {
 
 export interface PsmSessionListActionRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   render(props: PsmSessionListActionRenderProps): unknown;
 }
 
@@ -491,7 +501,7 @@ export interface PsmSessionListColumnRenderProps {
 export interface PsmSessionListColumnRegistration {
   id: string;
   /** Column header label shown in host session tables. */
-  title: string;
+  title: PsmLocalizableText;
   /** Fixed column width in pixels. Defaults to a host-chosen width. */
   width?: number;
   align?: "left" | "center" | "right";
@@ -514,7 +524,7 @@ export interface PsmProjectListActionRenderProps {
 
 export interface PsmProjectListActionRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   render(props: PsmProjectListActionRenderProps): unknown;
 }
 
@@ -566,7 +576,7 @@ export interface PsmSessionContextMenuActionRenderProps {
 
 export interface PsmSessionContextMenuActionRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   render(props: PsmSessionContextMenuActionRenderProps): unknown;
 }
 
@@ -607,7 +617,7 @@ export interface PsmSelectionActionRenderProps {
  */
 export interface PsmSelectionActionRegistration {
   id: string;
-  title: string;
+  title: PsmLocalizableText;
   /** Optional lucide icon name rendered by the host. */
   icon?: string;
   /** Lower values render earlier. Defaults to 100. */

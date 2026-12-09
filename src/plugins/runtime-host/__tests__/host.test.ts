@@ -15,6 +15,7 @@ vi.mock('@/transport', () => ({
 }))
 
 import { invoke as appInvoke } from '@/transport'
+import i18n from '@/i18n'
 import { toolRenderRegistry } from '@/plugins/tools-render/registry'
 import { psmPluginPermissionRequests } from '../permissionRequests'
 import { psmRuntimeEventBus } from '../eventBus'
@@ -67,7 +68,64 @@ function entry(id: string, activate = true): PsmPluginLoadEntry {
   }
 }
 
+function localizedEntry(id: string): PsmPluginLoadEntry {
+  return {
+    source: 'builtin',
+    sourceId: `extensions/${id}`,
+    async load() {
+      return {
+        manifest: {
+          manifestVersion: 1,
+          id,
+          name: id,
+          version: '1.0.0',
+          permissions: ['records:read'],
+          i18n: {
+            'en-US': { plugins: { localized: { title: 'Bookmark' } } },
+            'zh-CN': { plugins: { localized: { title: '收藏书签' } } },
+          },
+        },
+        activate: (ctx: any) => {
+          ctx.ui.registerSelectionAction({
+            id: 'localized.action',
+            // Resolved by the host on every snapshot rebuild, so the label
+            // follows the app language instead of freezing at activation.
+            title: () => ctx.i18n.t('plugins.localized.title', 'Bookmark'),
+            run: () => {},
+          })
+        },
+      }
+    },
+  }
+}
+
 describe('PsmPluginHost', () => {
+
+  it('re-resolves plugin labels when the app language changes', async () => {
+    await i18n.changeLanguage('en-US')
+    const host = new PsmPluginHost({
+      builtinEntries: [localizedEntry('builtin.localized')],
+      services: {
+        loadConfig: async () => config(),
+        listNpmEntries: async () => [],
+      },
+    })
+
+    await host.reload()
+    expect(host.getSessionUiSnapshot().selectionActions[0]?.title).toBe('Bookmark')
+
+    const notified = vi.fn()
+    host.subscribe(notified)
+
+    await i18n.changeLanguage('zh-CN')
+
+    expect(host.getSessionUiSnapshot().selectionActions[0]?.title).toBe('收藏书签')
+    expect(notified).toHaveBeenCalled()
+
+    await i18n.changeLanguage('en-US')
+    expect(host.getSessionUiSnapshot().selectionActions[0]?.title).toBe('Bookmark')
+  })
+
   it('loads tool renderers as default builtin plugin entries', () => {
     const sourceIds = builtinPsmPluginEntries.map((entry) => entry.sourceId)
 

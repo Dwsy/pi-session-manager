@@ -13,7 +13,7 @@ export const DAILY_VIEW_ID = 'builtin.daily-view.view'
 export default function activate(ctx: PsmPluginHostContext) {
   ctx.ui.registerAppView({
     id: DAILY_VIEW_ID,
-    title: ctx.i18n.t('plugins.dailyView.title', 'Daily View'),
+    title: () => ctx.i18n.t('plugins.dailyView.title', 'Daily View'),
     route: '/daily',
     icon: 'calendar-days',
     mainContent: 'replace',
@@ -25,7 +25,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.registerCommand({
     id: 'daily-view.open',
-    title: ctx.i18n.t('plugins.dailyView.title', 'Daily View'),
+    title: () => ctx.i18n.t('plugins.dailyView.title', 'Daily View'),
     description: 'Open the daily user-message timeline',
     category: 'Analytics',
     icon: 'calendar-days',

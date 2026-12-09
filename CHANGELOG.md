@@ -4,6 +4,15 @@ All notable changes to Pi Session Manager will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Selection copy action** — the transcript selection menu now ships a host-owned Copy action, so any selected text can be copied even with no plugin installed; bookmark cards and the highlight popover can copy the quoted text as well.
+- **Restyled transcript highlights** — bookmark highlights render as a soft tint with one continuous underline instead of a heavy amber block whose underline broke into dashes at every element boundary.
+
+### Fixed
+
+- **Plugin labels follow the app language** — plugin-contributed titles (selection actions, session panels, toolbar items, app views, sidebar views, list columns, commands) are resolved by the host on every snapshot rebuild, so they no longer keep the translation that was current when the plugin activated.
+
 ## [0.9.4] - 2026-11-27
 
 ### Added

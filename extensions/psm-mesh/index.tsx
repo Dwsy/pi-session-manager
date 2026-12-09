@@ -38,7 +38,7 @@ export default function activate(ctx: PsmPluginHostContext) {
   // Register App View covering the main workspace (like Kanban)
   ctx.ui.registerAppView({
     id: MESH_VIEW_ID,
-    title: ctx.i18n.t('plugins.psmMesh.title', 'Mesh'),
+    title: () => ctx.i18n.t('plugins.psmMesh.title', 'Mesh'),
     route: '/mesh',
     icon: 'network',
     shortcut: 'Cmd+4',
@@ -52,7 +52,7 @@ export default function activate(ctx: PsmPluginHostContext) {
   // Register Sidebar View providing compact overview and filters
   ctx.ui.registerAppSidebarView({
     id: MESH_SIDEBAR_VIEW_ID,
-    title: ctx.i18n.t('plugins.psmMesh.title', 'Mesh'),
+    title: () => ctx.i18n.t('plugins.psmMesh.title', 'Mesh'),
     appViewId: MESH_VIEW_ID,
     route: '/mesh',
     render: (props) => createElement(MeshSidebarView, {

@@ -29,7 +29,7 @@ function openSearchCommand(ctx: PsmPluginHostContext) {
 export default function activate(ctx: PsmPluginHostContext) {
   ctx.ui.registerAppView({
     id: SEMANTIC_SEARCH_VIEW_ID,
-    title: ctx.i18n.t('plugins.semanticSearch.title', 'Semantic Search'),
+    title: () => ctx.i18n.t('plugins.semanticSearch.title', 'Semantic Search'),
     route: '/semantic-search',
     icon: 'search',
     shortcut: 'Cmd+Shift+F',

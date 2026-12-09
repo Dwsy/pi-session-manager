@@ -23,15 +23,17 @@ const RECAP_COMMANDS: RecapCommand[] = [
   { kind: 'year', titleKey: 'plugins.recap.year', titleFallback: 'Recap: this year' },
 ]
 
-/** Searchable in both languages, since command titles do not re-translate live. */
+/** Searchable in both languages: command titles re-translate live, but the
+ *  palette matches keywords against the raw query, so both spellings are
+ *  listed here. */
 const KEYWORDS = ['recap', 'wrapped', 'review', 'summary', 'story', '回顾', '总结', '汇总']
 
 export default function activate(ctx: PsmPluginHostContext) {
   for (const { kind, titleKey, titleFallback } of RECAP_COMMANDS) {
     ctx.registerCommand({
       id: `recap.open.${kind}`,
-      title: ctx.i18n.t(titleKey, titleFallback),
-      description: ctx.i18n.t(
+      title: () => ctx.i18n.t(titleKey, titleFallback),
+      description: () => ctx.i18n.t(
         'plugins.recap.description',
         'Open the story-style look back at this period',
       ),

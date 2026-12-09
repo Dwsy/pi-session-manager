@@ -127,7 +127,7 @@ export default function activate(ctx: PsmPluginHostContext) {
 
   ctx.ui.registerAppView({
     id: VIEW_ID,
-    title: ctx.i18n.t('favorites.title', 'Favorites'),
+    title: () => ctx.i18n.t('favorites.title', 'Favorites'),
     route: '/favorites',
     icon: 'star',
     mainContent: 'keep',
@@ -135,7 +135,7 @@ export default function activate(ctx: PsmPluginHostContext) {
   })
   ctx.ui.registerAppSidebarView({
     id: SIDEBAR_ID,
-    title: ctx.i18n.t('favorites.title', 'Favorites'),
+    title: () => ctx.i18n.t('favorites.title', 'Favorites'),
     appViewId: VIEW_ID,
     route: '/favorites',
     render: (props) => createElement(FavoritesSidebar, props as PsmAppSidebarViewRenderProps<AppPluginSurfaceData>),
