@@ -74,6 +74,7 @@ export default {
         border: 'rgb(var(--color-border) / <alpha-value>)',
         input: 'rgb(var(--color-input) / <alpha-value>)',
         ring: 'rgb(var(--color-ring) / <alpha-value>)',
+        'theme-accent': 'rgb(var(--color-ring) / <alpha-value>)',
         info: 'rgb(var(--color-info) / <alpha-value>)',
         success: 'rgb(var(--color-success) / <alpha-value>)',
         warning: 'rgb(var(--color-warning) / <alpha-value>)',

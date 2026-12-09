@@ -236,7 +236,7 @@
 }
 
 .psm-session-right-panel__tab--active {
-  border-bottom-color: rgb(var(--color-primary));
+  border-bottom-color: rgb(var(--color-ring));
   color: rgb(var(--color-foreground));
 }
 
@@ -464,7 +464,7 @@
 }
 
 .session-sort-menu__item--active {
-  background: rgb(var(--color-secondary) / 0.58);
+  background: rgb(var(--color-ring) / 0.12);
   color: rgb(var(--color-foreground));
 }
 
@@ -951,6 +951,11 @@
 
   &[data-active="true"] {
     box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.24);
+  }
+
+  &[data-dragging="true"] {
+    background: rgb(var(--color-ring) / 0.14);
+    box-shadow: 0 0 0 1px rgb(var(--color-ring) / 0.55);
   }
 
   .psm-session-pinned-button__content {

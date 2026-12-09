@@ -86,6 +86,8 @@ Current built-in presets live in `src/utils/base46Themes.ts` and include dark an
 | `base0D` / `base0C` / `base0E` | accent, info, code, links, list bullets |
 | `base0B` / `base0A` / `base08` | success, warning, error, diffs and tool states |
 
+Use `theme-accent` for the Tailwind color of selected controls, emphasis, and single-series progress marks. Use `var(--accent)` in SVG and CSS. The `theme-accent-bg-strong` utility pairs the accent fill with a readable foreground for primary actions.
+
 Theme application still flows through `applyPiChatTheme()`: previous override variables are cleared, semantic CSS variables are applied, and `theme-dark` or `theme-light` is inferred from the theme background. The Appearance settings panel previews built-in base46 themes with surface, text, state, markdown, and code swatches before applying them.
 
 ### Light Mode

@@ -183,9 +183,7 @@
     opacity: 1;
   }
 
-  // Native-feel settings: follow system accent (macOS controlAccentColor /
-  // Windows accent), no hardcoded brand blue. Falls back to --color-info
-  // on engines that do not resolve `AccentColor`.
+  // Interactive accent from the active app theme.
   .theme-accent-fg,
   .settings-accent-fg {
     color: var(--accent, rgb(var(--color-info)));
@@ -199,7 +197,11 @@
   .theme-accent-bg-strong,
   .settings-accent-bg-strong {
     background-color: var(--accent, rgb(var(--color-info)));
-    color: rgb(var(--color-primary-foreground, 255 255 255));
+    color: rgb(var(--color-theme-accent-foreground));
+
+    &:where(button:enabled, a[href]):hover:not(:focus-visible) {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+    }
   }
 
   .theme-accent-ring,

@@ -125,6 +125,16 @@ function relativeLuminance(hex: string): number | null {
   return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
 }
 
+function foregroundOnAccent(accent: string, text: string, background: string): string {
+  const accentLightness = relativeLuminance(accent) ?? 0
+  for (const color of [text, background]) {
+    const lightness = relativeLuminance(color) ?? 0
+    const contrast = (Math.max(lightness, accentLightness) + 0.05) / (Math.min(lightness, accentLightness) + 0.05)
+    if (contrast >= 4.5) return color
+  }
+  return accentLightness >= 0.179 ? '#000000' : '#ffffff'
+}
+
 function toHsl(hex: string): { h: number; s: number; l: number } | null {
   const rgb = hexToRgb(hex)
   if (!rgb) return null
@@ -266,6 +276,7 @@ export const THEME_OVERRIDE_VARS: string[] = [
   '--color-border',
   '--color-input',
   '--color-ring',
+  '--color-theme-accent-foreground',
   '--color-info',
   '--color-success',
   '--color-warning',
@@ -512,6 +523,7 @@ export function computeThemeVars(theme: PiThemeFile): ComputedThemeVars | null {
     ['--color-border', hairline],
     ['--color-input', border],
     ['--color-ring', accent],
+    ['--color-theme-accent-foreground', foregroundOnAccent(accent, text, background)],
     ['--color-info', accent],
     ['--color-success', success],
     ['--color-warning', warning],
