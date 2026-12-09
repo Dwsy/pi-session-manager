@@ -10,6 +10,13 @@ export const app = {
     remote: '远程',
     remoteMode: '远程服务器',
   },
+  mobileNav: {
+    list: '会话',
+    projects: '项目',
+    dashboard: '概览',
+    more: '更多',
+    label: '导航',
+  },
   viewMode: {
     list: '列表视图',
     project: '项目视图',

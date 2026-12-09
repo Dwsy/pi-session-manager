@@ -593,8 +593,6 @@ export const components = {
     noRenderableOutput: 'この操作でレンダリング可能な出力は取得されませんでした。',
     copyOperation: '操作の詳細をコピー',
     copyCommand: 'コマンドをコピー',
-    expandCommand: 'コマンドを展開',
-    collapseCommand: 'コマンドを折りたたむ',
     search: 'レビュー操作を検索',
     searchShell: 'コマンドを検索...',
     searchFiles: 'ファイル・パス・内容を検索...',

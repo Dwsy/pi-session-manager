@@ -346,8 +346,6 @@ export const components = {
     noRenderableOutput: '该操作没有捕获到可渲染输出。',
     copyOperation: '复制操作详情',
     copyCommand: '复制命令',
-    expandCommand: '展开命令',
-    collapseCommand: '折叠命令',
     search: '搜索审查操作',
     searchShell: '搜索命令…',
     searchFiles: '搜索文件名、路径或内容…',

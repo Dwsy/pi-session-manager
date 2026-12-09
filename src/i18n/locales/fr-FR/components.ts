@@ -593,8 +593,6 @@ export const components = {
     noRenderableOutput: 'Aucune sortie affichable n\'a été capturée pour cette opération.',
     copyOperation: 'Copier les détails de l\'opération',
     copyCommand: 'Copier la commande',
-    expandCommand: 'Développer la commande',
-    collapseCommand: 'Replier la commande',
     search: 'Rechercher des opérations à examiner',
     searchShell: 'Rechercher des commandes...',
     searchFiles: 'Rechercher des fichiers, chemins ou contenus...',

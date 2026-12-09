@@ -593,8 +593,6 @@ export const components = {
     noRenderableOutput: 'No se capturó salida renderizable para esta operación.',
     copyOperation: 'Copiar detalles de la operación',
     copyCommand: 'Copiar comando',
-    expandCommand: 'Expandir comando',
-    collapseCommand: 'Contraer comando',
     search: 'Buscar operaciones de revisión',
     searchShell: 'Buscar comandos...',
     searchFiles: 'Buscar archivos, rutas o contenido...',

@@ -346,8 +346,6 @@ export const components = {
     noRenderableOutput: 'No renderable output was captured for this operation.',
     copyOperation: 'Copy operation details',
     copyCommand: 'Copy command',
-    expandCommand: 'Expand command',
-    collapseCommand: 'Collapse command',
     search: 'Search review operations',
     searchShell: 'Search commands...',
     searchFiles: 'Search files, paths, or content...',

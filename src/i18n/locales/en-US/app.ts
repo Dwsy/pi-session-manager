@@ -4,6 +4,13 @@ export const app = {
   projects: 'Projects',
   demoMode: 'Demo Mode',
   demoModeDescription: 'View demo data to explore all features',
+  mobileNav: {
+    list: 'Sessions',
+    projects: 'Projects',
+    dashboard: 'Overview',
+    more: 'More',
+    label: 'Navigation',
+  },
   viewMode: {
     list: 'List view',
     project: 'Project view',

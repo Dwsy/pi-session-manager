@@ -593,8 +593,6 @@ export const components = {
     noRenderableOutput: 'Für diese Operation wurde keine darstellbare Ausgabe erfasst.',
     copyOperation: 'Operationsdetails kopieren',
     copyCommand: 'Befehl kopieren',
-    expandCommand: 'Befehl ausklappen',
-    collapseCommand: 'Befehl einklappen',
     search: 'Prüfoperationen suchen',
     searchShell: 'Befehle suchen...',
     searchFiles: 'Dateien, Pfade oder Inhalte suchen...',
