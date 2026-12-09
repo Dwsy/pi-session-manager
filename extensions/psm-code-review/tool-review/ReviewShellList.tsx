@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ChevronDown, ChevronUp, Terminal } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { AlertTriangle, Terminal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { FileOperation } from "./model";
-import ShellCodeSnippet from "./ShellCodeSnippet";
 
 interface ReviewShellListProps {
   operations: FileOperation[];
@@ -18,31 +17,25 @@ interface ShellListItemProps {
   onClick: () => void;
 }
 
-const SHELL_LIST_COLLAPSED_MAX_PX = 58;
+/**
+ * The list only has to let you pick a command; the detail panel already renders
+ * the full command and its output. So each row is a single truncated line — no
+ * highlighted code block, no expand/collapse affordance.
+ */
+function toCommandSummary(command: string) {
+  return command.replace(/\s+/g, " ").trim();
+}
 
 function ShellListItem({ operation, isSelected, onClick }: ShellListItemProps) {
   const { t } = useTranslation();
   const rowRef = useRef<HTMLLIElement>(null);
-  const snippetWrapRef = useRef<HTMLSpanElement>(null);
-  const command = operation.filePath;
-  const [expanded, setExpanded] = useState(false);
-  const [isOverflowing, setIsOverflowing] = useState(false);
+  const summary = toCommandSummary(operation.filePath);
 
   useEffect(() => {
     if (isSelected) {
       rowRef.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
   }, [isSelected]);
-
-  useEffect(() => {
-    const snippet = snippetWrapRef.current;
-    if (!snippet) return;
-    setIsOverflowing(snippet.scrollHeight > SHELL_LIST_COLLAPSED_MAX_PX + 4);
-  }, [command, expanded]);
-
-  const toggleLabel = expanded
-    ? t("components.toolCallReview.collapseCommand", "Collapse command")
-    : t("components.toolCallReview.expandCommand", "Expand command");
 
   return (
     <li
@@ -59,7 +52,8 @@ function ShellListItem({ operation, isSelected, onClick }: ShellListItemProps) {
         type="button"
         onClick={onClick}
         aria-current={isSelected ? "true" : undefined}
-        className={`focus-ring block w-full px-2.5 py-2 text-left ${isOverflowing ? "pb-7" : ""}`}
+        title={summary}
+        className="focus-ring block w-full px-2.5 py-2 text-left"
       >
         <span className="mb-1 flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
           <Terminal
@@ -79,38 +73,12 @@ function ShellListItem({ operation, isSelected, onClick }: ShellListItemProps) {
           )}
         </span>
         <span
-          ref={snippetWrapRef}
-          className={`relative block min-w-0 ${
-            !expanded && isOverflowing ? "max-h-[58px] overflow-hidden" : ""
-          }`}
+          data-testid="shell-command-summary"
+          className="block truncate font-mono text-[11px] leading-[1.45] text-foreground/90"
         >
-          <ShellCodeSnippet code={command} language="bash" compact />
-          {!expanded && isOverflowing && (
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[rgb(var(--color-background)/0.92)] to-transparent" />
-          )}
+          {summary}
         </span>
       </button>
-
-      {isOverflowing && (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            setExpanded((value) => !value);
-          }}
-          className="focus-ring absolute bottom-1.5 right-2 inline-flex h-5 items-center gap-0.5 rounded px-1.5 text-[10px] font-medium text-muted-foreground hover:bg-background/70 hover:text-foreground"
-          aria-expanded={expanded}
-          aria-label={toggleLabel}
-          title={toggleLabel}
-        >
-          {expanded ? (
-            <ChevronUp className="h-3 w-3" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="h-3 w-3" aria-hidden="true" />
-          )}
-          <span>{toggleLabel}</span>
-        </button>
-      )}
     </li>
   );
 }

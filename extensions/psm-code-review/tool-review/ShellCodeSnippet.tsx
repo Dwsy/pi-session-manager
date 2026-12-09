@@ -12,7 +12,6 @@ interface ShellCodeSnippetProps {
   scrollable?: boolean;
   maxHeight?: number | string;
   className?: string;
-  compact?: boolean;
   copyOnHover?: boolean;
 }
 
@@ -23,7 +22,6 @@ function ShellCodeSnippet({
   scrollable = false,
   maxHeight,
   className = "",
-  compact = false,
   copyOnHover = false,
 }: ShellCodeSnippetProps) {
   const { t } = useTranslation();
@@ -53,7 +51,6 @@ function ShellCodeSnippet({
 
   const rootClassName = [
     "tool-review-shell-snippet",
-    compact ? "tool-review-shell-snippet--compact" : "",
     scrollable ? "tool-review-shell-snippet--scrollable" : "",
     copyOnHover ? "tool-review-shell-snippet--copyable" : "",
     showLineNumbers ? "tool-review-shell-snippet--numbered" : "",
