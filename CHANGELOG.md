@@ -4,14 +4,29 @@ All notable changes to Pi Session Manager will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.5] - 2026-12-12
+
 ### Added
 
 - **Selection copy action** — the transcript selection menu now ships a host-owned Copy action, so any selected text can be copied even with no plugin installed; bookmark cards and the highlight popover can copy the quoted text as well.
 - **Restyled transcript highlights** — bookmark highlights render as a soft tint with one continuous underline instead of a heavy amber block whose underline broke into dashes at every element boundary.
+- **System prompt skill search** — search installed skills when composing the system prompt.
+- **Mobile secondary navigation** — move secondary navigation into a More sheet on mobile.
+- **Theme accent token** — add a `theme-accent` token with contrast-aware foreground and migrate selected states across the UI.
 
 ### Fixed
 
 - **Plugin labels follow the app language** — plugin-contributed titles (selection actions, session panels, toolbar items, app views, sidebar views, list columns, commands) are resolved by the host on every snapshot rebuild, so they no longer keep the translation that was current when the plugin activated.
+- **Windows native window controls (#84)** — use native decorations on Windows/Linux so the window can be dragged, resized, minimized, maximized and closed; keep the macOS overlay traffic lights unchanged. Re-group the desktop toolbar next to the native title bar, unminimize before showing the window from the tray, drop the release-build console window, and clear stale WebView2 service-worker caches. Thanks to @iroha3 for the contribution.
+- **WebView2 pre-paint frame (#84)** — set the window background before the first frame and re-apply it on restore/recreate so WebView2 no longer flashes a black client area on startup.
+- **Packaged Pi SDK helper** — bundle the model-text helper and resolve its Node binary and Pi SDK entry from the user's installed Pi, so agent tools work in packaged desktop builds; fall back to the installed Pi CLI only when no tools are requested.
+- **Tray window toggle** — capture window focus on tray mouse-down so a left-click reliably shows/hides the window instead of only ever showing it.
+- **Bridge context cache** — reset the cached context on shutdown and state callbacks.
+- **Full-text search test expectation** — align the index-row assertion with the intentional exclusion of tool-call-only entries, which had poisoned the shared test lock and cascaded into 14 CI failures.
+
+### Changed
+
+- **ARM64 Linux CI check** — add `aarch64-unknown-linux-gnu` to the release-check matrix.
 
 ## [0.9.4] - 2026-11-27
 
