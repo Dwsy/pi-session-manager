@@ -1,6 +1,20 @@
 #!/usr/bin/env node
 import { randomUUID } from 'node:crypto'
-import { ModelRuntime } from '@earendil-works/pi-coding-agent'
+import { pathToFileURL } from 'node:url'
+
+/**
+ * Load the Pi SDK. A packaged app has no `node_modules` next to this script, so
+ * the Rust host passes the entry file of the user's installed Pi SDK through
+ * `PSM_PI_SDK_ENTRY`; a dev checkout resolves the bare import from the workspace.
+ */
+async function loadModelRuntime() {
+  const entry = process.env.PSM_PI_SDK_ENTRY
+  const sdk = entry ? await import(pathToFileURL(entry).href) : await import('@earendil-works/pi-coding-agent')
+  if (typeof sdk.ModelRuntime !== 'function') {
+    throw new Error(`Pi SDK at ${entry || '@earendil-works/pi-coding-agent'} does not export ModelRuntime`)
+  }
+  return sdk.ModelRuntime
+}
 
 function readStdin() {
   return new Promise((resolve, reject) => {
@@ -75,6 +89,7 @@ function resolveModel(runtime, provider, modelId) {
 
 async function main() {
   const request = JSON.parse(await readStdin())
+  const ModelRuntime = await loadModelRuntime()
   const runtime = await ModelRuntime.create()
   const model = resolveModel(runtime, request.provider, request.model)
   const resolved = await runtime.getAuth(model)
