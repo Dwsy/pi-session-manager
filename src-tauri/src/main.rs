@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![cfg(feature = "gui")]
 
 use pi_session_manager::cli_common::{self, CommonCliArgs};
