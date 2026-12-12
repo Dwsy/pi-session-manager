@@ -6,10 +6,7 @@ const LIGHT_BACKGROUND: Color = Color(248, 249, 250, 255);
 const DARK_BACKGROUND: Color = Color(26, 27, 38, 255);
 
 fn saved_theme() -> Option<String> {
-    crate::settings_store::get::<Value>("app_settings")
-        .ok()
-        .flatten()
-        .and_then(|app| app.get("appearance").and_then(|appearance| appearance.get("theme")).and_then(Value::as_str).map(str::to_owned))
+    crate::settings_store::get::<Value>("app_settings").ok().flatten().and_then(|app| app.get("appearance").and_then(|appearance| appearance.get("theme")).and_then(Value::as_str).map(str::to_owned))
 }
 
 /// Background used while the webview is still painting. Matching the app's
