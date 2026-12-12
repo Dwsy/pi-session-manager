@@ -78,7 +78,7 @@ function bootstrapDemoSettings(): void {
   }
 }
 
-function clearDemoServiceWorkerAndCaches(): void {
+function clearServiceWorkerAndCaches(): void {
   if (typeof window === 'undefined') {
     return
   }
@@ -102,14 +102,38 @@ function clearDemoServiceWorkerAndCaches(): void {
   }
 }
 
+/**
+ * The web/PWA build is served over HTTP and benefits from the service worker.
+ * The Tauri build embeds its frontend and must NOT use one: WebView2 persists
+ * the worker cache across launches, so a worker from a previous build can keep
+ * serving an old asset bundle and hide every update.
+ */
+function registerWebServiceWorker(): void {
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
+    return
+  }
+
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {})
+  })
+}
+
 if (shouldBootstrapDemoSettings()) {
   bootstrapDemoSettings()
-  clearDemoServiceWorkerAndCaches()
+  clearServiceWorkerAndCaches()
 }
 
 if (shouldBootstrapStandaloneDatasetSettings()) {
   bootstrapStandaloneDatasetSettings()
-  clearDemoServiceWorkerAndCaches()
+  clearServiceWorkerAndCaches()
+}
+
+if (isTauri()) {
+  // Clean up service workers registered by older desktop builds (see
+  // registerWebServiceWorker above); they pin the webview to stale assets.
+  clearServiceWorkerAndCaches()
+} else {
+  registerWebServiceWorker()
 }
 
 // Set titlebar height for Tauri desktop (drag region) and clear macOS native title overlay
