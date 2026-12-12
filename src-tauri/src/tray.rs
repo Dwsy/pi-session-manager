@@ -146,6 +146,8 @@ pub fn show_or_create_window<R: Runtime>(app: &AppHandle<R>, click_position: Opt
     // `unminimize` matters on Windows: a minimized window is still "visible",
     // so show()/set_focus() alone would leave it sitting in the taskbar.
     if let Some(window) = app.get_webview_window("main") {
+        #[cfg(not(target_os = "macos"))]
+        crate::window_theme::apply_background(&window);
         let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();
@@ -207,11 +209,20 @@ fn create_main_window<R: Runtime>(app: &AppHandle<R>, click_position: Option<Phy
         builder = builder.decorations(true);
     }
 
+    #[cfg(not(target_os = "macos"))]
+    {
+        // Avoid the black pre-paint frame on WebView2 while the window is shown
+        // before the frontend has painted its first frame.
+        builder = builder.background_color(crate::window_theme::background_color());
+    }
+
     let window = builder.visible(false).build().map_err(|e| format!("Build window: {e}"))?;
     install_lightweight_close_handler(&window);
 
     let window_clone = window.clone();
     app.listen("frontend://ready", move |_event| {
+        #[cfg(not(target_os = "macos"))]
+        crate::window_theme::apply_background(&window_clone);
         let _ = window_clone.show();
         #[cfg(not(target_os = "macos"))]
         let _ = window_clone.set_focus();
@@ -228,6 +239,7 @@ fn create_main_window<R: Runtime>(app: &AppHandle<R>, click_position: Option<Phy
             tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
             if !fallback_window.is_visible().unwrap_or(false) {
                 log::warn!("Frontend did not signal readiness; showing recreated window anyway");
+                crate::window_theme::apply_background(&fallback_window);
                 let _ = fallback_window.show();
                 let _ = fallback_window.set_focus();
             }

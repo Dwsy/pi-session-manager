@@ -410,6 +410,11 @@ fn main() {
                 // resized or closed at all.
                 let builder = builder.decorations(true);
 
+                #[cfg(not(target_os = "macos"))]
+                // Keep the first painted frame in sync with the app surface;
+                // WebView2 otherwise shows a black background before the frontend paints.
+                let builder = builder.background_color(pi_session_manager::window_theme::background_color());
+
                 let window = builder.visible(false).build()?;
 
                 // Show window when frontend signals ready
@@ -417,6 +422,8 @@ fn main() {
                 let app_handle_ready = app.handle().clone();
                 let deep_link_ready_state = deep_link_state.clone();
                 app.listen("frontend://ready", move |_event| {
+                    #[cfg(not(target_os = "macos"))]
+                    pi_session_manager::window_theme::apply_background(&window_clone);
                     let _ = window_clone.show();
                     #[cfg(not(target_os = "macos"))]
                     let _ = window_clone.set_focus();
@@ -439,6 +446,7 @@ fn main() {
                         tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
                         if !fallback_window.is_visible().unwrap_or(false) {
                             log::warn!("Frontend did not signal readiness; showing window anyway");
+                            pi_session_manager::window_theme::apply_background(&fallback_window);
                             let _ = fallback_window.show();
                             let _ = fallback_window.set_focus();
                         }
