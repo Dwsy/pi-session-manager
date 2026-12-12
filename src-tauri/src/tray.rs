@@ -58,16 +58,28 @@ pub struct TrayMenuState<R: Runtime = tauri::Wry> {
     lightweight_item: Mutex<Option<CheckMenuItem<R>>>,
 }
 
+/// Focus state of the main window captured on tray mouse-down.
+///
+/// Clicking the tray icon can blur the window before mouse-up arrives, so the
+/// toggle decision has to read the state from before the click.
+pub struct TrayClickState {
+    focused_before: Mutex<Option<bool>>,
+}
+
 /// Create the system tray icon with context menu.
 ///
 /// Menu items: Show Window / Open Web / Minimize to Tray on Close (check) / Quit,
 /// localized with the language saved in the app settings.
-/// Left-click toggles window visibility.
+/// Left-click toggles window visibility: it shows a hidden, minimized or
+/// background window and hides a window that is already focused.
 pub fn create_tray<R: Runtime>(app: &AppHandle<R>) -> Result<(), String> {
     let (menu, lightweight_item) = build_tray_menu(app, &stored_language())?;
 
     if !app.manage(TrayMenuState { lightweight_item: Mutex::new(Some(lightweight_item)) }) {
         log::warn!("Tray menu state already managed");
+    }
+    if !app.manage(TrayClickState { focused_before: Mutex::new(None) }) {
+        log::warn!("Tray click state already managed");
     }
 
     let icon = load_tray_icon()?;
@@ -97,9 +109,16 @@ pub fn create_tray<R: Runtime>(app: &AppHandle<R>) -> Result<(), String> {
             }
         })
         .on_tray_icon_event(|tray, event| {
-            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, position, .. } = event {
-                let app = tray.app_handle();
-                show_or_create_window(app, Some(position));
+            let TrayIconEvent::Click { button: MouseButton::Left, button_state, position, .. } = event else {
+                return;
+            };
+            let app = tray.app_handle();
+            match button_state {
+                MouseButtonState::Down => remember_window_focus(app),
+                MouseButtonState::Up => {
+                    let focused_before = take_remembered_focus(app);
+                    toggle_window(app, Some(position), focused_before);
+                }
             }
         })
         .build(app)
@@ -152,6 +171,59 @@ pub fn show_or_create_window<R: Runtime>(app: &AppHandle<R>, click_position: Opt
     // Window was destroyed (lightweight mode) — recreate it on the monitor where the tray was clicked
     if let Err(e) = create_main_window(app, click_position) {
         log::error!("Failed to recreate main window: {e}");
+    }
+}
+
+/// Record whether the main window was focused before the current tray click.
+///
+/// Must run on mouse-down: by mouse-up the click itself may already have
+/// blurred the window, which would make an already-focused window look like a
+/// background one and never hide.
+fn remember_window_focus<R: Runtime>(app: &AppHandle<R>) {
+    let focused = app.get_webview_window("main").and_then(|window| window.is_focused().ok());
+    if let Some(state) = app.try_state::<TrayClickState>() {
+        *state.focused_before.lock().unwrap() = focused;
+    }
+}
+
+/// Consume the focus state captured on mouse-down, if any.
+fn take_remembered_focus<R: Runtime>(app: &AppHandle<R>) -> Option<bool> {
+    app.try_state::<TrayClickState>().and_then(|state| state.focused_before.lock().unwrap().take())
+}
+
+/// Toggle the main window from a tray left-click.
+///
+/// - no window (lightweight mode destroyed it): recreate it on the clicked monitor
+/// - hidden or minimized: restore and focus it
+/// - visible but in the background: bring it to the front
+/// - visible and already focused: hide it, keeping the app running in the tray
+pub fn toggle_window<R: Runtime>(app: &AppHandle<R>, click_position: Option<PhysicalPosition<f64>>, focused_before: Option<bool>) {
+    let Some(window) = app.get_webview_window("main") else {
+        if let Err(e) = create_main_window(app, click_position) {
+            log::error!("Failed to recreate main window: {e}");
+        }
+        return;
+    };
+
+    let visible = window.is_visible().unwrap_or(false);
+    let minimized = window.is_minimized().unwrap_or(false);
+
+    if !visible || minimized {
+        if minimized {
+            let _ = window.unminimize();
+        }
+        let _ = window.show();
+        let _ = window.set_focus();
+        return;
+    }
+
+    // Prefer the mouse-down capture; fall back to the live state when no
+    // mouse-down event was delivered (platforms that only report mouse-up).
+    let focused = focused_before.unwrap_or_else(|| window.is_focused().unwrap_or(false));
+    if focused {
+        let _ = window.hide();
+    } else {
+        let _ = window.set_focus();
     }
 }
 
