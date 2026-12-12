@@ -648,7 +648,10 @@ async fn test_full_text_search_ignores_tool_result_entries_during_upsert() {
     sqlite_cache::upsert_session(&mut conn, &session, Utc::now(), Some(&entries)).unwrap();
 
     let indexed_rows: i64 = conn.query_row("SELECT COUNT(*) FROM message_entries WHERE session_path = ?", params![path.to_string_lossy().to_string()], |row| row.get(0)).unwrap();
-    assert_eq!(indexed_rows, 3);
+    // assistant-1 has only a toolCall (no visible text/label) and tool-1 is a
+    // toolResult; both are intentionally excluded from the index. Only user-1
+    // and assistant-2 carry indexable text.
+    assert_eq!(indexed_rows, 2);
 
     let tool_rows: i64 = conn.query_row("SELECT COUNT(*) FROM message_entries WHERE session_path = ? AND role NOT IN ('user', 'assistant')", params![path.to_string_lossy().to_string()], |row| row.get(0)).unwrap();
     assert_eq!(tool_rows, 0);
