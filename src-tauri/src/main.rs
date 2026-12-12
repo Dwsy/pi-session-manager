@@ -1,7 +1,9 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![cfg(feature = "gui")]
 
 use pi_session_manager::cli_common::{self, CommonCliArgs};
 use pi_session_manager::resolve_window_dimensions;
+#[cfg(target_os = "macos")]
 use tauri::menu::{MenuBuilder, MenuItemBuilder, SubmenuBuilder};
 use tauri::Emitter;
 use tauri::{Listener, Manager};
@@ -95,27 +97,20 @@ const MENU_VIEW_RELOAD: &str = "view_reload";
 const MENU_VIEW_TOGGLE_DEVTOOLS: &str = "view_toggle_devtools";
 const MENU_CHECK_UPDATE: &str = "app_check_update";
 
+#[cfg(target_os = "macos")]
 fn install_native_menu(app: &tauri::App) -> tauri::Result<()> {
     let handle = app.handle();
     let reload_item = MenuItemBuilder::with_id(MENU_VIEW_RELOAD, "Reload").accelerator("CmdOrCtrl+R").build(handle)?;
     let devtools_item = MenuItemBuilder::with_id(MENU_VIEW_TOGGLE_DEVTOOLS, "Developer Tools").accelerator("CmdOrCtrl+Shift+I").build(handle)?;
     let view_menu = SubmenuBuilder::new(handle, "View").item(&reload_item).separator().item(&devtools_item).build()?;
 
-    let menu = MenuBuilder::new(handle);
+    let check_update_item = MenuItemBuilder::with_id(MENU_CHECK_UPDATE, "Check for Updates").build(handle)?;
+    let app_menu = SubmenuBuilder::new(handle, "Pi Session Manager").about(None).item(&check_update_item).separator().services().separator().hide().hide_others().show_all().separator().quit().build()?;
+    let edit_menu = SubmenuBuilder::new(handle, "Edit").undo().redo().separator().cut().copy().paste().select_all().build()?;
+    let window_menu = SubmenuBuilder::new(handle, "Window").minimize().fullscreen().separator().close_window().build()?;
+    let menu = MenuBuilder::new(handle).item(&app_menu).item(&edit_menu).item(&view_menu).item(&window_menu).build()?;
 
-    #[cfg(target_os = "macos")]
-    let menu = {
-        let check_update_item = MenuItemBuilder::with_id(MENU_CHECK_UPDATE, "Check for Updates").build(handle)?;
-        let app_menu = SubmenuBuilder::new(handle, "Pi Session Manager").about(None).item(&check_update_item).separator().services().separator().hide().hide_others().show_all().separator().quit().build()?;
-        let edit_menu = SubmenuBuilder::new(handle, "Edit").undo().redo().separator().cut().copy().paste().select_all().build()?;
-        let window_menu = SubmenuBuilder::new(handle, "Window").minimize().fullscreen().separator().close_window().build()?;
-        menu.item(&app_menu).item(&edit_menu).item(&view_menu).item(&window_menu)
-    };
-
-    #[cfg(not(target_os = "macos"))]
-    let menu = menu.item(&view_menu);
-
-    app.set_menu(menu.build()?)?;
+    app.set_menu(menu)?;
     Ok(())
 }
 
@@ -147,6 +142,29 @@ fn handle_native_menu_event(app: &tauri::AppHandle, event: tauri::menu::MenuEven
         if let Err(error) = app.emit("deep-link://navigate", url) {
             log::warn!("Failed to open recent session from macOS Dock menu: {error}");
         }
+    }
+}
+
+/// WebView2 keeps service workers in its profile across app launches. Older
+/// builds registered a PWA service worker that could pin the webview to an
+/// outdated asset bundle even after the embedded frontend changed. Delete the
+/// worker cache before the webview navigates; the frontend also unregisters any
+/// legacy worker, but that runs after the first navigation and is too late if
+/// the old worker already served `index.html`.
+#[cfg(target_os = "windows")]
+fn clear_webview_service_worker_cache(identifier: &str) {
+    let Some(local_app_data) = std::env::var_os("LOCALAPPDATA") else {
+        return;
+    };
+    let path = std::path::PathBuf::from(local_app_data).join(identifier).join("EBWebView").join("Default").join("Service Worker");
+
+    if !path.exists() {
+        return;
+    }
+
+    match std::fs::remove_dir_all(&path) {
+        Ok(()) => log::info!("Cleared stale WebView2 service worker cache"),
+        Err(error) => log::warn!("Failed to clear WebView2 service worker cache at {}: {error}", path.display()),
     }
 }
 
@@ -206,6 +224,9 @@ fn main() {
             let deep_link_state = pi_session_manager::deep_link::DeepLinkState::new();
 
             if !cli_mode {
+                #[cfg(target_os = "windows")]
+                clear_webview_service_worker_cache(&app.config().identifier);
+                #[cfg(target_os = "macos")]
                 if let Err(error) = install_native_menu(app) {
                     log::warn!("Failed to install native menu: {error}");
                 }
@@ -382,7 +403,18 @@ fn main() {
                 let builder = builder.decorations(true).title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).traffic_light_position(tauri::Position::Logical(tauri::LogicalPosition::new(16.0, 22.0)));
 
                 #[cfg(not(target_os = "macos"))]
-                let builder = builder.decorations(false);
+                // Windows/Linux: keep the native decorations. The system title bar is
+                // what provides the minimize / maximize / close buttons and window
+                // dragging on these platforms (macOS uses the overlay traffic lights
+                // above). Do not switch this back to `decorations(false)` without
+                // shipping a custom title bar, otherwise the window cannot be moved,
+                // resized or closed at all.
+                let builder = builder.decorations(true);
+
+                #[cfg(not(target_os = "macos"))]
+                // Keep the first painted frame in sync with the app surface;
+                // WebView2 otherwise shows a black background before the frontend paints.
+                let builder = builder.background_color(pi_session_manager::window_theme::background_color());
 
                 let window = builder.visible(false).build()?;
 
@@ -391,6 +423,8 @@ fn main() {
                 let app_handle_ready = app.handle().clone();
                 let deep_link_ready_state = deep_link_state.clone();
                 app.listen("frontend://ready", move |_event| {
+                    #[cfg(not(target_os = "macos"))]
+                    pi_session_manager::window_theme::apply_background(&window_clone);
                     let _ = window_clone.show();
                     #[cfg(not(target_os = "macos"))]
                     let _ = window_clone.set_focus();
@@ -399,6 +433,26 @@ fn main() {
                 });
 
                 pi_session_manager::tray::install_lightweight_close_handler(&window);
+
+                // Safety net: the window is created hidden and only shown once the
+                // frontend emits `frontend://ready`. If that never happens (JS error,
+                // a dev server that failed to start, missing dependency), the app
+                // would stay invisible with no way to reach it. Show it anyway after a
+                // grace period so the user can at least see the error / open DevTools.
+                // macOS keeps the original white-flash-free behavior.
+                #[cfg(not(target_os = "macos"))]
+                {
+                    let fallback_window = window.clone();
+                    tauri::async_runtime::spawn(async move {
+                        tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
+                        if !fallback_window.is_visible().unwrap_or(false) {
+                            log::warn!("Frontend did not signal readiness; showing window anyway");
+                            pi_session_manager::window_theme::apply_background(&fallback_window);
+                            let _ = fallback_window.show();
+                            let _ = fallback_window.set_focus();
+                        }
+                    });
+                }
 
                 // Restore saved zoom level
                 tauri::async_runtime::spawn(async move {

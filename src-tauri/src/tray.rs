@@ -161,8 +161,13 @@ pub fn install_lightweight_close_handler<R: Runtime>(window: &WebviewWindow<R>) 
 /// used to determine which monitor to open the window on (multi-monitor support).
 /// If `None`, falls back to the current mouse position or primary monitor.
 pub fn show_or_create_window<R: Runtime>(app: &AppHandle<R>, click_position: Option<PhysicalPosition<f64>>) {
-    // If window already exists, just show and focus it
+    // If window already exists, just show and focus it.
+    // `unminimize` matters on Windows: a minimized window is still "visible",
+    // so show()/set_focus() alone would leave it sitting in the taskbar.
     if let Some(window) = app.get_webview_window("main") {
+        #[cfg(not(target_os = "macos"))]
+        crate::window_theme::apply_background(&window);
+        let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();
         return;
@@ -270,7 +275,17 @@ fn create_main_window<R: Runtime>(app: &AppHandle<R>, click_position: Option<Phy
     }
     #[cfg(not(target_os = "macos"))]
     {
-        builder = builder.decorations(false);
+        // Windows/Linux: the native title bar provides minimize / maximize / close
+        // and lets the user drag the window. The macOS overlay traffic lights above
+        // are unaffected because this branch is compiled out on macOS.
+        builder = builder.decorations(true);
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        // Avoid the black pre-paint frame on WebView2 while the window is shown
+        // before the frontend has painted its first frame.
+        builder = builder.background_color(crate::window_theme::background_color());
     }
 
     let window = builder.visible(false).build().map_err(|e| format!("Build window: {e}"))?;
@@ -278,10 +293,30 @@ fn create_main_window<R: Runtime>(app: &AppHandle<R>, click_position: Option<Phy
 
     let window_clone = window.clone();
     app.listen("frontend://ready", move |_event| {
+        #[cfg(not(target_os = "macos"))]
+        crate::window_theme::apply_background(&window_clone);
         let _ = window_clone.show();
         #[cfg(not(target_os = "macos"))]
         let _ = window_clone.set_focus();
     });
+
+    // Safety net for the recreated window: if the frontend never emits
+    // `frontend://ready`, show it anyway after a grace period instead of leaving
+    // the app invisible with no way to reach it (non-macOS only, so the macOS
+    // white-flash-free startup is unchanged).
+    #[cfg(not(target_os = "macos"))]
+    {
+        let fallback_window = window.clone();
+        tauri::async_runtime::spawn(async move {
+            tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
+            if !fallback_window.is_visible().unwrap_or(false) {
+                log::warn!("Frontend did not signal readiness; showing recreated window anyway");
+                crate::window_theme::apply_background(&fallback_window);
+                let _ = fallback_window.show();
+                let _ = fallback_window.set_focus();
+            }
+        });
+    }
 
     // Restore saved zoom level
     tauri::async_runtime::spawn(async move {

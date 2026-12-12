@@ -15,7 +15,7 @@ import {
   togglePinnedId,
   type AppViewOrderState,
 } from "@/utils/appViewOrder";
-import { appendShortcutLabel, shouldUseTauriDragRegion, stripShortcutSuffix } from "@/utils/platformShortcuts";
+import { appendShortcutLabel, isMacPlatform, shouldUseTauriDragRegion, stripShortcutSuffix } from "@/utils/platformShortcuts";
 import { isRemoteMode } from "@/transport";
 import AppViewIcon from "./AppViewIcon";
 
@@ -150,6 +150,12 @@ function AppDesktopSidebar({
   }, [appMenuOpen]);
 
   const enableWindowDrag = isTauriRuntime && shouldUseTauriDragRegion();
+  // macOS draws the traffic lights over the top-left of this row, so the
+  // controls stay right-aligned to clear them. Windows/Linux use a native title
+  // bar and have no traffic lights; spread the controls into three groups
+  // (toggle+dashboard | view modes | menu/search/settings) so the left side is
+  // not empty and the middle group gets equal space on both sides.
+  const useNativeTitleBarChrome = isTauriRuntime && !isMacPlatform();
   const searchAllLabel = stripShortcutSuffix(
     t("app.shortcuts.searchAll", "Search all sessions"),
   );
@@ -168,13 +174,17 @@ function AppDesktopSidebar({
       >
 
         <div
-          className="relative flex min-w-0 items-center gap-0.5 ml-auto no-drag"
+          className={`relative flex min-w-0 items-center gap-0.5 no-drag ${useNativeTitleBarChrome ? "flex-1 justify-between" : "ml-auto"}`}
           role="toolbar"
           aria-label={t("app.sidebar.toolbar", "App controls")}
         >
+          {/* Left group: sidebar toggle + dashboard. On Windows/Linux this is
+              the leading cluster next to the native title bar; on macOS it is
+              still packed into the right-aligned toolbar. */}
+          <div className="flex items-center gap-0.5 no-drag">
           {/* Sidebar toggle button - leftmost */}
           {onToggleSidebar && (
-              <div className="no-drag mr-auto">
+              <div className="no-drag">
                 <KbdTooltip shortcut="Cmd+B" label={sidebarVisible ? t("app.sidebar.hideSidebar", "Hide sidebar") : t("app.sidebar.showSidebar", "Show sidebar")}>
                   <button
                       type="button"
@@ -203,6 +213,7 @@ function AppDesktopSidebar({
               <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
+          </div>
           <div
             className="flex items-center bg-surface rounded-lg p-0.5 mr-1"
             role="radiogroup"
@@ -260,6 +271,8 @@ function AppDesktopSidebar({
               );
             })}
           </div>
+          {/* Right group: app menu, search, terminal and settings. */}
+          <div className="flex items-center gap-0.5">
           {orderedAppViewItems.length > 0 && (
             <div className="relative" ref={appMenuRef}>
               <button
@@ -418,6 +431,7 @@ function AppDesktopSidebar({
               {settingsIcon || <Settings className="h-3.5 w-3.5" />}
             </button>
           </KbdTooltip>
+          </div>
         </div>
       </div>
 

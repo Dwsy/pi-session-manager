@@ -37,6 +37,8 @@ pub mod terminal;
 #[cfg(feature = "gui")]
 pub mod tray;
 #[cfg(feature = "gui")]
+pub mod window_theme;
+#[cfg(feature = "gui")]
 pub use macos_dock::{trigger_timeline_haptic, update_macos_dock_recent_sessions};
 
 // Window dimension constants and helpers (shared between main.rs and tray.rs)

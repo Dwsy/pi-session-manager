@@ -151,6 +151,10 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: "autoUpdate",
+        // The desktop (Tauri) build embeds its assets and must never be pinned to
+        // an old bundle by a cached service worker. The web build registers the
+        // worker manually from src/main.tsx instead.
+        injectRegister: null,
         includeAssets: ["icon-128.png", "icon-512.png"],
         manifest: {
           name: "Pi Session Manager",
