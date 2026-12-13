@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getPlatformDefaults } from "@/components/settings/types";
+import { detectPlatform, getPlatformDefaults } from "@/components/settings/types";
 import { useFileWatcher } from "@/hooks/useFileWatcher";
 import { registerBuiltinPlugins } from "@/plugins";
 import { getRuntimeMode } from "@/runtime-data/runtimeMode";
@@ -73,6 +73,8 @@ export function useAppBootstrap({
 
     const settings = getCachedSettings();
     const root = document.documentElement;
+    // Lets stylesheets tell the WebView engines apart (e.g. WebView2-only fixes).
+    root.dataset.os = detectPlatform();
     if (settings.appearance) {
       const {
         theme,
