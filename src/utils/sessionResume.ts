@@ -22,19 +22,23 @@ export interface OpenSessionInTerminalOverrides extends ResumeCommandOverrides {
 }
 
 /**
- * Build a `cd <cwd>` prefix that works in the user's default shell. The emitted
- * resume command is either copied to the clipboard or passed to the backend
- * `open_session_in_terminal` (which runs it under cmd.exe / PowerShell on
- * Windows, sh on Unix). Windows PowerShell 5.1 does NOT support `&&`, so on
- * Windows we emit cmd-compatible `cd /d "X" & pi ...` (`&` runs unconditionally
- * and is understood by both cmd and modern PowerShell).
+ * Build a `cd <cwd>` prefix that works in the shell the command will be pasted
+ * or typed into. The emitted resume command is copied to the clipboard and, when
+ * the built-in terminal is used, typed into its shell. Windows shells disagree:
+ * `cd /d "X" & ...` is cmd.exe-only (PowerShell 5.1 rejects `&` as a separator,
+ * pwsh 7 treats it as a background job, and `cd /d` is invalid there), so the
+ * configured default shell decides the syntax.
  */
 export function buildChangeDirAndRun(cwd: string, cmd: string): string {
   if (!cwd) return cmd;
   if (detectPlatform() === "windows") {
-    // cmd.exe syntax; PowerShell also accepts `cd` (alias for Set-Location) and
-    // `&` as a statement separator. `/d` lets cmd switch drives.
-    return `cd /d "${cwd}" & ${cmd}`;
+    // `cd /d "X" & ...` is cmd.exe-only: PowerShell 5.1 rejects `&` as a separator
+    // (pwsh 7 turns it into a background job) and `cd /d` is not valid there either.
+    const shell = (getCachedSettings().terminal?.defaultShell || "").toLowerCase();
+    if (/(pwsh|powershell)(\.exe)?$/.test(shell)) {
+      return `Set-Location -LiteralPath '${cwd.replace(/'/g, "''")}'; ${cmd}`;
+    }
+    return `cd /d "${cwd}" && ${cmd}`;
   }
   return `cd "${cwd}" && ${cmd}`;
 }
