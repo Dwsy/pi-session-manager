@@ -33,7 +33,11 @@ fn template_contains_cwd_handling(template: &str) -> bool {
 
 #[cfg(target_os = "windows")]
 pub fn build_windows_cmd_resume_command(cwd: &str, path: &str, pi_cmd: &str) -> String {
-    format!("cd /d {} && {} --session {}", cmd_double_quote(cwd), cmd_double_quote(pi_cmd), cmd_double_quote(path))
+    // Only quote when the command contains whitespace. cmd.exe resolves `%~dp0` in a
+    // .cmd shim (e.g. pi.cmd) against the current directory when the bare command was
+    // quoted and found via PATH, which breaks the shim's own launcher lookup.
+    let pi_arg = if pi_cmd.contains(char::is_whitespace) { cmd_double_quote(pi_cmd) } else { pi_cmd.to_string() };
+    format!("cd /d {} && {} --session {}", cmd_double_quote(cwd), pi_arg, cmd_double_quote(path))
 }
 
 #[cfg(target_os = "windows")]
@@ -246,4 +250,20 @@ pub fn run_osascript(script: &str) -> Result<(), String> {
         "Unknown AppleScript error".to_string()
     };
     Err(detail)
+}
+
+#[cfg(all(test, target_os = "windows"))]
+mod tests {
+    use super::build_windows_cmd_resume_command;
+
+    #[test]
+    fn bare_pi_command_stays_unquoted_for_cmd() {
+        // Quoting a PATH-resolved bare name breaks `%~dp0` inside pi.cmd.
+        assert_eq!(build_windows_cmd_resume_command(r"D:\work", r"C:\s\a.jsonl", "pi"), r#"cd /d "D:\work" && pi --session "C:\s\a.jsonl""#);
+    }
+
+    #[test]
+    fn pi_command_with_spaces_is_quoted() {
+        assert_eq!(build_windows_cmd_resume_command(r"D:\work", r"C:\s\a.jsonl", r"C:\Program Files\pi.cmd"), r#"cd /d "D:\work" && "C:\Program Files\pi.cmd" --session "C:\s\a.jsonl""#);
+    }
 }
