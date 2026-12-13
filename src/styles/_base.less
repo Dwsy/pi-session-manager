@@ -25,6 +25,33 @@
     :root:not(.theme-dark):not(.theme-light) { color-scheme: light; }
   }
 
+  // Chromium/WebView2 (Windows only) keeps classic light scrollbars even when
+  // color-scheme is dark, so unscoped containers show bright bars at night.
+  // Gate it on the Windows WebView: WebKit platforms keep their native bars
+  // (macOS overlay, GTK on Linux) and the per-component rules in @layer
+  // utilities still win wherever they exist.
+  :root[data-os="windows"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  :root[data-os="windows"] ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :root[data-os="windows"] ::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: rgba(var(--accent-rgb), 0.3);
+  }
+
+  :root[data-os="windows"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--accent-rgb), 0.5);
+  }
+
+  :root[data-os="windows"] ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
   // Desktop cursor conventions (native macOS-style):
   // controls use the arrow cursor; only real hyperlinks get the pointing hand.
   // This overrides Tailwind preflight's `button, [role="button"] { cursor: pointer }`,
