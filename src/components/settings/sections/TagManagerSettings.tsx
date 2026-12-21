@@ -35,7 +35,7 @@ function isValidRegex(pattern: string): boolean {
 // Opens on hover or click. A transparent hit area covers the whole petal ring and
 // closing is slightly delayed, so moving the pointer from the swatch to a petal
 // no longer closes the picker before the petal can be clicked.
-const PETAL_RADIUS = 22
+const PETAL_RADIUS = 30
 const PETAL_SIZE = 14
 const CLOSE_DELAY_MS = 150
 
@@ -46,7 +46,7 @@ function ColorPicker({ value, onChange }: { value: string; onChange: (c: string)
   const show = () => { cancelClose(); setOpen(true) }
   const scheduleClose = () => { cancelClose(); closeTimer.current = setTimeout(() => setOpen(false), CLOSE_DELAY_MS) }
   useEffect(() => cancelClose, [])
-  const hitSize = (PETAL_RADIUS + PETAL_SIZE) * 2
+  const hitSize = (PETAL_RADIUS + PETAL_SIZE / 2) * 2
   return (
     <div
       className="relative"
@@ -59,7 +59,7 @@ function ColorPicker({ value, onChange }: { value: string; onChange: (c: string)
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => (open ? setOpen(false) : show())}
-        className={`block h-4 w-4 rounded-full ${value.startsWith('#') ? '' : getColorClass(value)}`}
+        className={`relative z-[51] block h-4 w-4 min-h-0 min-w-0 rounded-full ${value.startsWith('#') ? '' : getColorClass(value)}`}
         style={getColorStyle(value)}
       />
       {open && (
@@ -79,7 +79,7 @@ function ColorPicker({ value, onChange }: { value: string; onChange: (c: string)
                 key={c.id}
                 type="button"
                 onClick={() => { onChange(c.id); setOpen(false) }}
-                className={`absolute h-3.5 w-3.5 rounded-full ${getColorClass(c.id)} ${value === c.id ? 'ring-2 ring-info ring-offset-1 ring-offset-background' : ''}`}
+                className={`absolute h-3.5 w-3.5 min-h-0 min-w-0 rounded-full ${getColorClass(c.id)} ${value === c.id ? 'ring-2 ring-info ring-offset-1 ring-offset-background' : ''}`}
                 style={{ left: x - PETAL_SIZE / 2, top: y - PETAL_SIZE / 2 }}
                 title={c.label}
                 aria-label={c.label}
