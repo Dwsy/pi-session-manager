@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plus, Trash2, GripVertical, Zap, ChevronRight, ChevronDown } from 'lucide-react'
 import {
@@ -31,33 +31,58 @@ function isValidRegex(pattern: string): boolean {
   try { new RegExp(pattern); return true } catch { return false }
 }
 
-// Hover color picker — petals around the current color
+// Color picker — petals around the current color.
+// Opens on hover or click. A transparent hit area covers the whole petal ring and
+// closing is slightly delayed, so moving the pointer from the swatch to a petal
+// no longer closes the picker before the petal can be clicked.
+const PETAL_RADIUS = 30
+const PETAL_SIZE = 14
+const CLOSE_DELAY_MS = 150
+
 function ColorPicker({ value, onChange }: { value: string; onChange: (c: string) => void }) {
   const [open, setOpen] = useState(false)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cancelClose = () => { if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null } }
+  const show = () => { cancelClose(); setOpen(true) }
+  const scheduleClose = () => { cancelClose(); closeTimer.current = setTimeout(() => setOpen(false), CLOSE_DELAY_MS) }
+  useEffect(() => cancelClose, [])
+  const hitSize = (PETAL_RADIUS + PETAL_SIZE / 2) * 2
   return (
     <div
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={show}
+      onMouseLeave={scheduleClose}
+      onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}
     >
-      <span
-        className={`block h-4 w-4 rounded-full ${value.startsWith('#') ? '' : getColorClass(value)}`}
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => (open ? setOpen(false) : show())}
+        className={`relative z-[51] block h-4 w-4 min-h-0 min-w-0 rounded-full ${value.startsWith('#') ? '' : getColorClass(value)}`}
         style={getColorStyle(value)}
       />
       {open && (
         <div className="absolute left-1/2 top-1/2 z-50" style={{ width: 0, height: 0 }}>
+          {/* invisible hover bridge covering the petal ring */}
+          <div
+            aria-hidden="true"
+            className="absolute rounded-full"
+            style={{ left: -hitSize / 2, top: -hitSize / 2, width: hitSize, height: hitSize }}
+          />
           {PRESET_COLORS.map((c, i) => {
             const angle = (i / PRESET_COLORS.length) * 2 * Math.PI - Math.PI / 2
-            const r = 22
-            const x = Math.cos(angle) * r
-            const y = Math.sin(angle) * r
+            const x = Math.cos(angle) * PETAL_RADIUS
+            const y = Math.sin(angle) * PETAL_RADIUS
             return (
               <button
                 key={c.id}
+                type="button"
                 onClick={() => { onChange(c.id); setOpen(false) }}
-                className={`absolute h-3.5 w-3.5 rounded-full ${getColorClass(c.id)} ${value === c.id ? 'ring-2 ring-info ring-offset-1 ring-offset-background' : ''}`}
-                style={{ left: x - 7, top: y - 7 }}
+                className={`absolute h-3.5 w-3.5 min-h-0 min-w-0 rounded-full ${getColorClass(c.id)} ${value === c.id ? 'ring-2 ring-info ring-offset-1 ring-offset-background' : ''}`}
+                style={{ left: x - PETAL_SIZE / 2, top: y - PETAL_SIZE / 2 }}
                 title={c.label}
+                aria-label={c.label}
               />
             )
           })}
@@ -82,6 +107,7 @@ interface TagNodeProps {
   onCancelEdit: () => void
   onSetEditName: (v: string) => void
   onSetEditColor: (v: string) => void
+  onQuickColor: (tag: Tag, color: string) => void
   onDelete: (id: string) => void
   onToggleRules: (id: string) => void
   parseRules: (tag: Tag) => AutoRule[]
@@ -109,7 +135,7 @@ function SortableTagNode(props: TagNodeProps) {
 function TagNodeContent({
   tag, allTags, editingId, editName, editColor,
   rulesExpandedId, expandedIds, onToggleExpand, onStartEdit,
-  onSaveEdit, onCancelEdit, onSetEditName, onSetEditColor,
+  onSaveEdit, onCancelEdit, onSetEditName, onSetEditColor, onQuickColor,
   onDelete, onToggleRules, parseRules, saveRules, onCreateChild, t,
   dragHandleProps,
 }: TagNodeProps & { dragHandleProps: Record<string, any> }) {
@@ -141,7 +167,7 @@ function TagNodeContent({
           </>
         ) : (
           <>
-            <ColorPicker value={tag.color} onChange={(c) => { onStartEdit(tag); onSetEditColor(c) }} />
+            <ColorPicker value={tag.color} onChange={(c) => onQuickColor(tag, c)} />
             <span className="flex-1 text-sm text-foreground hover:text-info" onClick={() => onStartEdit(tag)}>{tag.name}</span>
             <button onClick={() => onCreateChild(tag.id)} className="p-1 text-muted-foreground/40 hover:text-info opacity-0 group-hover:opacity-100 motion-color motion-opacity focus-ring" title={t('components.tagManager.addChild')}>
               <Plus className="h-3 w-3" />
@@ -191,6 +217,7 @@ function TagNodeContent({
           onCancelEdit={onCancelEdit}
           onSetEditName={onSetEditName}
           onSetEditColor={onSetEditColor}
+          onQuickColor={onQuickColor}
           onDelete={onDelete}
           onToggleRules={onToggleRules}
           parseRules={parseRules}
@@ -250,6 +277,12 @@ export default function TagManagerSettings() {
     await updateTag(editingId, { name: editName.trim(), color: editColor })
     setEditingId(null)
   }
+  // Picking a color outside edit mode saves it right away (previously it only
+  // entered edit mode and was lost unless "Save" was clicked).
+  const quickColor = async (tag: Tag, color: string) => {
+    if (color === tag.color) return
+    await updateTag(tag.id, { color })
+  }
   const handleDelete = async (id: string) => { if (!confirm(t('tags.confirmDelete'))) return; await deleteTag(id) }
   const parseRules = (tag: Tag): AutoRule[] => { try { return tag.autoRules ? JSON.parse(tag.autoRules) : [] } catch { return [] } }
   const saveRules = async (tagId: string, rules: AutoRule[]) => { await updateTagAutoRules(tagId, rules.length > 0 ? JSON.stringify(rules) : null) }
@@ -263,7 +296,7 @@ export default function TagManagerSettings() {
     rulesExpandedId, expandedIds, onToggleExpand,
     onStartEdit: startEdit, onSaveEdit: saveEdit,
     onCancelEdit: () => setEditingId(null),
-    onSetEditName: setEditName, onSetEditColor: setEditColor,
+    onSetEditName: setEditName, onSetEditColor: setEditColor, onQuickColor: quickColor,
     onDelete: handleDelete,
     onToggleRules: (id: string) => setRulesExpandedId(rulesExpandedId === id ? null : id),
     parseRules, saveRules, onCreateChild, t,

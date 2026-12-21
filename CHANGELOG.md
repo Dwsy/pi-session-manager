@@ -4,6 +4,10 @@ All notable changes to Pi Session Manager will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Tag color picker is usable (#87)** — the petal ring now stays open while the pointer travels from the swatch to a petal, picking a color outside edit mode saves it immediately, and the swatch opens on click as well as hover and closes on Escape. The swatch and petals keep their intended size and spacing, so the color you aim at is the color you get. Thanks to @ukantjadia for the contribution.
+
 ## [0.9.5] - 2026-12-12
 
 ### Added
